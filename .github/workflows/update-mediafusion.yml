@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v4
         with:
@@ -28,6 +30,9 @@ jobs:
           TMDB_ACCESS_TOKEN: ${{ secrets.TMDB_ACCESS_TOKEN }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: node scripts/sync-mediafusion.mjs --mode=update
+
+      - name: Pull latest before rebuilding index
+        run: git pull --rebase --autostash origin "${{ github.ref_name }}"
 
       - name: Rebuild unified IMDb index
         run: node scripts/build-index.mjs
@@ -41,6 +46,5 @@ jobs:
             echo "No MediaFusion language changes detected."
           else
             git commit -m "data: incremental MediaFusion language update"
-            git pull --rebase origin main || true
-            git push
+            git push origin "HEAD:${{ github.ref_name }}"
           fi
