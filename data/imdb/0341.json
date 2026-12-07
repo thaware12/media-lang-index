@@ -1,7 +1,9 @@
 {
   "tt34113961": {"tmdb":1459725,"type":"movie","orig":"nl","spoken":["nl"],"mf":[]},
   "tt34117673": {"tmdb":262932,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
+  "tt34117676": {"tmdb":204552,"type":"tv","orig":"ko","spoken":["ko"],"mf":[]},
   "tt34119820": {"tmdb":274671,"type":"tv","orig":"ja","spoken":["ja"],"mf":[]},
+  "tt34120602": {"tmdb":272400,"type":"tv","orig":"cs","spoken":["cs"],"mf":[]},
   "tt34126563": {"tmdb":274926,"type":"tv","orig":"ro","spoken":["ro"],"mf":[]},
   "tt34129838": {"tmdb":1391544,"type":"movie","orig":"te","spoken":["te"],"mf":["te"]},
   "tt34131988": {"tmdb":289723,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
@@ -25,6 +27,7 @@
   "tt34161436": {"tmdb":277662,"type":"tv","orig":"sr","spoken":["sr"],"mf":[]},
   "tt34162637": {"tmdb":270836,"type":"tv","orig":"ca","spoken":["ca"],"mf":[]},
   "tt34163451": {"tmdb":275892,"type":"tv","orig":"el","spoken":["el"],"mf":[]},
+  "tt34164013": {"tmdb":299940,"type":"tv","orig":"ar","spoken":["ar"],"mf":[]},
   "tt34164588": {"tmdb":300071,"type":"tv","orig":"es","spoken":[],"mf":[]},
   "tt34168641": {"tmdb":null,"type":"tv","orig":null,"spoken":[],"mf":["ta"]},
   "tt34169767": {"tmdb":274820,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
@@ -34,6 +37,9 @@
   "tt34180853": {"tmdb":1135447,"type":"movie","orig":"ml","spoken":["ml"],"mf":["ml"]},
   "tt34186431": {"tmdb":1612956,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt34186841": {"tmdb":270963,"type":"tv","orig":"fr","spoken":["fr"],"mf":[]},
+  "tt34188079": {"tmdb":1375135,"type":"movie","orig":"id","spoken":["id"],"mf":[]},
+  "tt34190272": {"tmdb":1285406,"type":"movie","orig":"es","spoken":["es"],"mf":[]},
+  "tt34192055": {"tmdb":271180,"type":"tv","orig":"ro","spoken":["ro"],"mf":[]},
   "tt34194430": {"tmdb":254483,"type":"tv","orig":"th","spoken":["th"],"mf":[]},
   "tt34196445": {"tmdb":274915,"type":"tv","orig":"en","spoken":["en","fr"],"mf":[]},
   "tt34198978": {"tmdb":288587,"type":"tv","orig":"ru","spoken":["ru"],"mf":[]}

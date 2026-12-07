@@ -2,12 +2,16 @@
   "tt42203311": {"tmdb":295425,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
   "tt42203337": {"tmdb":314461,"type":"tv","orig":"ja","spoken":["ja"],"mf":[]},
   "tt42203361": {"tmdb":315507,"type":"tv","orig":"ja","spoken":["ja"],"mf":[]},
+  "tt42203371": {"tmdb":317340,"type":"tv","orig":"ja","spoken":["ja"],"mf":[]},
   "tt42203456": {"tmdb":1579405,"type":"movie","orig":"ta","spoken":["ta"],"mf":["hi","kn"]},
   "tt42205019": {"tmdb":1705585,"type":"movie","orig":"te","spoken":["te"],"mf":["te"]},
+  "tt42205304": {"tmdb":323161,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
   "tt42206024": {"tmdb":278403,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
   "tt42206320": {"tmdb":322571,"type":"tv","orig":"ja","spoken":["ja"],"mf":[]},
   "tt42206645": {"tmdb":299365,"type":"tv","orig":"ko","spoken":["ko"],"mf":[]},
   "tt42206913": {"tmdb":321267,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
+  "tt42206996": {"tmdb":313751,"type":"tv","orig":"ko","spoken":["ko"],"mf":[]},
+  "tt42207122": {"tmdb":321311,"type":"tv","orig":"de","spoken":["de"],"mf":[]},
   "tt42207973": {"tmdb":292161,"type":"tv","orig":"fr","spoken":["fr"],"mf":[]},
   "tt42211778": {"tmdb":321183,"type":"tv","orig":"ur","spoken":["ur"],"mf":[]},
   "tt42220724": {"tmdb":321221,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
@@ -20,5 +24,6 @@
   "tt42273710": {"tmdb":1861446,"type":"movie","orig":"ml","spoken":["ml"],"mf":["ml"]},
   "tt42274220": {"tmdb":null,"type":"movie","orig":null,"spoken":[],"mf":["hi"]},
   "tt42276437": {"tmdb":298177,"type":"tv","orig":"ko","spoken":["ko"],"mf":[]},
+  "tt42282313": {"tmdb":1686901,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt42289343": {"tmdb":1467982,"type":"movie","orig":"ja","spoken":["ja"],"mf":[]}
 }
