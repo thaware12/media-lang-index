@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": null,
+  "sharding": {
+    "tmdbShardSize": 10000,
+    "imdbShardSize": 100000
+  },
+  "stats": {
+    "tmdbMovies": 0,
+    "tmdbTv": 0,
+    "imdbEntries": 0,
+    "mediafusionEntries": 0
+  },
+  "originalLanguages": {},
+  "mediafusionLanguages": {}
+}

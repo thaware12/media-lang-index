@@ -1,0 +1,16 @@
+{
+  "name": "media-lang-index",
+  "version": "1.0.0",
+  "description": "Universal, auto-updating, sharded JSON dataset of movie and TV series original/spoken languages (TMDB) and stream-available languages (MediaFusion).",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "sync:tmdb:seed": "node scripts/sync-tmdb.mjs --mode=seed",
+    "sync:tmdb:update": "node scripts/sync-tmdb.mjs --mode=update",
+    "sync:mf:seed": "node scripts/sync-mediafusion.mjs --mode=seed",
+    "sync:mf:update": "node scripts/sync-mediafusion.mjs --mode=update",
+    "build:index": "node scripts/build-index.mjs"
+  }
+}

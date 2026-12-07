@@ -1,0 +1,45 @@
+name: Update TMDB Languages (Daily)
+
+on:
+  schedule:
+    - cron: "15 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dataset-write
+  cancel-in-progress: false
+
+jobs:
+  update-tmdb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync daily TMDB additions & changes
+        env:
+          TMDB_ACCESS_TOKEN: ${{ secrets.TMDB_ACCESS_TOKEN }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: node scripts/sync-tmdb.mjs --mode=update
+
+      - name: Rebuild unified IMDb index
+        run: node scripts/build-index.mjs
+
+      - name: Commit & push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ state/
+          if git diff --cached --quiet; then
+            echo "No TMDB language changes detected."
+          else
+            git commit -m "data: daily TMDB language update"
+            git pull --rebase origin main || true
+            git push
+          fi

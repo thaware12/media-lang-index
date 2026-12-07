@@ -1,0 +1,40 @@
+{
+  "mediafusion": {
+    "manifestUrls": [
+      "https://mediafusion.elfhosted.com/manifest.json",
+      "https://mediafusionfortheweebs.midnightignite.me/manifest.json"
+    ],
+    "discoverAllCatalogs": true,
+    "includeLanguages": [],
+    "excludeCatalogPatterns": [
+      "search",
+      "watchlist",
+      "live",
+      "sports",
+      "formula",
+      "events",
+      "contribution",
+      "prowlarr",
+      "torrentio",
+      "mediafusion_search"
+    ],
+    "requestDelayMs": 3500,
+    "incrementalMaxPagesPerCatalog": 3,
+    "seedPagesPerRun": 40,
+    "pageSize": 25,
+    "enrichMissingWithTmdb": true
+  },
+  "tmdb": {
+    "includeAdult": false,
+    "minPopularityOnSeed": 0,
+    "concurrency": 18,
+    "seedBatchSize": 15000,
+    "changesLookbackDays": 2,
+    "requestTimeoutMs": 8000
+  },
+  "sharding": {
+    "tmdbShardSize": 10000,
+    "imdbShardSize": 100000,
+    "generatePerLanguageLists": true
+  }
+}

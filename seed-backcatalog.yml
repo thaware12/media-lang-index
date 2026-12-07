@@ -1,0 +1,69 @@
+name: Seed Historical Back-Catalog
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Which source to backfill"
+        type: choice
+        default: "both"
+        options:
+          - both
+          - tmdb
+          - mediafusion
+      tmdb_batch_size:
+        description: "Max TMDB IDs to fetch this run"
+        type: string
+        default: "15000"
+      mf_pages_per_run:
+        description: "Max MediaFusion catalog pages to fetch this run"
+        type: string
+        default: "40"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dataset-write
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Seed TMDB back-catalog batch
+        if: ${{ inputs.source == 'both' || inputs.source == 'tmdb' }}
+        env:
+          TMDB_ACCESS_TOKEN: ${{ secrets.TMDB_ACCESS_TOKEN }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: node scripts/sync-tmdb.mjs --mode=seed --batch=${{ inputs.tmdb_batch_size }}
+
+      - name: Seed MediaFusion back-catalog batch
+        if: ${{ inputs.source == 'both' || inputs.source == 'mediafusion' }}
+        env:
+          MEDIAFUSION_MANIFEST_URL: ${{ vars.MEDIAFUSION_MANIFEST_URL }}
+          TMDB_ACCESS_TOKEN: ${{ secrets.TMDB_ACCESS_TOKEN }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: node scripts/sync-mediafusion.mjs --mode=seed --pages=${{ inputs.mf_pages_per_run }}
+
+      - name: Rebuild unified IMDb index
+        run: node scripts/build-index.mjs
+
+      - name: Commit & push batch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ state/
+          if git diff --cached --quiet; then
+            echo "No new back-catalog entries added."
+          else
+            git commit -m "data: seed back-catalog (${{ inputs.source }})"
+            git pull --rebase origin main || true
+            git push
+          fi
