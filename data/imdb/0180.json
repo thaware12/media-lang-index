@@ -34,8 +34,10 @@
   "tt18072540": {"tmdb":1008005,"type":"movie","orig":"es","spoken":["es"],"mf":[]},
   "tt18072556": {"tmdb":214609,"type":"tv","orig":"es","spoken":["ca","es"],"mf":[]},
   "tt18072684": {"tmdb":932355,"type":"movie","orig":"da","spoken":["da","sv"],"mf":[]},
+  "tt18072736": {"tmdb":246490,"type":"tv","orig":"en","spoken":[],"mf":[]},
   "tt18072786": {"tmdb":936281,"type":"movie","orig":"fr","spoken":["de","en","fr","it","ug","zh"],"mf":[]},
   "tt18072882": {"tmdb":986843,"type":"movie","orig":"is","spoken":["en","is","sv"],"mf":[]},
+  "tt18072894": {"tmdb":924575,"type":"movie","orig":"fr","spoken":["fr"],"mf":[]},
   "tt18072994": {"tmdb":194901,"type":"tv","orig":"de","spoken":["de"],"mf":[]},
   "tt18073066": {"tmdb":983526,"type":"movie","orig":"no","spoken":["en","no"],"mf":[]},
   "tt18073328": {"tmdb":1098110,"type":"movie","orig":"de","spoken":["de"],"mf":[]},
@@ -69,6 +71,7 @@
   "tt18079692": {"tmdb":202410,"type":"tv","orig":"id","spoken":["id"],"mf":[]},
   "tt18079704": {"tmdb":226626,"type":"tv","orig":"pt","spoken":["pt"],"mf":[]},
   "tt18079878": {"tmdb":220653,"type":"tv","orig":"en","spoken":[],"mf":[]},
+  "tt18079910": {"tmdb":939236,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt18079936": {"tmdb":131119,"type":"tv","orig":"sv","spoken":["en","sv"],"mf":[]},
   "tt18080074": {"tmdb":934013,"type":"movie","orig":"fr","spoken":["de","fr"],"mf":[]},
   "tt18080094": {"tmdb":936589,"type":"movie","orig":"de","spoken":["de","fr"],"mf":[]},
@@ -95,5 +98,6 @@
   "tt18092672": {"tmdb":964426,"type":"movie","orig":"no","spoken":["de","fr","no"],"mf":[]},
   "tt18094728": {"tmdb":153170,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
   "tt18096250": {"tmdb":937348,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
-  "tt18096416": {"tmdb":954094,"type":"movie","orig":"ja","spoken":["ja"],"mf":[]}
+  "tt18096416": {"tmdb":954094,"type":"movie","orig":"ja","spoken":["ja"],"mf":[]},
+  "tt18097702": {"tmdb":932401,"type":"movie","orig":"fr","spoken":["en","fr","pt"],"mf":[]}
 }
