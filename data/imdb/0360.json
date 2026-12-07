@@ -8,7 +8,9 @@
   "tt36019706": {"tmdb":287012,"type":"tv","orig":"it","spoken":["it"],"mf":[]},
   "tt36020545": {"tmdb":285801,"type":"tv","orig":"es","spoken":["es"],"mf":[]},
   "tt36020653": {"tmdb":1748345,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
+  "tt36022728": {"tmdb":1294084,"type":"movie","orig":"ja","spoken":["ja"],"mf":[]},
   "tt36022742": {"tmdb":285807,"type":"tv","orig":"en","spoken":["en"],"mf":["ta"]},
+  "tt36031942": {"tmdb":1446229,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt36034547": {"tmdb":278043,"type":"tv","orig":"ja","spoken":["ja"],"mf":[]},
   "tt36041464": {"tmdb":284416,"type":"tv","orig":"es","spoken":["es"],"mf":[]},
   "tt36041664": {"tmdb":286269,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
@@ -54,6 +56,7 @@
   "tt36073210": {"tmdb":1440098,"type":"movie","orig":"es","spoken":["es"],"mf":["ta"]},
   "tt36074011": {"tmdb":217247,"type":"tv","orig":"ja","spoken":["ja"],"mf":[]},
   "tt36074540": {"tmdb":314474,"type":"tv","orig":"ko","spoken":["ko"],"mf":[]},
+  "tt36077688": {"tmdb":286015,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
   "tt36082234": {"tmdb":280366,"type":"tv","orig":"ja","spoken":["en","ja"],"mf":[]},
   "tt36088779": {"tmdb":1028221,"type":"movie","orig":"ja","spoken":["ja"],"mf":[]},
   "tt36091080": {"tmdb":298553,"type":"tv","orig":"cn","spoken":["cn"],"mf":[]},
@@ -61,6 +64,9 @@
   "tt36092521": {"tmdb":1451105,"type":"movie","orig":"fr","spoken":["fr"],"mf":[]},
   "tt36092523": {"tmdb":1517511,"type":"movie","orig":"ta","spoken":["ta"],"mf":["ta"]},
   "tt36093729": {"tmdb":245091,"type":"tv","orig":"fr","spoken":["fr"],"mf":[]},
+  "tt36093910": {"tmdb":1588230,"type":"movie","orig":"ru","spoken":["ru"],"mf":[]},
+  "tt36095168": {"tmdb":1168964,"type":"movie","orig":"ja","spoken":["ja"],"mf":[]},
   "tt36095180": {"tmdb":277991,"type":"tv","orig":"ar","spoken":["ar"],"mf":[]},
-  "tt36097466": {"tmdb":1304096,"type":"movie","orig":"ko","spoken":["ko"],"mf":[]}
+  "tt36097466": {"tmdb":1304096,"type":"movie","orig":"ko","spoken":["ko"],"mf":[]},
+  "tt36098928": {"tmdb":1403331,"type":"movie","orig":"fr","spoken":["ar","en","fr"],"mf":[]}
 }

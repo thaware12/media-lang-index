@@ -17,6 +17,7 @@
   "tt24021992": {"tmdb":1062584,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt24022296": {"tmdb":245441,"type":"tv","orig":"sv","spoken":["sv"],"mf":[]},
   "tt24022322": {"tmdb":1189738,"type":"movie","orig":"de","spoken":["ar","de"],"mf":[]},
+  "tt24022460": {"tmdb":218601,"type":"tv","orig":"tr","spoken":["tr"],"mf":[]},
   "tt24022476": {"tmdb":1226409,"type":"movie","orig":"ar","spoken":["ar"],"mf":[]},
   "tt24031860": {"tmdb":215902,"type":"tv","orig":"hi","spoken":["hi"],"mf":[]},
   "tt24037020": {"tmdb":217340,"type":"tv","orig":"de","spoken":["de","it"],"mf":[]},
@@ -42,6 +43,7 @@
   "tt24067424": {"tmdb":1019421,"type":"movie","orig":"ja","spoken":["ja"],"mf":[]},
   "tt24067620": {"tmdb":741600,"type":"movie","orig":"cn","spoken":["cn"],"mf":[]},
   "tt24067630": {"tmdb":1052354,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
+  "tt24067680": {"tmdb":1061597,"type":"movie","orig":"ta","spoken":["ta"],"mf":[]},
   "tt24067946": {"tmdb":216508,"type":"tv","orig":"sv","spoken":["sv"],"mf":[]},
   "tt24068064": {"tmdb":985617,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt24069096": {"tmdb":318422,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
@@ -52,6 +54,7 @@
   "tt24070754": {"tmdb":1000492,"type":"movie","orig":"fr","spoken":["fr"],"mf":[]},
   "tt24070874": {"tmdb":1080959,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt24071282": {"tmdb":128301,"type":"tv","orig":"es","spoken":["es"],"mf":[]},
+  "tt24071338": {"tmdb":215788,"type":"tv","orig":"pt","spoken":["pt"],"mf":[]},
   "tt24071732": {"tmdb":1330437,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt24072112": {"tmdb":219455,"type":"tv","orig":"bs","spoken":["bs"],"mf":[]},
   "tt24072236": {"tmdb":1121156,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
@@ -70,6 +73,7 @@
   "tt24078380": {"tmdb":1058648,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt24079736": {"tmdb":916738,"type":"movie","orig":"en","spoken":["de","en","ko"],"mf":[]},
   "tt24079774": {"tmdb":1058623,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
+  "tt24079846": {"tmdb":958182,"type":"movie","orig":"es","spoken":["es"],"mf":[]},
   "tt24081328": {"tmdb":156987,"type":"tv","orig":"ja","spoken":["ja"],"mf":[]},
   "tt24082346": {"tmdb":1058732,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt24082438": {"tmdb":1058616,"type":"movie","orig":"en","spoken":["en","ru","uk"],"mf":[]},
@@ -81,5 +85,6 @@
   "tt24082644": {"tmdb":1058685,"type":"movie","orig":"en","spoken":["de","en","it","pl","ru","sl","zh"],"mf":[]},
   "tt24082864": {"tmdb":1109946,"type":"movie","orig":"en","spoken":["en","hu"],"mf":[]},
   "tt24083664": {"tmdb":214686,"type":"tv","orig":"pt","spoken":["pt"],"mf":[]},
-  "tt24083908": {"tmdb":1172009,"type":"movie","orig":"en","spoken":["en"],"mf":[]}
+  "tt24083908": {"tmdb":1172009,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
+  "tt24083922": {"tmdb":213681,"type":"tv","orig":"vi","spoken":["vi"],"mf":[]}
 }

@@ -1,5 +1,6 @@
 {
   "1800082": {"imdb":"tt36445151","orig":"en","spoken":["en"]},
+  "1800126": {"imdb":"tt46743617","orig":"en","spoken":["en"]},
   "1800166": {"imdb":"tt47528002","orig":"tl","spoken":["tl"]},
   "1800205": {"imdb":"tt5625066","orig":"en","spoken":["en"]},
   "1800250": {"imdb":"tt39696729","orig":"en","spoken":["en"]},
@@ -30,6 +31,7 @@
   "1803550": {"imdb":"tt0956830","orig":"en","spoken":[]},
   "1803706": {"imdb":"tt46657163","orig":"en","spoken":[]},
   "1803762": {"imdb":"tt47518445","orig":"tl","spoken":["tl"]},
+  "1803812": {"imdb":"tt46066693","orig":"pa","spoken":["pa"]},
   "1803837": {"imdb":"tt43089752","orig":"te","spoken":["te"]},
   "1804507": {"orig":"it","spoken":["it"]},
   "1804651": {"orig":"en","spoken":["en"]},
@@ -50,9 +52,11 @@
   "1807050": {"orig":"ko","spoken":["ko"]},
   "1807055": {"orig":"ko","spoken":["ko"]},
   "1807058": {"orig":"ko","spoken":["ko"]},
+  "1807063": {"orig":"ko","spoken":["ko"]},
   "1807303": {"imdb":"tt40384472","orig":"en","spoken":["en"]},
   "1807459": {"orig":"ja","spoken":["ja"]},
   "1807600": {"imdb":"tt43700462","orig":"en","spoken":["en"]},
+  "1807629": {"imdb":"tt43609956","orig":"en","spoken":["en"]},
   "1807721": {"orig":"zh","spoken":[]},
   "1807747": {"orig":"en","spoken":["en"]},
   "1807995": {"imdb":"tt50880016","orig":"en","spoken":["de","en"]},
@@ -63,5 +67,6 @@
   "1808635": {"imdb":"tt10943622","orig":"en","spoken":["en"]},
   "1808682": {"orig":"en","spoken":[]},
   "1809820": {"imdb":"tt0302114","orig":"en","spoken":["en"]},
+  "1809919": {"imdb":"tt6536330","orig":"en","spoken":["fr"]},
   "1809994": {"imdb":"tt0039071","orig":"en","spoken":["en"]}
 }

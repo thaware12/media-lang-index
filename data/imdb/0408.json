@@ -8,6 +8,7 @@
   "tt40825544": {"tmdb":1620007,"type":"movie","orig":"fr","spoken":["fr"],"mf":[]},
   "tt40826306": {"tmdb":316920,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
   "tt40826311": {"tmdb":316898,"type":"tv","orig":"en","spoken":["en"],"mf":["ta"]},
+  "tt40826366": {"tmdb":343901,"type":"tv","orig":"en","spoken":[],"mf":[]},
   "tt40826505": {"tmdb":329390,"type":"tv","orig":"tl","spoken":["en"],"mf":[]},
   "tt40826527": {"tmdb":1491083,"type":"movie","orig":"ja","spoken":["ja"],"mf":[]},
   "tt40828245": {"tmdb":316879,"type":"tv","orig":"hi","spoken":["hi"],"mf":["kn","ml","ta"]},
@@ -19,10 +20,12 @@
   "tt40840232": {"tmdb":1654137,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt40843048": {"tmdb":1664699,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt40844168": {"tmdb":316930,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
+  "tt40844548": {"tmdb":328259,"type":"tv","orig":"en","spoken":[],"mf":[]},
   "tt40844574": {"tmdb":316935,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
   "tt40846028": {"tmdb":335710,"type":"tv","orig":"es","spoken":["es"],"mf":[]},
   "tt40846748": {"tmdb":1754121,"type":"movie","orig":"kn","spoken":["kn"],"mf":["kn"]},
   "tt40847807": {"tmdb":1771620,"type":"movie","orig":"nl","spoken":["nl"],"mf":[]},
+  "tt40850749": {"tmdb":317622,"type":"tv","orig":"de","spoken":[],"mf":[]},
   "tt40851760": {"tmdb":1541138,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt40854729": {"tmdb":1653894,"type":"movie","orig":"tr","spoken":["tr"],"mf":[]},
   "tt40855481": {"tmdb":342297,"type":"tv","orig":"pt","spoken":["pt"],"mf":[]},
@@ -48,5 +51,6 @@
   "tt40887908": {"tmdb":315179,"type":"tv","orig":"tr","spoken":["tr"],"mf":[]},
   "tt40891145": {"tmdb":1659087,"type":"movie","orig":"en","spoken":["af","en","tn","xh"],"mf":[]},
   "tt40893353": {"tmdb":294228,"type":"tv","orig":"fr","spoken":["fr"],"mf":[]},
+  "tt40893763": {"tmdb":317377,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
   "tt40898187": {"tmdb":1658982,"type":"movie","orig":"en","spoken":["en"],"mf":[]}
 }
