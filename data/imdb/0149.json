@@ -929,7 +929,7 @@
   "tt14976046": {"tmdb":846860,"type":"movie","orig":"pt","spoken":["pt"],"mf":[]},
   "tt14976134": {"tmdb":888397,"type":"movie","orig":"ar","spoken":["ar"],"mf":[]},
   "tt14976180": {"tmdb":869706,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
-  "tt14976292": {"tmdb":123542,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
+  "tt14976292": {"tmdb":123542,"type":"tv","orig":"zh","spoken":["zh"],"mf":["ar"]},
   "tt14976316": {"tmdb":846843,"type":"movie","orig":"fr","spoken":["en","es","fr"],"mf":[]},
   "tt14976386": {"tmdb":848958,"type":"movie","orig":"fr","spoken":["en","fr"],"mf":[]},
   "tt14977040": {"tmdb":128538,"type":"tv","orig":"sv","spoken":["sv"],"mf":[]},

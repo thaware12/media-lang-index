@@ -1,211 +1,211 @@
 {
   "lastManifestUrl": "https://mediafusion.elfhosted.com/D--GQCiAeeFLdlR9noNnKpwMWMUJu1yDfC2WYzZTW3UEnLGij7ueP2YQfBf2LO_fOyC24B-PhTM2F9tIo34iiq5vEo3sS_ye50Jiuh0fUkruJ6BdnfcQsp1Th2tSpgB6txKpdWQsRTeQoDQEHU0QhmfB04fwL-Zjnf2_qUGRWQOFAtxpQjpc91C6Y5-CbFMdZ0mzA31815rvfsECJhNpBCbu3u-a8x8LXSL2VUiIOF08ggF5q9hPcIWknh5ID7H1j38xhNt0-ZLu3LI03_cFR09vx3iov_sVxHzL_zkRAxr_VcVNiCGPlKwRadBUdlcZdnlENrYCG2qFfa_Y01Rfl1orsEyv1NsiE_TYOpf765M-e_tfDQtln0uD_CFN5D3ILHDexbIVOMaOjBw0DoN2ByeM9T_V7wjCmH_tLfTInt29_jQ5DGVPsK33hbNk6GBXI8qkGLB_tRDGP-bBpKpgjO7CP7bkSlupWI2ql40oKZFfXIrYnjLHWdemuMkSzP7EcaiJACGbRdO9ox-4pAhSXzlZUk442zGzNbyQHFLIiw_STfnF7v7aRzYKL6E1aeesalP79aNEv1IG4Gx1Nxc550uRgTUXNGq1QAnjTTWHfhAtaKaw0UJoLJQ7Jk8e1uAhKLGckaoUOgPkCwBXH9RTro-G-7ezULFMsgXsxqSiqBKR_Zcvod-IQviRM1XxMxa84Mt6PoM_wV0oJ_d4rz3tSl5cj8NEvhGETEMVbt55Gys_AFWDfqjrZzP0sBHyw51rtfzfOUCKcWsavR11-IwUdgghloVb_iOCVB48sa7fkwJeCTW0X5si9SewsZXqd-iX3twzYatuhu3G0xLikpjfaSlAfEh0JfV0xt3jt1uZhA6hT5aCJyGqo2uHbiMnmPiRRUNlUBeR9YS0-09eU6wtkC3gBbABdwYmYme-y_tYLa19kkrV8ngiGtirOVLjDvLnmovHAGY81rVo9ODs7IO-tNxzO5bfSvsWRrRaSImODhUTO26aBnHjoDWM2BEfmscOc5-61tce3rQS6SVfYO_lHlJrQN744YFia9ft0CFKI2KNrw582K7r3lP_ZxErjk3N_u7s8QM1pWkMa4Gc806Q4ilEJwXKrxRXuV3GS-9sIt47_L7IGMPq367vwFcAAGYg7MKls2qwTuTayHCvUe11r-A7soMcGkDD_eAAKs4qNjwXpPurXKrSLAWyNcpYcvRpnhF9HNzGXJqpWtGShomTItyH12uhy7jAnYO3tLdjyUTZXn_imAWZON6rSBHyIs-uwnfygY8eRhvFmAiMQo8rWVtgX4aUSdRUYgP6s5Ju6ltl_fREkAb3qMS95Psgg-djGgDbzK2ZAnvaenUQt4USDb_VEaEI83hr6MzNYeMITfeUgUZ7WKdoiULpkqwThNZ5aPwKktgC3K9mjpBYgLQ3-Ey4qHOvwm4oC-ka7QAYnFWYX6LztLdXzg9eCWNgVPBMvNw0jXNKREQYMdycw-5NJrPb1OpHkWENVXbv3HhiQz9nw/manifest.json",
-  "lastUpdateRun": null,
+  "lastUpdateRun": "2026-12-07T18:06:33.979Z",
   "lastSeedRun": "2026-12-07T12:08:30.752Z",
   "catalogs": {
     "movie:english_hdrip": {
       "lang": "en",
       "nextSkip": 100,
       "done": true,
-      "lastChecked": "2026-12-07T08:37:43.173Z"
+      "lastChecked": "2026-12-07T18:02:39.102Z"
     },
     "movie:english_tcrip": {
       "lang": "en",
       "nextSkip": 220,
       "done": true,
-      "lastChecked": "2026-12-07T09:02:06.842Z"
+      "lastChecked": "2026-12-07T18:02:46.751Z"
     },
     "movie:hindi_hdrip": {
       "lang": "hi",
       "nextSkip": 990,
       "done": true,
-      "lastChecked": "2026-12-07T09:07:05.859Z"
+      "lastChecked": "2026-12-07T18:02:56.838Z"
     },
     "movie:hindi_tcrip": {
       "lang": "hi",
       "nextSkip": 298,
       "done": true,
-      "lastChecked": "2026-12-07T09:03:52.442Z"
+      "lastChecked": "2026-12-07T18:03:04.431Z"
     },
     "movie:hindi_dubbed": {
       "lang": "hi",
       "nextSkip": 598,
       "done": true,
-      "lastChecked": "2026-12-07T09:06:28.609Z"
+      "lastChecked": "2026-12-07T18:03:13.070Z"
     },
     "movie:hindi_old": {
       "lang": "hi",
       "nextSkip": 20,
       "done": true,
-      "lastChecked": "2026-12-07T08:35:52.390Z"
+      "lastChecked": "2026-12-07T18:03:16.828Z"
     },
     "movie:tamil_hdrip": {
       "lang": "ta",
       "nextSkip": 300,
       "done": true,
-      "lastChecked": "2026-12-07T09:03:59.956Z"
+      "lastChecked": "2026-12-07T18:03:24.653Z"
     },
     "movie:tamil_tcrip": {
       "lang": "ta",
       "nextSkip": 299,
       "done": true,
-      "lastChecked": "2026-12-07T09:05:16.510Z"
+      "lastChecked": "2026-12-07T18:03:32.338Z"
     },
     "movie:tamil_dubbed": {
       "lang": "ta",
       "nextSkip": 398,
       "done": true,
-      "lastChecked": "2026-12-07T09:06:05.621Z"
+      "lastChecked": "2026-12-07T18:03:40.222Z"
     },
     "movie:tamil_old": {
       "lang": "ta",
       "nextSkip": 201,
       "done": true,
-      "lastChecked": "2026-12-07T09:04:11.983Z"
+      "lastChecked": "2026-12-07T18:03:47.928Z"
     },
     "movie:telugu_hdrip": {
       "lang": "te",
       "nextSkip": 300,
       "done": true,
-      "lastChecked": "2026-12-07T09:05:23.946Z"
+      "lastChecked": "2026-12-07T18:03:55.579Z"
     },
     "movie:telugu_tcrip": {
       "lang": "te",
       "nextSkip": 579,
       "done": true,
-      "lastChecked": "2026-12-07T09:06:47.296Z"
+      "lastChecked": "2026-12-07T18:04:03.164Z"
     },
     "movie:telugu_dubbed": {
       "lang": "te",
       "nextSkip": 201,
       "done": true,
-      "lastChecked": "2026-12-07T09:04:23.720Z"
+      "lastChecked": "2026-12-07T18:04:11.062Z"
     },
     "movie:telugu_old": {
       "lang": "te",
       "nextSkip": 31,
       "done": true,
-      "lastChecked": "2026-12-07T09:02:49.398Z"
+      "lastChecked": "2026-12-07T18:04:18.548Z"
     },
     "movie:malayalam_hdrip": {
       "lang": "ml",
       "nextSkip": 499,
       "done": true,
-      "lastChecked": "2026-12-07T09:06:35.997Z"
+      "lastChecked": "2026-12-07T18:04:26.974Z"
     },
     "movie:malayalam_tcrip": {
       "lang": "ml",
       "nextSkip": 300,
       "done": true,
-      "lastChecked": "2026-12-07T09:05:35.162Z"
+      "lastChecked": "2026-12-07T18:04:34.466Z"
     },
     "movie:malayalam_dubbed": {
       "lang": "ml",
       "nextSkip": 199,
       "done": true,
-      "lastChecked": "2026-12-07T09:04:34.973Z"
+      "lastChecked": "2026-12-07T18:04:42.058Z"
     },
     "movie:malayalam_old": {
       "lang": "ml",
       "nextSkip": 24,
       "done": true,
-      "lastChecked": "2026-12-07T08:36:38.777Z"
+      "lastChecked": "2026-12-07T18:04:45.755Z"
     },
     "movie:kannada_hdrip": {
       "lang": "kn",
       "nextSkip": 399,
       "done": true,
-      "lastChecked": "2026-12-07T09:06:16.991Z"
+      "lastChecked": "2026-12-07T18:04:53.616Z"
     },
     "movie:kannada_tcrip": {
       "lang": "kn",
       "nextSkip": 234,
       "done": true,
-      "lastChecked": "2026-12-07T09:05:42.930Z"
+      "lastChecked": "2026-12-07T18:04:57.312Z"
     },
     "movie:kannada_dubbed": {
       "lang": "kn",
       "nextSkip": 199,
       "done": true,
-      "lastChecked": "2026-12-07T09:04:46.354Z"
+      "lastChecked": "2026-12-07T18:05:05.141Z"
     },
     "movie:kannada_old": {
       "lang": "kn",
       "nextSkip": 6,
       "done": true,
-      "lastChecked": "2026-12-07T08:36:53.795Z"
+      "lastChecked": "2026-12-07T18:05:08.834Z"
     },
     "movie:arabic_movies": {
       "lang": "ar",
       "nextSkip": 301,
       "done": true,
-      "lastChecked": "2026-12-07T09:05:46.600Z"
+      "lastChecked": "2026-12-07T18:05:16.282Z"
     },
     "movie:bangla_movies": {
       "lang": "bn",
       "nextSkip": 47,
       "done": true,
-      "lastChecked": "2026-12-07T09:03:20.090Z"
+      "lastChecked": "2026-12-07T18:05:23.735Z"
     },
     "movie:punjabi_movies": {
       "lang": "pa",
       "nextSkip": 34,
       "done": true,
-      "lastChecked": "2026-12-07T09:03:23.795Z"
+      "lastChecked": "2026-12-07T18:05:27.431Z"
     },
     "series:english_series": {
       "lang": "en",
       "nextSkip": 201,
       "done": true,
-      "lastChecked": "2026-12-07T09:04:53.960Z"
+      "lastChecked": "2026-12-07T18:05:35.215Z"
     },
     "series:hindi_series": {
       "lang": "hi",
       "nextSkip": 1,
       "done": true,
-      "lastChecked": "2026-12-07T08:37:13.212Z"
+      "lastChecked": "2026-12-07T18:05:38.912Z"
     },
     "series:tamil_series": {
       "lang": "ta",
       "nextSkip": 701,
       "done": true,
-      "lastChecked": "2026-12-07T09:06:58.448Z"
+      "lastChecked": "2026-12-07T18:05:46.397Z"
     },
     "series:telugu_series": {
       "lang": "te",
       "nextSkip": 1,
       "done": true,
-      "lastChecked": "2026-12-07T08:37:20.886Z"
+      "lastChecked": "2026-12-07T18:05:57.840Z"
     },
     "series:malayalam_series": {
       "lang": "ml",
       "nextSkip": 297,
       "done": true,
-      "lastChecked": "2026-12-07T09:05:54.058Z"
+      "lastChecked": "2026-12-07T18:06:05.425Z"
     },
     "series:kannada_series": {
       "lang": "kn",
       "nextSkip": 201,
       "done": true,
-      "lastChecked": "2026-12-07T09:05:05.210Z"
+      "lastChecked": "2026-12-07T18:06:09.125Z"
     },
     "series:arabic_series": {
       "lang": "ar",
       "nextSkip": 1,
       "done": true,
-      "lastChecked": "2026-12-07T08:37:32.068Z"
+      "lastChecked": "2026-12-07T18:06:20.962Z"
     },
     "series:bangla_series": {
       "lang": "bn",
       "nextSkip": 49,
       "done": true,
-      "lastChecked": "2026-12-07T09:03:44.815Z"
+      "lastChecked": "2026-12-07T18:06:28.441Z"
     },
     "series:punjabi_series": {
       "lang": "pa",
       "nextSkip": 3,
       "done": true,
-      "lastChecked": "2026-12-07T08:37:39.512Z"
+      "lastChecked": "2026-12-07T18:06:33.979Z"
     }
   }
 }
