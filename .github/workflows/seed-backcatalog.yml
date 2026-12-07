@@ -12,16 +12,25 @@ on:
           - tmdb
           - mediafusion
       tmdb_batch_size:
-        description: "Max TMDB IDs to fetch this run"
+        description: "Max TMDB IDs to fetch per run"
         type: string
         default: "15000"
       mf_pages_per_run:
-        description: "Max MediaFusion catalog pages to fetch this run"
+        description: "Max MediaFusion catalog pages per run"
         type: string
-        default: "40"
+        default: "80"
+      auto_continue:
+        description: "Automatically chain the next batch until done"
+        type: boolean
+        default: true
+      max_runs:
+        description: "Max chained runs for this session (safety cap)"
+        type: string
+        default: "10"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: dataset-write
@@ -56,14 +65,85 @@ jobs:
         run: node scripts/build-index.mjs
 
       - name: Commit & push batch
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -n "$(git status --porcelain data/ state/tmdb_404.json)" ] || \
+             git diff -U0 -- state/mf_cursor.json | grep -Eq '^\+.*"(nextSkip|done)"'; then
+            echo "made_progress=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "made_progress=false" >> "$GITHUB_OUTPUT"
+          fi
+
           git add data/ state/
           if git diff --cached --quiet; then
             echo "No new back-catalog entries added."
           else
             git commit -m "data: seed back-catalog (${{ inputs.source }})"
-            git pull --rebase origin main || true
+            git pull --rebase origin "${{ github.ref_name }}" || true
             git push
           fi
+
+      - name: Check remaining work
+        id: next
+        if: ${{ success() && inputs.auto_continue }}
+        env:
+          CURRENT_SOURCE: ${{ inputs.source }}
+          MAX_RUNS: ${{ inputs.max_runs }}
+          MADE_PROGRESS: ${{ steps.commit.outputs.made_progress }}
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const read = (p) => {
+              try { return JSON.parse(fs.readFileSync(p, "utf8")); }
+              catch { return {}; }
+            };
+
+            const maxRuns = parseInt(process.env.MAX_RUNS || "1", 10);
+            const nextRuns = Number.isFinite(maxRuns) ? maxRuns - 1 : 0;
+            const src = process.env.CURRENT_SOURCE || "both";
+            const madeProgress = process.env.MADE_PROGRESS === "true";
+
+            const tmdb = read("state/tmdb_cursor.json");
+            const rem = tmdb.remainingUnindexed || {};
+            const tmdbPending =
+              (src === "both" || src === "tmdb") &&
+              ((rem.movie == null || rem.movie > 0) ||
+               (rem.tv == null || rem.tv > 0));
+
+            const mf = read("state/mf_cursor.json");
+            const mfCats = Object.values(mf.catalogs || {});
+            const mfPending =
+              (src === "both" || src === "mediafusion") &&
+              mfCats.length > 0 &&
+              mfCats.some((c) => !c.done);
+
+            let nextSource = "";
+            if (tmdbPending && mfPending) nextSource = "both";
+            else if (tmdbPending) nextSource = "tmdb";
+            else if (mfPending) nextSource = "mediafusion";
+
+            const shouldContinue = Boolean(nextSource) && nextRuns >= 1 && madeProgress;
+            console.log({ src, madeProgress, tmdbPending, mfPending, nextSource, nextRuns, shouldContinue });
+
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `continue=${shouldContinue}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `source=${nextSource}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `max_runs=${nextRuns}\n`);
+          '
+
+      - name: Dispatch next backfill batch
+        if: ${{ success() && inputs.auto_continue && steps.next.outputs.continue == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sleep 10
+          gh workflow run seed-backcatalog.yml \
+            --ref "${{ github.ref_name }}" \
+            -f source="${{ steps.next.outputs.source }}" \
+            -f tmdb_batch_size="${{ inputs.tmdb_batch_size }}" \
+            -f mf_pages_per_run="${{ inputs.mf_pages_per_run }}" \
+            -f auto_continue=true \
+            -f max_runs="${{ steps.next.outputs.max_runs }}"
