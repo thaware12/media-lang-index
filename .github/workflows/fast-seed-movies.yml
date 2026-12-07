@@ -1,0 +1,298 @@
+name: Fast Parallel Movie Seed
+
+on:
+  workflow_dispatch:
+    inputs:
+      workers:
+        description: "Parallel runners (1-15)"
+        type: string
+        default: "12"
+      concurrency:
+        description: "Concurrent TMDB requests per runner"
+        type: string
+        default: "22"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dataset-write
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      total: ${{ steps.prep.outputs.total }}
+      export_date: ${{ steps.prep.outputs.export_date }}
+      matrix: ${{ steps.prep.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Split remaining TMDB movies into parallel slices
+        id: prep
+        env:
+          WORKERS: ${{ inputs.workers }}
+        run: |
+          node --input-type=module << 'EOF'
+          import fs from "node:fs/promises";
+          import path from "node:path";
+          import zlib from "node:zlib";
+          import readline from "node:readline";
+          import { Readable } from "node:stream";
+          import {
+            ROOT_DIR,
+            loadConfig,
+            readJson,
+            fetchWithRetry,
+            ShardStore,
+            formatUtcDate,
+          } from "./scripts/lib.mjs";
+
+          const cfg = await loadConfig();
+          const shardSize = Number(cfg.sharding?.tmdbShardSize || 10000);
+          const includeAdult = Boolean(cfg.tmdb?.includeAdult);
+          const minPop = Number(cfg.tmdb?.minPopularityOnSeed ?? 0);
+          const maxWorkers = Math.max(1, Math.min(15, Number(process.env.WORKERS || 12)));
+
+          const store = new ShardStore(path.join(ROOT_DIR, "data", "tmdb", "movie"), shardSize);
+          const indexedSet = await store.loadAllIndexedKeys();
+          const skip404Raw = (await readJson(path.join(ROOT_DIR, "state", "tmdb_404.json"), { movie: [], tv: [] })) || { movie: [], tv: [] };
+          const skip404Set = new Set((skip404Raw.movie || []).map(String));
+
+          let dateStr = null;
+          let stream = null;
+          const now = new Date();
+          for (let offset = 0; offset <= 2; offset++) {
+            const d = new Date(now.getTime() - offset * 86400 * 1000);
+            const stamp = formatUtcDate(d, "TMDB_EXPORT");
+            const url = `https://files.tmdb.org/p/exports/movie_ids_${stamp}.json.gz`;
+            const res = await fetchWithRetry(url, {}, { timeoutMs: 25000, retries: 2 });
+            if (res.ok && res.body) {
+              dateStr = formatUtcDate(d, "ISO");
+              stream = Readable.fromWeb(res.body).pipe(zlib.createGunzip());
+              break;
+            }
+          }
+          if (!stream) throw new Error("Unable to download TMDB daily movie export");
+
+          const rl = readline.createInterface({ input: stream, crlfDelay: Infinity });
+          const candidates = [];
+          for await (const line of rl) {
+            if (!line) continue;
+            let row;
+            try { row = JSON.parse(line); } catch { continue; }
+            if (!row?.id || (!includeAdult && row.adult) || row.video) continue;
+            const idStr = String(row.id);
+            if (indexedSet.has(idStr) || skip404Set.has(idStr)) continue;
+            const pop = Number(row.popularity || 0);
+            if (pop < minPop) continue;
+            candidates.push({ id: Number(row.id), popularity: pop });
+          }
+          candidates.sort((a, b) => b.popularity - a.popularity || a.id - b.id);
+
+          const workerCount = Math.min(maxWorkers, candidates.length);
+          await fs.mkdir("slices", { recursive: true });
+          const buckets = Array.from({ length: workerCount }, () => []);
+          for (let i = 0; i < candidates.length; i++) {
+            buckets[i % workerCount].push(candidates[i].id);
+          }
+          for (let w = 0; w < workerCount; w++) {
+            await fs.writeFile(`slices/slice-${w}.json`, JSON.stringify(buckets[w]));
+          }
+
+          const matrix = Array.from({ length: workerCount }, (_, i) => i);
+          console.log(`[PREPARE] export=${dateStr} unindexed=${candidates.length} workers=${workerCount}`);
+          await fs.appendFile(
+            process.env.GITHUB_OUTPUT,
+            `total=${candidates.length}\nexport_date=${dateStr}\nmatrix=${JSON.stringify(matrix)}\n`
+          );
+          EOF
+
+      - name: Upload slices
+        if: ${{ steps.prep.outputs.total != '0' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: movie-slices
+          path: slices/
+          retention-days: 1
+
+  fetch:
+    needs: prepare
+    if: ${{ needs.prepare.outputs.total != '0' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: movie-slices
+          path: slices
+
+      - name: Fetch TMDB movie slice
+        env:
+          WORKER_ID: ${{ matrix.worker }}
+          CONCURRENCY: ${{ inputs.concurrency }}
+          TMDB_ACCESS_TOKEN: ${{ secrets.TMDB_ACCESS_TOKEN }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          node --input-type=module << 'EOF'
+          import fs from "node:fs/promises";
+          import {
+            loadConfig,
+            tmdbFetchJson,
+            normalizeImdbId,
+            normalizeLangCode,
+            runPool,
+          } from "./scripts/lib.mjs";
+
+          const cfg = await loadConfig();
+          const worker = process.env.WORKER_ID;
+          const concurrency = Number(process.env.CONCURRENCY || 22);
+          const timeoutMs = Number(cfg.tmdb?.requestTimeoutMs || 8000);
+          const ids = JSON.parse(await fs.readFile(`slices/slice-${worker}.json`, "utf8"));
+
+          const records = {};
+          const notFound = [];
+          let failed = 0;
+
+          await runPool(ids, concurrency, async (id) => {
+            const res = await tmdbFetchJson(
+              `/movie/${id}`,
+              { append_to_response: "external_ids" },
+              timeoutMs
+            );
+            if (res.status === 404) {
+              notFound.push(String(id));
+              return;
+            }
+            if (!res.data) {
+              failed++;
+              return;
+            }
+            const orig = normalizeLangCode(res.data.original_language);
+            const spokenSet = new Set();
+            if (Array.isArray(res.data.spoken_languages)) {
+              for (const lang of res.data.spoken_languages) {
+                const code = normalizeLangCode(lang?.iso_639_1);
+                if (code) spokenSet.add(code);
+              }
+            }
+            const imdb = normalizeImdbId(res.data.imdb_id || res.data.external_ids?.imdb_id);
+            const rec = {};
+            if (imdb) rec.imdb = imdb;
+            if (orig) rec.orig = orig;
+            rec.spoken = [...spokenSet].sort();
+            records[String(id)] = rec;
+          });
+
+          await fs.mkdir("out", { recursive: true });
+          await fs.writeFile(`out/result-${worker}.json`, JSON.stringify({ records, notFound }));
+          console.log(`[WORKER ${worker}] total=${ids.length} ok=${Object.keys(records).length} notFound=${notFound.length} failed=${failed}`);
+          EOF
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: movie-result-${{ matrix.worker }}
+          path: out/result-${{ matrix.worker }}.json
+          retention-days: 1
+
+  merge:
+    needs: [prepare, fetch]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.total != '0' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: movie-result-*
+          merge-multiple: true
+          path: results
+
+      - name: Merge shards & update state
+        env:
+          TOTAL_UNINDEXED: ${{ needs.prepare.outputs.total }}
+          EXPORT_DATE: ${{ needs.prepare.outputs.export_date }}
+        run: |
+          node --input-type=module << 'EOF'
+          import fs from "node:fs/promises";
+          import path from "node:path";
+          import {
+            ROOT_DIR,
+            loadConfig,
+            readJson,
+            writeJsonPretty,
+            ShardStore,
+          } from "./scripts/lib.mjs";
+
+          const cfg = await loadConfig();
+          const shardSize = Number(cfg.sharding?.tmdbShardSize || 10000);
+          const store = new ShardStore(path.join(ROOT_DIR, "data", "tmdb", "movie"), shardSize);
+          const cursorPath = path.join(ROOT_DIR, "state", "tmdb_cursor.json");
+          const skip404Path = path.join(ROOT_DIR, "state", "tmdb_404.json");
+
+          const cursor = (await readJson(cursorPath, {})) || {};
+          cursor.remainingUnindexed = cursor.remainingUnindexed || {};
+          const skip404Raw = (await readJson(skip404Path, { movie: [], tv: [] })) || { movie: [], tv: [] };
+          const skip404Set = new Set((skip404Raw.movie || []).map(String));
+
+          const files = (await fs.readdir("results")).filter((f) => f.endsWith(".json")).sort();
+          let updated = 0;
+          let added404 = 0;
+
+          for (const file of files) {
+            const payload = JSON.parse(await fs.readFile(path.join("results", file), "utf8"));
+            for (const [idStr, rec] of Object.entries(payload.records || {})) {
+              const changed = await store.setByNumericId(Number(idStr), rec);
+              if (changed) updated++;
+            }
+            for (const idStr of payload.notFound || []) {
+              if (!skip404Set.has(String(idStr))) {
+                skip404Set.add(String(idStr));
+                added404++;
+              }
+            }
+          }
+
+          const shardsWritten = await store.flush();
+          skip404Raw.movie = [...skip404Set].sort((a, b) => Number(a) - Number(b));
+
+          const totalPlanned = Number(process.env.TOTAL_UNINDEXED || 0);
+          cursor.lastExportDate = process.env.EXPORT_DATE || cursor.lastExportDate;
+          cursor.lastSeedRun = new Date().toISOString();
+          cursor.remainingUnindexed.movie = Math.max(0, totalPlanned - updated - added404);
+
+          await writeJsonPretty(cursorPath, cursor);
+          await writeJsonPretty(skip404Path, skip404Raw);
+          console.log(`[MERGE] files=${files.length} updated=${updated} added404=${added404} shardsWritten=${shardsWritten} remaining=${cursor.remainingUnindexed.movie}`);
+          EOF
+
+      - name: Rebuild unified IMDb index
+        run: node scripts/build-index.mjs
+
+      - name: Commit & push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ state/
+          if git diff --cached --quiet; then
+            echo "No movie changes to commit."
+          else
+            git commit -m "data: fast parallel TMDB movie backfill"
+            git pull --rebase origin "${{ github.ref_name }}" || true
+            git push
+          fi
