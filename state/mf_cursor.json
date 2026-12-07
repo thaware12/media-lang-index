@@ -1,1 +1,210 @@
-{}
+{
+  "catalogs": {
+    "movie:hindi_dubbed": {
+      "lang": "hi",
+      "nextSkip": 400,
+      "done": false,
+      "lastChecked": "2026-12-07T22:39:53.444Z"
+    },
+    "series:hindi_series": {
+      "lang": "hi",
+      "nextSkip": 61,
+      "done": true,
+      "lastChecked": "2026-12-07T22:37:28.913Z"
+    },
+    "movie:hindi_hdrip": {
+      "lang": "hi",
+      "nextSkip": 400,
+      "done": false,
+      "lastChecked": "2026-12-07T22:39:57.210Z"
+    },
+    "movie:hindi_tcrip": {
+      "lang": "hi",
+      "nextSkip": 161,
+      "done": true,
+      "lastChecked": "2026-12-07T22:39:05.175Z"
+    },
+    "movie:hindi_old": {
+      "lang": "hi",
+      "nextSkip": 3,
+      "done": true,
+      "lastChecked": "2026-12-07T22:35:34.287Z"
+    },
+    "movie:english_hdrip": {
+      "lang": "en",
+      "nextSkip": 331,
+      "done": false,
+      "lastChecked": "2026-12-07T22:40:00.863Z"
+    },
+    "movie:english_tcrip": {
+      "lang": "en",
+      "nextSkip": 31,
+      "done": true,
+      "lastChecked": "2026-12-07T22:37:43.615Z"
+    },
+    "movie:tamil_hdrip": {
+      "lang": "ta",
+      "nextSkip": 400,
+      "done": false,
+      "lastChecked": "2026-12-07T22:40:04.616Z"
+    },
+    "movie:tamil_tcrip": {
+      "lang": "ta",
+      "nextSkip": 274,
+      "done": true,
+      "lastChecked": "2026-12-07T22:40:08.472Z"
+    },
+    "movie:tamil_dubbed": {
+      "lang": "ta",
+      "nextSkip": 400,
+      "done": false,
+      "lastChecked": "2026-12-07T22:40:12.264Z"
+    },
+    "movie:tamil_old": {
+      "lang": "ta",
+      "nextSkip": 29,
+      "done": true,
+      "lastChecked": "2026-12-07T22:37:58.729Z"
+    },
+    "movie:telugu_hdrip": {
+      "lang": "te",
+      "nextSkip": 300,
+      "done": false,
+      "lastChecked": "2026-12-07T22:39:23.737Z"
+    },
+    "movie:telugu_tcrip": {
+      "lang": "te",
+      "nextSkip": 190,
+      "done": true,
+      "lastChecked": "2026-12-07T22:39:27.530Z"
+    },
+    "movie:telugu_dubbed": {
+      "lang": "te",
+      "nextSkip": 300,
+      "done": false,
+      "lastChecked": "2026-12-07T22:39:31.272Z"
+    },
+    "movie:telugu_old": {
+      "lang": "te",
+      "nextSkip": 3,
+      "done": true,
+      "lastChecked": "2026-12-07T22:36:11.265Z"
+    },
+    "movie:malayalam_hdrip": {
+      "lang": "ml",
+      "nextSkip": 300,
+      "done": false,
+      "lastChecked": "2026-12-07T22:39:35.013Z"
+    },
+    "movie:malayalam_tcrip": {
+      "lang": "ml",
+      "nextSkip": 122,
+      "done": true,
+      "lastChecked": "2026-12-07T22:38:17.367Z"
+    },
+    "movie:malayalam_dubbed": {
+      "lang": "ml",
+      "nextSkip": 54,
+      "done": true,
+      "lastChecked": "2026-12-07T22:38:21.006Z"
+    },
+    "movie:malayalam_old": {
+      "lang": "ml",
+      "nextSkip": 6,
+      "done": true,
+      "lastChecked": "2026-12-07T22:36:26.038Z"
+    },
+    "movie:kannada_hdrip": {
+      "lang": "kn",
+      "nextSkip": 300,
+      "done": false,
+      "lastChecked": "2026-12-07T22:39:38.759Z"
+    },
+    "movie:kannada_tcrip": {
+      "lang": "kn",
+      "nextSkip": 105,
+      "done": true,
+      "lastChecked": "2026-12-07T22:38:28.431Z"
+    },
+    "movie:kannada_dubbed": {
+      "lang": "kn",
+      "nextSkip": 53,
+      "done": true,
+      "lastChecked": "2026-12-07T22:38:32.073Z"
+    },
+    "movie:kannada_old": {
+      "lang": "kn",
+      "nextSkip": 5,
+      "done": true,
+      "lastChecked": "2026-12-07T22:36:41.013Z"
+    },
+    "movie:arabic_movies": {
+      "lang": "ar",
+      "nextSkip": 300,
+      "done": false,
+      "lastChecked": "2026-12-07T22:39:42.411Z"
+    },
+    "movie:bangla_movies": {
+      "lang": "bn",
+      "nextSkip": 3,
+      "done": true,
+      "lastChecked": "2026-12-07T22:36:48.333Z"
+    },
+    "movie:punjabi_movies": {
+      "lang": "pa",
+      "nextSkip": 3,
+      "done": true,
+      "lastChecked": "2026-12-07T22:36:51.976Z"
+    },
+    "series:english_series": {
+      "lang": "en",
+      "nextSkip": 50,
+      "done": true,
+      "lastChecked": "2026-12-07T22:38:39.362Z"
+    },
+    "series:tamil_series": {
+      "lang": "ta",
+      "nextSkip": 222,
+      "done": true,
+      "lastChecked": "2026-12-07T22:39:46.056Z"
+    },
+    "series:telugu_series": {
+      "lang": "te",
+      "nextSkip": 71,
+      "done": true,
+      "lastChecked": "2026-12-07T22:38:46.744Z"
+    },
+    "series:malayalam_series": {
+      "lang": "ml",
+      "nextSkip": 26,
+      "done": true,
+      "lastChecked": "2026-12-07T22:38:50.385Z"
+    },
+    "series:kannada_series": {
+      "lang": "kn",
+      "nextSkip": 23,
+      "done": true,
+      "lastChecked": "2026-12-07T22:37:10.492Z"
+    },
+    "series:arabic_series": {
+      "lang": "ar",
+      "nextSkip": 300,
+      "done": false,
+      "lastChecked": "2026-12-07T22:39:49.704Z"
+    },
+    "series:bangla_series": {
+      "lang": "bn",
+      "nextSkip": 2,
+      "done": true,
+      "lastChecked": "2026-12-07T22:37:17.860Z"
+    },
+    "series:punjabi_series": {
+      "lang": "pa",
+      "nextSkip": 0,
+      "done": true,
+      "lastChecked": "2026-12-07T22:37:21.499Z"
+    }
+  },
+  "lastSeedRun": "2026-12-07T22:40:12.264Z",
+  "lastManifestUrl": "https://mediafusionfortheweebs.midnightignite.me/D-hYD_HaMWEEb6MfX4_Io2M7DLHVo5lXAmZEh4Euzov0ps4Wz31INZZ-7A1qVORI7FCe7fKVS3Yov0nfuTYeYpCtCx6c68ke8c7O4v7Y6fZeasceuaLuZEyjKX-KOJOk6a9iKUou-Dg2dj5GPznmeJoifr3OOOknwz0xQcdmWZcjHI8r99l26FpmENHnPvErdqevontU3tnzRZBRqVgRZq34RKlzCkuUu7dF5xVLFmBcggP7Vy2A64_KdxnMqWyMxdCuGW7e3vptlOSroaaE6aUVy2MGTk1WNZXvLUWFdpW8uC_QZ_fEABzE-6F-6YDY917yJqV8yBpB4fnRW0If9qmMOaGA0b0n3ZT8xOYoIfXk0cJN1q0rm9XT-0Zp3LdVXM6v9tTRyoAUdBdLdt-h_7iJ6LOubEZnHS5zYGWhwU8OUgvDiYHorU0XVHDQEk4hVf9QNMpf5DS8rBgj-EfpjzF5S1cePmEdATVUIwiejggUDPfkz6zFzHPIATNll835zKJypyOz4ACdzhF72QfsqlsdaTdvjlKO4PjpGwvARmqJbRWahmN5AepCqdXN5TLS7UaHRvjqm1LAmqdbqUwnvk8hjoJoL_UthIKy1WpsbHfTPsUeQpJy0rbZ8CmRkvg_snIv2gCblxg-cTHQGPQTjtRBVU1MnfTVtyrcsLPJCZHF1ov6vU_YWAC1NCNMsr9-PjjQR7yc0CEK8YwGC_oWdzsx2s5jjv_6pvFGzG0DWkXM5t0AqrnkEc83KzcNxm6MD2vxjfgBg1JThviTx8PuiKUWtaG7pk40xbNg2DJsS05WQgK6gDJECbw3kSdpbAR4edvdVO-xUl51Cv10CAxRYug2w-IfQNs_LRGDG8PdYrU9j01eibrbt944BQL6ULB7pVyiX94_DiDBviFzm3ZjmbSoCSJlWY577DrqVaLbanBqc-bsxpePyr_lxm6yqnxHfBicv6uM2opH22vmKB_XHOMVFjtOiVN94wdWg9llH0LOPZUszS2ZFmSlB3ftF7PEZqk3m3IVEyFBXCdyqPbtz7sUUb8FsLy7TtJkgSbMbsZH3YGWzsEGUJX5DbZRRUlsZU9xP6VlK7KY_vkvcUs26sBAKCsDn7vnc6Wjvj7Jbleu57VKmJGVsIHHlTOfOhvKYPD9E9P9PLA4bBf2XnTtjvg91hO5iADXtBjLsL9wvkeC0IQAPFmqGU7zT1mmkh3HJy3aXn8htkJUwEw5hsU_L3jcvXwM_3HAROmvV4kmwzSN0pw8X1Ttjnpk35RLCOhsFCUM78Xp10deM4ZgFruoSNqV7dNLjKZBPRzA30ygE1N0aOrzyxHMuA1sFOFRCfvYCbqS9X4edlQZagbQNnplQcBbg7g61lyfuDH3xGDIopbejJLzyJH2xLLTeoZW7XuBBa8xR4Nk5AzK1dYNNcbqeflRe_v94oDl6RXHDVgHSwZBErlnfxzjHXHURPadBGvM5YqBb8tTA3YJBGOTTzXM-0QkVaklRPylLAfxUNbvOB5kJE2i1XQQQcPi7y45JBkRv08S_9lqztD5j0NyUirvnHGECK3sk2bcCIrwqj50ykgiKfw4_nWVjIlRM-Mu3wqui2J1sVbrOEfScBI2DtPX7cF-mqkYEvS2qqpEHsuJ5s-QwDFgNBuw9W0d9Nhqbl9qufvJGka8Jz3hOfCuRqgUnGWTHINrqlt4JfYHT_7yEbam-D7nRd0wuSmn3TACZQi9Cd1II3mHU19yoDLm0s3_NAIII9hWzRn9lJ2Nmk5uHFwmol97STFxCoiLKm1MPOe1vpzs_NrIMSowB6P6HCreu8f4-MMn0f-PkbAHh2xKvSnYXwWjmhjqC_w7D8Vtw4r-JspcH7ITTJC4lCzLxt1nEVZeapccW2i_tuQQ4dPIrLrI0Mivd8qX-RvgnwW73WJ7nWV1Uw8qc5caPsAujsXfoa_osK9JFNJ5pylcMPreM50nd8H6-L3wBGWmZlMq-T8PJAF7uFTBPD1v9yyqx3srACFDJr7xfDOq0i4NAvdxt3iNjkMKNvEmHfVZzUhZj_0yKgVngCvCkOcONweRzIHuQqH4gZFuIj9WdLEuKlsUYHp-KQhOJz128Le-Ep6z-onJ0CmK4gGnqflIg_nLMW25ENFTOHHcPjvEq5jB6DZ5C6xNH0Koyxkcamlc__mdaALroFMJCJErH5jSOS5zkKQ7WN4CRTZJeSxvNZaRMVwR_ql3ZmpDNrnCO6WGgsAlQ4kxqpM7qAXucyn2CUz0y3GeA3Zw/manifest.json"
+}

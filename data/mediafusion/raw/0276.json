@@ -1,10 +1,12 @@
 {
-  "tt27604215": {"type":"movie","langs":["hi"]},
+  "tt27604215": {"type":"movie","langs":["hi","ta","te"]},
   "tt27610443": {"type":"movie","langs":["hi","kn","ml"]},
   "tt27610677": {"type":"movie","langs":["te"]},
-  "tt27611340": {"type":"movie","langs":["te"]},
+  "tt27610832": {"type":"movie","langs":["hi"]},
+  "tt27611340": {"type":"movie","langs":["hi","kn","te"]},
+  "tt27613895": {"type":"movie","langs":["en"]},
   "tt27618691": {"type":"tv","langs":["ml","ta"]},
-  "tt27621210": {"type":"movie","langs":["hi","kn","ml"]},
+  "tt27621210": {"type":"movie","langs":["hi","kn","ml","ta","te"]},
   "tt27621970": {"type":"movie","langs":["en"]},
   "tt27627480": {"type":"movie","langs":["ar"]},
   "tt27629220": {"type":"movie","langs":["en","hi","ta","te"]},
@@ -21,5 +23,7 @@
   "tt27671792": {"type":"movie","langs":["hi"]},
   "tt27673536": {"type":"movie","langs":["hi"]},
   "tt27675815": {"type":"movie","langs":["pa"]},
-  "tt27679608": {"type":"movie","langs":["hi"]}
+  "tt27679608": {"type":"movie","langs":["hi"]},
+  "tt27681354": {"type":"movie","langs":["en","ta"]},
+  "tt27687877": {"type":"movie","langs":["ta"]}
 }

@@ -3,10 +3,13 @@
   "tt30007748": {"type":"movie","langs":["te"]},
   "tt30013461": {"type":"movie","langs":["ml"]},
   "tt30017619": {"type":"movie","langs":["en"]},
+  "tt30018040": {"type":"movie","langs":["hi"]},
   "tt30024043": {"type":"movie","langs":["hi"]},
   "tt30027789": {"type":"movie","langs":["ta"]},
   "tt30050236": {"type":"movie","langs":["kn","ml"]},
+  "tt30050756": {"type":"movie","langs":["hi","ta","te"]},
+  "tt30057084": {"type":"movie","langs":["hi","te"]},
   "tt30063915": {"type":"tv","langs":["en"]},
-  "tt30068605": {"type":"movie","langs":["hi","kn","ml","te"]},
+  "tt30068605": {"type":"movie","langs":["hi","kn","ml","ta","te"]},
   "tt30089457": {"type":"movie","langs":["hi","kn","ml"]}
 }
