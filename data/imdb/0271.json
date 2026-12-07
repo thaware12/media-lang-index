@@ -1,10 +1,25 @@
 {
+  "tt27110516": {"tmdb":1214314,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
+  "tt27111295": {"tmdb":154084,"type":"tv","orig":"en","spoken":["en","hi"],"mf":[]},
+  "tt27116016": {"tmdb":1077280,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
+  "tt27118258": {"tmdb":1089737,"type":"movie","orig":"te","spoken":["te"],"mf":["kn","ml","te"]},
+  "tt27118357": {"tmdb":927342,"type":"movie","orig":"ta","spoken":["ta"],"mf":[]},
   "tt27124947": {"tmdb":1209723,"type":"movie","orig":"hi","spoken":["hi"],"mf":[]},
+  "tt27128495": {"tmdb":962640,"type":"movie","orig":"kn","spoken":["kn"],"mf":[]},
   "tt27131358": {"tmdb":1100099,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
+  "tt27135274": {"tmdb":222233,"type":"tv","orig":"ko","spoken":["ko"],"mf":[]},
+  "tt27138517": {"tmdb":1260893,"type":"movie","orig":"kn","spoken":["kn"],"mf":["kn"]},
+  "tt27145269": {"tmdb":1100795,"type":"movie","orig":"en","spoken":["en","io"],"mf":[]},
   "tt27155038": {"tmdb":1040148,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
-  "tt27165187": {"tmdb":1101383,"type":"movie","orig":"en","spoken":["en","es","pt"],"mf":[]},
+  "tt27159491": {"tmdb":204891,"type":"tv","orig":"bn","spoken":["bn"],"mf":[]},
+  "tt27165187": {"tmdb":1101383,"type":"movie","orig":"en","spoken":["en","es","pt"],"mf":["en","ta"]},
+  "tt27170661": {"tmdb":78109,"type":"tv","orig":"ja","spoken":["ja"],"mf":[]},
+  "tt27171077": {"tmdb":1120762,"type":"movie","orig":"te","spoken":["te"],"mf":["hi","te"]},
   "tt27171564": {"tmdb":197906,"type":"tv","orig":"zh","spoken":["cn","zh"],"mf":[]},
   "tt27187054": {"tmdb":222623,"type":"tv","orig":"ja","spoken":["ja"],"mf":[]},
+  "tt27187061": {"tmdb":1094448,"type":"movie","orig":"ja","spoken":["ja"],"mf":[]},
   "tt27192640": {"tmdb":1213227,"type":"movie","orig":"ta","spoken":["ta"],"mf":[]},
-  "tt27196021": {"tmdb":1102493,"type":"movie","orig":"en","spoken":["en"],"mf":[]}
+  "tt27192829": {"tmdb":1303162,"type":"movie","orig":"ja","spoken":["ja"],"mf":[]},
+  "tt27196021": {"tmdb":1102493,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
+  "tt27197387": {"tmdb":1102776,"type":"movie","orig":"fr","spoken":["fr"],"mf":[]}
 }
