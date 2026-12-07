@@ -1,9 +1,13 @@
 {
   "tt26315487": {"type":"tv","langs":["ar"]},
-  "tt26316907": {"type":"movie","langs":["kn","ml","ta"]},
+  "tt26316897": {"type":"movie","langs":["ml"]},
+  "tt26316907": {"type":"movie","langs":["hi","kn","ml","ta"]},
   "tt26319590": {"type":"movie","langs":["hi","ta"]},
-  "tt26324936": {"type":"movie","langs":["kn","ml"]},
+  "tt26324936": {"type":"movie","langs":["kn","ml","ta","te"]},
+  "tt26327164": {"type":"movie","langs":["ta"]},
+  "tt26337526": {"type":"movie","langs":["kn","ml"]},
   "tt26342662": {"type":"movie","langs":["en"]},
   "tt26345633": {"type":"movie","langs":["ta","te"]},
-  "tt26345670": {"type":"movie","langs":["hi","ta"]}
+  "tt26345670": {"type":"movie","langs":["hi","ta"]},
+  "tt26381889": {"type":"movie","langs":["kn"]}
 }
