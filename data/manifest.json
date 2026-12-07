@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T22:02:54.918Z",
+  "updatedAt": "2026-12-07T22:08:13.761Z",
   "sharding": {
     "tmdbShardSize": 10000,
     "imdbShardSize": 100000
