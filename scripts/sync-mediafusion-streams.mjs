@@ -11,8 +11,6 @@ import {
   writeJsonCompact,
   writeJsonPretty,
   fetchWithRetry,
-  normalizeImdbId,
-  normalizeLangCode,
   parseImdbNumeric,
   shardKeyForNumeric,
   formatUtcDate,
@@ -21,56 +19,59 @@ import {
   parseCliArgs,
 } from "./lib.mjs";
 
+// Strictly full language names + unambiguous 3-letter codes (zero 2-letter tokens)
 const LANG_TOKEN_TO_ISO = {
-  en: "en", eng: "en", english: "en",
-  hi: "hi", hin: "hi", hindi: "hi",
-  ta: "ta", tam: "ta", tamil: "ta",
-  te: "te", tel: "te", telugu: "te",
-  ml: "ml", mal: "ml", malayalam: "ml",
-  kn: "kn", kan: "kn", kannada: "kn",
-  mr: "mr", mar: "mr", marathi: "mr",
-  bn: "bn", ben: "bn", bengali: "bn", bangla: "bn",
-  pa: "pa", pun: "pa", pan: "pa", punjabi: "pa",
-  gu: "gu", guj: "gu", gujarati: "gu",
-  ur: "ur", urd: "ur", urdu: "ur",
-  or: "or", ori: "or", odia: "or", oriya: "or",
-  as: "as", asm: "as", assamese: "as",
+  eng: "en", english: "en",
+  hin: "hi", hindi: "hi",
+  tam: "ta", tamil: "ta",
+  tel: "te", telugu: "te",
+  mal: "ml", malayalam: "ml",
+  kan: "kn", kannada: "kn",
+  mar: "mr", marathi: "mr",
+  bengali: "bn", bangla: "bn",
+  pun: "pa", punjabi: "pa",
+  guj: "gu", gujarati: "gu",
+  urd: "ur", urdu: "ur",
+  odia: "or", oriya: "or",
+  assamese: "as",
   bho: "bh", bhojpuri: "bh",
-  ja: "ja", jpn: "ja", jap: "ja", japanese: "ja",
-  ko: "ko", kor: "ko", korean: "ko",
-  zh: "zh", chi: "zh", zho: "zh", chinese: "zh", mandarin: "zh", cantonese: "zh",
-  es: "es", spa: "es", spanish: "es", latino: "es", castilian: "es",
-  fr: "fr", fre: "fr", fra: "fr", french: "fr",
-  de: "de", ger: "de", deu: "de", german: "de",
-  it: "it", ita: "it", italian: "it",
-  pt: "pt", por: "pt", portuguese: "pt",
-  ru: "ru", rus: "ru", russian: "ru",
-  pl: "pl", pol: "pl", polish: "pl",
-  tr: "tr", tur: "tr", turkish: "tr",
-  ar: "ar", ara: "ar", arabic: "ar",
-  th: "th", tha: "th", thai: "th",
-  vi: "vi", vie: "vi", vietnamese: "vi",
-  id: "id", ind: "id", indonesian: "id",
-  ms: "ms", may: "ms", msa: "ms", malay: "ms",
-  tl: "tl", tgl: "tl", tagalog: "tl", filipino: "tl",
-  nl: "nl", dut: "nl", nld: "nl", dutch: "nl",
-  sv: "sv", swe: "sv", swedish: "sv",
-  no: "no", nor: "no", norwegian: "no",
-  da: "da", dan: "da", danish: "da",
-  fi: "fi", fin: "fi", finnish: "fi",
-  cs: "cs", cze: "cs", ces: "cs", czech: "cs",
-  sk: "sk", slo: "sk", slk: "sk", slovak: "sk",
-  hu: "hu", hun: "hu", hungarian: "hu",
-  ro: "ro", rum: "ro", ron: "ro", romanian: "ro",
-  el: "el", gre: "el", ell: "el", greek: "el",
-  he: "he", heb: "he", hebrew: "he",
-  uk: "uk", ukr: "uk", ukrainian: "uk",
-  fa: "fa", per: "fa", fas: "fa", persian: "fa", farsi: "fa",
-  sr: "sr", srp: "sr", serbian: "sr",
-  hr: "hr", hrv: "hr", croatian: "hr",
-  bg: "bg", bul: "bg", bulgarian: "bg",
-  ca: "ca", cat: "ca", catalan: "ca",
+  jpn: "ja", japanese: "ja",
+  kor: "ko", korean: "ko",
+  zho: "zh", chinese: "zh", mandarin: "zh", cantonese: "zh",
+  spa: "es", spanish: "es", latino: "es", castilian: "es",
+  fre: "fr", fra: "fr", french: "fr",
+  ger: "de", deu: "de", german: "de",
+  ita: "it", italian: "it",
+  por: "pt", portuguese: "pt", brazilian: "pt",
+  rus: "ru", russian: "ru",
+  pol: "pl", polish: "pl",
+  tur: "tr", turkish: "tr",
+  arabic: "ar",
+  tha: "th", thai: "th",
+  vie: "vi", vietnamese: "vi",
+  indonesian: "id",
+  msa: "ms", malay: "ms",
+  tgl: "tl", tagalog: "tl", filipino: "tl",
+  nld: "nl", dutch: "nl",
+  swe: "sv", swedish: "sv",
+  norwegian: "no",
+  danish: "da",
+  finnish: "fi",
+  ces: "cs", czech: "cs",
+  slk: "sk", slovak: "sk",
+  hungarian: "hu",
+  ron: "ro", romanian: "ro",
+  ell: "el", greek: "el",
+  heb: "he", hebrew: "he",
+  ukr: "uk", ukrainian: "uk",
+  fas: "fa", persian: "fa", farsi: "fa",
+  srp: "sr", serbian: "sr",
+  hrv: "hr", croatian: "hr",
+  bul: "bg", bulgarian: "bg",
+  catalan: "ca",
 };
+
+const VALID_ISO_CODES = new Set(Object.values(LANG_TOKEN_TO_ISO));
 
 function getManifestBaseUrl(cfg) {
   const envUrl = (process.env.MEDIAFUSION_MANIFEST_URL || "").trim();
@@ -83,25 +84,20 @@ function getManifestBaseUrl(cfg) {
 }
 
 function mapTokenToIso(rawToken) {
-  const clean = String(rawToken || "")
-    .toLowerCase()
-    .replace(/[^a-z]/g, "");
-  if (!clean) return null;
-  if (LANG_TOKEN_TO_ISO[clean]) return LANG_TOKEN_TO_ISO[clean];
-  if (clean.length === 2) return normalizeLangCode(clean);
-  return null;
+  const trimmed = String(rawToken || "")
+    .trim()
+    .replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, "");
+  // Reject tokens with digits or under 3 letters (AC3, AV1, MP4, 6Ch, S01E01, HD, DV)
+  if (!/^[a-zA-Z]{3,}$/.test(trimmed)) return null;
+  return LANG_TOKEN_TO_ISO[trimmed.toLowerCase()] || null;
 }
 
-// Parses MediaFusion's structured audio line (🌐 English | Hindi | Tamil ...)
-// across all playable streams; falls back to strict audio-only filename tags
-// only when a stream lacks the 🌐 line so subtitle tags never pollute results.
 function extractLanguagesFromStreams(streams) {
   const found = new Set();
   if (!Array.isArray(streams)) return [];
 
   for (const s of streams) {
     if (!s || typeof s !== "object") continue;
-    // Skip placeholder/error cards that aren't real streams
     if (!s.infoHash && !s.url && !s.externalUrl) continue;
 
     const text = [s.description, s.title, s.name].filter(Boolean).join("\n");
@@ -109,7 +105,7 @@ function extractLanguagesFromStreams(streams) {
 
     if (globeMatches.length > 0) {
       for (const m of globeMatches) {
-        const parts = m[1].split(/[|,/+•&()[\]]+/);
+        const parts = m[1].split(/[|,/+•&()[\]\s]+/);
         for (const p of parts) {
           const code = mapTokenToIso(p);
           if (code) found.add(code);
@@ -118,14 +114,13 @@ function extractLanguagesFromStreams(streams) {
       continue;
     }
 
-    // Strict fallback only when 🌐 line is absent: look for explicit audio brackets
+    // Strict fallback only when 🌐 line is absent
     const fname = [s.behaviorHints?.filename, text].filter(Boolean).join(" ");
     const cleaned = fname.replace(
       /\b(?:e?subs?|msubs?|subtitles?|napisy)\b[^\]\)\n]*/gi,
       ""
     );
-    const audioBlockRe =
-      /(?:\[|\(|\{)([^\]\)\}]{2,80})(?:\]|\)|\})/g;
+    const audioBlockRe = /(?:\[|\(|\{)([^\]\)\}]{3,80})(?:\]|\)|\})/g;
     for (const m of cleaned.matchAll(audioBlockRe)) {
       const chunk = m[1];
       if (!/(?:dual|multi|audio|dub|5\.1|7\.1|2\.0|ddp?|aac|ac3|atmos|lektor|\+)/i.test(chunk)) {
@@ -139,6 +134,53 @@ function extractLanguagesFromStreams(streams) {
   }
 
   return [...found].sort();
+}
+
+// Removes any bogus language codes from earlier runs in data/mediafusion/raw and langs
+async function purgeInvalidLangs() {
+  const rawDir = path.join(ROOT_DIR, "data", "mediafusion", "raw");
+  let cleanedShards = 0;
+
+  if (existsSync(rawDir)) {
+    const files = (await fs.readdir(rawDir)).filter((f) => f.endsWith(".json"));
+    for (const file of files) {
+      const fullPath = path.join(rawDir, file);
+      const obj = await readJson(fullPath, {});
+      if (!obj) continue;
+      let dirty = false;
+      for (const rec of Object.values(obj)) {
+        if (!Array.isArray(rec?.langs)) continue;
+        const filtered = rec.langs.filter((l) => VALID_ISO_CODES.has(l));
+        if (filtered.length !== rec.langs.length) {
+          rec.langs = filtered;
+          dirty = true;
+        }
+      }
+      if (dirty) {
+        await writeJsonCompact(fullPath, obj);
+        cleanedShards++;
+      }
+    }
+  }
+
+  const langsDir = path.join(ROOT_DIR, "data", "mediafusion", "langs");
+  let deletedFiles = 0;
+  if (existsSync(langsDir)) {
+    const files = (await fs.readdir(langsDir)).filter((f) => f.endsWith(".json"));
+    for (const file of files) {
+      const code = file.replace(/\.json$/, "");
+      if (!VALID_ISO_CODES.has(code)) {
+        await fs.unlink(path.join(langsDir, file));
+        deletedFiles++;
+      }
+    }
+  }
+
+  if (cleanedShards > 0 || deletedFiles > 0) {
+    console.log(
+      `[MF-STREAMS] Cleaned invalid langs: rawShards=${cleanedShards} deletedLangFiles=${deletedFiles}`
+    );
+  }
 }
 
 async function loadTmdbPopularityMap(type) {
@@ -294,6 +336,8 @@ async function main() {
   const cfg = await loadConfig();
   const baseUrl = getManifestBaseUrl(cfg);
 
+  await purgeInvalidLangs();
+
   const imdbShardSize = Number(cfg.sharding?.imdbShardSize || 100000);
   const batchLimit = Math.max(
     1,
@@ -333,7 +377,6 @@ async function main() {
     item.lastDay = checkedMap.get(item.imdbId) || 0;
   }
 
-  // Sort globally by popularity descending (popular & recent titles first)
   allItems.sort(
     (a, b) =>
       b.pop - a.pop || b.mfCount - a.mfCount || b.imdbNum - a.imdbNum
@@ -346,10 +389,6 @@ async function main() {
     queue = allItems.filter((it) => it.lastDay === 0);
     initialUnchecked = queue.length;
   } else {
-    // Daily update mode:
-    // Tier 1: Any brand-new unchecked titles (100% immediate)
-    // Tier 2: Hot/popular titles or newest releases not checked in `hotRefreshDays` (catches EN -> EN+HI dubs)
-    // Tier 3: Rolling full-catalog sweep ordered by oldest `lastDay` first (catches old titles getting new packs)
     const tier1 = [];
     const tier2 = [];
     const tier3 = [];
@@ -446,7 +485,6 @@ async function main() {
 
   await Promise.all(Array.from({ length: concurrency }, () => worker()));
 
-  // Apply results sequentially (race-free shard writes)
   const mfStore = new ShardStore(
     path.join(ROOT_DIR, "data", "mediafusion", "raw"),
     imdbShardSize
