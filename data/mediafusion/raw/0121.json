@@ -1,4 +1,5 @@
 {
+  "tt12104930": {"type":"tv","langs":["de","fr"]},
   "tt12105800": {"type":"tv","langs":["en"]},
   "tt12117218": {"type":"tv","langs":["en"]},
   "tt12122350": {"type":"movie","langs":["ta"]},
@@ -12,6 +13,7 @@
   "tt12189310": {"type":"tv","langs":["en","hi"]},
   "tt12189502": {"type":"movie","langs":["te"]},
   "tt12193632": {"type":"tv","langs":["ta"]},
+  "tt12193804": {"type":"movie","langs":["en","es","fr","hi","hu","it","pl","pt","ru","ta","te","uk"]},
   "tt12197698": {"type":"tv","langs":["de","en","ru"]},
   "tt12198014": {"type":"tv","langs":["en","it"]}
 }

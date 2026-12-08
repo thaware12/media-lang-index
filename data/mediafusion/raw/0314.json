@@ -1,11 +1,13 @@
 {
   "tt31407004": {"type":"tv","langs":["en","es","fr","hi","it","ru","ta","te"]},
   "tt31407116": {"type":"tv","langs":["en","fr","hi","it"]},
+  "tt31411349": {"type":"movie","langs":["fr","ru"]},
   "tt31416854": {"type":"movie","langs":["ml"]},
   "tt31417054": {"type":"movie","langs":["kn","ml"]},
   "tt31425731": {"type":"movie","langs":["cs","en","es","fr","hi","hu","it","kn","ml","pl","pt","ro","ru","ta","te","th","uk"]},
   "tt31429675": {"type":"tv","langs":["en","fr","hi","it","ta","te"]},
   "tt31433402": {"type":"movie","langs":["cs","de","en","es","fr","hi","hu","it","pl","ru","uk","zh"]},
+  "tt31433766": {"type":"tv","langs":["fr","ru"]},
   "tt31433814": {"type":"tv","langs":["en","es","fr","hu","it","pl","pt","ru"]},
   "tt31434030": {"type":"movie","langs":["en","es","fr","hi","hu","it","pl","pt","ru","ta","te"]},
   "tt31434090": {"type":"movie","langs":["en"]},
@@ -13,6 +15,7 @@
   "tt31435295": {"type":"movie","langs":["kn"]},
   "tt31435642": {"type":"movie","langs":["kn","ml","ta","te"]},
   "tt31435652": {"type":"tv","langs":["fr"]},
+  "tt31435998": {"type":"tv","langs":["ru"]},
   "tt31436476": {"type":"movie","langs":["kn","ml","ta","te"]},
   "tt31436872": {"type":"movie","langs":["kn","te"]},
   "tt31438328": {"type":"tv","langs":["en","fr","hu","it","ru"]},
@@ -22,6 +25,7 @@
   "tt31450459": {"type":"movie","langs":["en","fr","hu","pl","ru","uk"]},
   "tt31451283": {"type":"movie","langs":["kn"]},
   "tt31455863": {"type":"movie","langs":["bn","hi","kn","ml","ta","te"]},
+  "tt31456973": {"type":"movie","langs":["cs","de","en","es","hi","hu","it","pl","ro","ru","ta","te"]},
   "tt31458276": {"type":"tv","langs":["en","fr","it","pl","ru"]},
   "tt31459006": {"type":"movie","langs":["ml"]},
   "tt31459404": {"type":"tv","langs":["ta"]},
@@ -36,5 +40,6 @@
   "tt31491800": {"type":"tv","langs":["ta"]},
   "tt31493275": {"type":"movie","langs":["te"]},
   "tt31495377": {"type":"tv","langs":["en","pl","ru"]},
+  "tt31495504": {"type":"movie","langs":["de","en","fr","it","pl","th"]},
   "tt31499843": {"type":"tv","langs":["ta"]}
 }

@@ -19,7 +19,7 @@
   "tt20045186": {"tmdb":972126,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt20048414": {"tmdb":245987,"type":"movie","orig":"ja","spoken":["ja"],"mf":[]},
   "tt20048494": {"tmdb":1435223,"type":"movie","orig":"vi","spoken":["vi"],"mf":[]},
-  "tt20048582": {"tmdb":976734,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
+  "tt20048582": {"tmdb":976734,"type":"movie","orig":"en","spoken":["en"],"mf":["cs","en","es","fr","hu","it","pl","ro","ru","uk"]},
   "tt20049298": {"tmdb":1318870,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt20049600": {"tmdb":1012661,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt20050716": {"tmdb":972837,"type":"movie","orig":"es","spoken":["ca","es"],"mf":[]},
@@ -34,6 +34,6 @@
   "tt20090310": {"tmdb":966633,"type":"movie","orig":"fr","spoken":["fr"],"mf":[]},
   "tt20092466": {"tmdb":968013,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt20093246": {"tmdb":972931,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
-  "tt20096840": {"tmdb":201420,"type":"tv","orig":"es","spoken":["es"],"mf":[]},
+  "tt20096840": {"tmdb":201420,"type":"tv","orig":"es","spoken":["es"],"mf":["es"]},
   "tt20097988": {"tmdb":1038439,"type":"movie","orig":"en","spoken":["en"],"mf":[]}
 }

@@ -2,7 +2,7 @@
   "tt25400540": {"type":"movie","langs":["hi","kn","ml","ta","te"]},
   "tt25401806": {"type":"movie","langs":["ta"]},
   "tt25402414": {"type":"movie","langs":["te"]},
-  "tt25402450": {"type":"movie","langs":["hi","ta"]},
+  "tt25402450": {"type":"movie","langs":["en","hi","ta","te"]},
   "tt25403492": {"type":"movie","langs":["hi","te"]},
   "tt25403636": {"type":"tv","langs":["ko"]},
   "tt25405130": {"type":"movie","langs":["ta"]},
@@ -11,5 +11,6 @@
   "tt25434168": {"type":"movie","langs":["kn","ml","ta","te"]},
   "tt25434258": {"type":"movie","langs":["hi"]},
   "tt25434562": {"type":"movie","langs":["ta"]},
-  "tt25434834": {"type":"movie","langs":["hi","kn","ml","ta","te"]}
+  "tt25434834": {"type":"movie","langs":["hi","kn","ml","ta","te"]},
+  "tt25471950": {"type":"movie","langs":["en","es","fr","it","ko","ru","uk"]}
 }
