@@ -8,6 +8,7 @@
   "tt12412888": {"type":"movie","langs":["ar","cs","en","es","fr","hi","hu","it","ko","pl","pt","ru","ta","te","uk","zh"]},
   "tt12415378": {"type":"tv","langs":["en"]},
   "tt12415504": {"type":"tv","langs":["en","fr","ja","ru","zh"]},
+  "tt12415670": {"type":"movie","langs":["cs","en","fr","ja","ro","zh"]},
   "tt12421472": {"type":"movie","langs":["en"]},
   "tt12421676": {"type":"tv","langs":["en"]},
   "tt12422308": {"type":"movie","langs":["ml","ta","te"]},
@@ -33,7 +34,10 @@
   "tt12464182": {"type":"tv","langs":["en"]},
   "tt12464204": {"type":"tv","langs":["en"]},
   "tt12472554": {"type":"movie","langs":["ml","ta"]},
+  "tt12477096": {"type":"movie","langs":["en","fr","ru"]},
   "tt12477480": {"type":"movie","langs":["de","en","es","fr","it","ko","pl","pt","ro","ru","zh"]},
   "tt12477660": {"type":"tv","langs":["zh"]},
-  "tt12477960": {"type":"tv","langs":["zh"]}
+  "tt12477960": {"type":"tv","langs":["zh"]},
+  "tt12481806": {"type":"movie","langs":["en","es","fr","hi","it","pl"]},
+  "tt12496706": {"type":"movie","langs":["bn","en","fr","hi","pl","pt","ru"]}
 }

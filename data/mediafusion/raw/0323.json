@@ -23,9 +23,10 @@
   "tt32324552": {"type":"movie","langs":["en","hi","kn","ml","ta","te"]},
   "tt32324638": {"type":"movie","langs":["te"]},
   "tt32327480": {"type":"movie","langs":["kn","ml","ta","te"]},
-  "tt32327574": {"type":"movie","langs":["hi","kn","ml","ta","te"]},
+  "tt32327574": {"type":"movie","langs":["en","hi","kn","ml","ta","te"]},
   "tt32327588": {"type":"tv","langs":["pl"]},
   "tt32328599": {"type":"tv","langs":["fr"]},
+  "tt32331377": {"type":"movie","langs":["en","es","fr","ru","uk"]},
   "tt32332404": {"type":"movie","langs":["en","es","fr","hi","hu","it","pl","ru","ta","te","zh"]},
   "tt32332642": {"type":"tv","langs":["en","ja"]},
   "tt32332831": {"type":"tv","langs":["en"]},
@@ -51,10 +52,11 @@
   "tt32359447": {"type":"movie","langs":["en","fr","it","ru"]},
   "tt32359454": {"type":"movie","langs":["kn"]},
   "tt32359602": {"type":"tv","langs":["nl","ru"]},
-  "tt32360696": {"type":"movie","langs":["hi","ta","te"]},
+  "tt32360696": {"type":"movie","langs":["cs","de","en","es","fr","hi","it","pl","ro","ru","ta","te","th"]},
   "tt32360916": {"type":"tv","langs":["en","fr","it","pl"]},
   "tt32361930": {"type":"tv","langs":["en","fr","it","ko","pl","ru","uk"]},
   "tt32362058": {"type":"movie","langs":["te"]},
+  "tt32362537": {"type":"movie","langs":["th"]},
   "tt32362695": {"type":"movie","langs":["hi","kn","ml","ta","te"]},
   "tt32362890": {"type":"movie","langs":["cs","da","en","es","fi","fr","hi","hu","it","no","pl","ru","sv","ta","te","th","uk","zh"]},
   "tt32367551": {"type":"tv","langs":["en"]},
@@ -77,5 +79,6 @@
   "tt32393988": {"type":"movie","langs":["en","es","fr","hi","hu","it","pl","pt","ta","te","uk"]},
   "tt32394984": {"type":"movie","langs":["en","fr","it","pl","pt","ru"]},
   "tt32395062": {"type":"movie","langs":["bn","cs","da","en","es","fi","fr","hi","it","no","pl","pt","ro","ru","sv","ta","te"]},
-  "tt32395862": {"type":"tv","langs":["en","fr","ja","pt"]}
+  "tt32395862": {"type":"tv","langs":["en","fr","ja","pt"]},
+  "tt32398150": {"type":"movie","langs":["fr","ru"]}
 }
