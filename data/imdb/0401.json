@@ -198,7 +198,7 @@
   "tt40184758": {"tmdb":1525648,"type":"movie","orig":"ta","spoken":["ta"],"mf":[]},
   "tt40184905": {"tmdb":1639958,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt40184910": {"tmdb":1310969,"type":"movie","orig":"te","spoken":["te"],"mf":[]},
-  "tt40184918": {"tmdb":315038,"type":"tv","orig":"ta","spoken":["ta"],"mf":["kn","ml","ta"]},
+  "tt40184918": {"tmdb":315038,"type":"tv","orig":"ta","spoken":["ta"],"mf":["en","hi","kn","ml","ta","te"]},
   "tt40184922": {"tmdb":1641789,"type":"movie","orig":"pt","spoken":["pt"],"mf":[]},
   "tt40184966": {"tmdb":1709470,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt40185028": {"tmdb":1642413,"type":"movie","orig":"fi","spoken":["fi"],"mf":[]},
@@ -220,7 +220,7 @@
   "tt40185425": {"tmdb":1061711,"type":"movie","orig":"de","spoken":[],"mf":[]},
   "tt40185429": {"tmdb":1679288,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt40185430": {"tmdb":1636106,"type":"movie","orig":"en","spoken":[],"mf":[]},
-  "tt40187050": {"tmdb":1632181,"type":"movie","orig":"es","spoken":["es"],"mf":[]},
+  "tt40187050": {"tmdb":1632181,"type":"movie","orig":"es","spoken":["es"],"mf":["es","pt"]},
   "tt40187051": {"tmdb":309842,"type":"tv","orig":"ar","spoken":["ar"],"mf":[]},
   "tt40188240": {"tmdb":1708239,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt40188247": {"tmdb":1743695,"type":"movie","orig":"es","spoken":["es","pt"],"mf":[]},
@@ -246,7 +246,7 @@
   "tt40197256": {"tmdb":315499,"type":"tv","orig":"en","spoken":[],"mf":[]},
   "tt40197278": {"tmdb":1642267,"type":"movie","orig":"it","spoken":[],"mf":[]},
   "tt40197339": {"tmdb":1708373,"type":"movie","orig":"en","spoken":[],"mf":[]},
-  "tt40197357": {"tmdb":295778,"type":"tv","orig":"en","spoken":["en","es"],"mf":["en","ta"]},
+  "tt40197357": {"tmdb":295778,"type":"tv","orig":"en","spoken":["en","es"],"mf":["de","en","es","fr","hu","it","pl","ru","ta"]},
   "tt40199582": {"tmdb":1723573,"type":"movie","orig":"sq","spoken":["sq"],"mf":[]},
   "tt40199732": {"tmdb":1810986,"type":"movie","orig":"de","spoken":["de"],"mf":[]}
 }

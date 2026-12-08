@@ -1,12 +1,18 @@
 {
+  "tt9721776": {"type":"tv","langs":["it","ru"]},
   "tt9737326": {"type":"tv","langs":["en"]},
+  "tt9742936": {"type":"tv","langs":["en","fr","pl","ru"]},
   "tt9760426": {"type":"movie","langs":["te"]},
+  "tt9764362": {"type":"movie","langs":["cs","de","en","es","fr","hu","it","ko","pl","pt","ru","uk","zh"]},
+  "tt9764386": {"type":"tv","langs":["en","es","fr","ru","sv"]},
   "tt9766160": {"type":"movie","langs":["ta"]},
   "tt9766280": {"type":"movie","langs":["hi"]},
   "tt9766332": {"type":"movie","langs":["hi"]},
   "tt9772798": {"type":"tv","langs":["ta"]},
   "tt9777462": {"type":"movie","langs":["hi","ta","te"]},
+  "tt9777666": {"type":"movie","langs":["cs","de","en","es","fr","hi","hu","it","ja","ko","pl","pt","ru","ta","te","uk","zh"]},
   "tt9778022": {"type":"tv","langs":["ta"]},
-  "tt9794044": {"type":"tv","langs":["en","hi","kn","ml","ta","te"]},
+  "tt9794044": {"type":"tv","langs":["de","en","es","fr","hi","hu","it","kn","ml","pl","ru","ta","te","uk","zh"]},
+  "tt9795876": {"type":"tv","langs":["bn","en","fr","it","ru"]},
   "tt9799984": {"type":"movie","langs":["te"]}
 }
