@@ -1,4 +1,5 @@
 {
+  "tt31909098": {"type":"tv","langs":["en","es","fr","it","ru"]},
   "tt31913142": {"type":"movie","langs":["ta"]},
   "tt31913215": {"type":"movie","langs":["ta"]},
   "tt31913505": {"type":"tv","langs":["hi","kn","ml","ta","te"]},
@@ -14,7 +15,7 @@
   "tt31925699": {"type":"tv","langs":["hi","kn","ml","ta","te"]},
   "tt31925820": {"type":"tv","langs":["hi"]},
   "tt31937954": {"type":"tv","langs":["en","fr","it","pl","ru"]},
-  "tt31938062": {"type":"tv","langs":["hi","kn","ta","te"]},
+  "tt31938062": {"type":"tv","langs":["da","en","es","fi","fr","hi","hu","it","kn","no","pl","ru","sv","ta","te","uk","zh"]},
   "tt31939390": {"type":"movie","langs":["hi","ta","te"]},
   "tt31940008": {"type":"tv","langs":["en","ja","pt"]},
   "tt31940233": {"type":"movie","langs":["hi"]},
@@ -26,15 +27,19 @@
   "tt31957431": {"type":"movie","langs":["hi","ta","te"]},
   "tt31958285": {"type":"movie","langs":["hi","kn","ml","ta","te"]},
   "tt31969600": {"type":"movie","langs":["hi","kn","ml","ta","te"]},
-  "tt31969655": {"type":"movie","langs":["hi","kn","ml","ta","te"]},
+  "tt31969655": {"type":"movie","langs":["en","hi","kn","ml","pt","ta","te"]},
   "tt31969779": {"type":"movie","langs":["hi"]},
+  "tt31973693": {"type":"movie","langs":["en","es","fr","hu","it","pl","pt","ro","ru","te","th","uk"]},
   "tt31974288": {"type":"tv","langs":["ta"]},
   "tt31974367": {"type":"tv","langs":["en","es","hi","it","ru","ta","te"]},
   "tt31975566": {"type":"tv","langs":["bn"]},
   "tt31975704": {"type":"movie","langs":["kn"]},
   "tt31975847": {"type":"tv","langs":["en","fr","ja","ta"]},
+  "tt31975855": {"type":"tv","langs":["en","fr","hi","ja"]},
   "tt31975872": {"type":"movie","langs":["kn"]},
   "tt31976012": {"type":"tv","langs":["en"]},
+  "tt31976070": {"type":"tv","langs":["fr","ja"]},
   "tt31976125": {"type":"tv","langs":["fr"]},
-  "tt31998881": {"type":"movie","langs":["kn","ml"]}
+  "tt31987295": {"type":"tv","langs":["en","fr","it","pl","ru"]},
+  "tt31998881": {"type":"movie","langs":["bn","cs","en","es","fr","hi","it","kn","ml","pl","ro","ru","ta","te","th"]}
 }
