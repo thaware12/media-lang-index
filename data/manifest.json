@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T22:51:26.732Z",
+  "updatedAt": "2026-12-08T04:27:47.504Z",
   "sharding": {
     "tmdbShardSize": 10000,
     "imdbShardSize": 100000
@@ -9,7 +9,7 @@
     "tmdbMovies": 1216446,
     "tmdbTv": 238551,
     "imdbEntries": 791132,
-    "mediafusionEntries": 7174
+    "mediafusionEntries": 7176
   },
   "originalLanguages": {
     "en": 660977,
@@ -192,14 +192,14 @@
     "pi": 1
   },
   "mediafusionLanguages": {
-    "ar": 280,
+    "ar": 282,
     "bn": 92,
-    "en": 830,
+    "en": 832,
     "hi": 2496,
     "kn": 1230,
     "ml": 1505,
     "pa": 35,
-    "ta": 3582,
+    "ta": 3583,
     "te": 2214
   }
 }
