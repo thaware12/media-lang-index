@@ -1,0 +1,65 @@
+name: Update MediaFusion Stream Languages (Daily)
+
+on:
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: "Max titles to refresh in this daily run"
+        type: string
+        default: "8000"
+      max_minutes:
+        description: "Time cap in minutes"
+        type: string
+        default: "120"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dataset-write
+  cancel-in-progress: false
+
+jobs:
+  update-streams:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Refresh new, hot, and oldest-checked stream languages
+        env:
+          MEDIAFUSION_MANIFEST_URL: ${{ vars.MEDIAFUSION_MANIFEST_URL }}
+        run: >
+          node scripts/sync-mediafusion-streams.mjs
+          --mode=update
+          --batch=${{ inputs.batch_size || '8000' }}
+          --max-minutes=${{ inputs.max_minutes || '120' }}
+          --concurrency=2
+          --delay=650
+          --hot-days=5
+          --hot-top=20000
+
+      - name: Pull latest before rebuilding index
+        run: git pull --rebase --autostash origin "${{ github.ref_name }}"
+
+      - name: Rebuild unified IMDb index
+        run: node scripts/build-index.mjs
+
+      - name: Commit & push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ state/
+          if git diff --cached --quiet; then
+            echo "No stream language updates detected."
+          else
+            git commit -m "data: daily MediaFusion stream audio update"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
