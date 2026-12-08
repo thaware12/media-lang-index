@@ -1,0 +1,15 @@
+{
+  "mode": "seed",
+  "totalImdb": 791132,
+  "checkedCount": 438,
+  "remainingUnchecked": 790694,
+  "lastRunAt": "2026-12-08T06:55:11.975Z",
+  "lastRunProcessed": 438,
+  "lastRunFailed": 62,
+  "lastRunTitlesWithLangs": 220,
+  "lastRunNewLangLinks": 1431,
+  "mfShardsWritten": 86,
+  "stateShardsWritten": 120,
+  "stoppedByTimeBudget": false,
+  "rateLimited": false
+}
