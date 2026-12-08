@@ -1,0 +1,133 @@
+name: Seed All MediaFusion Stream Languages
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: "Max titles per batch"
+        type: string
+        default: "20000"
+      max_minutes:
+        description: "Time cap per batch in minutes (safe under 6h limit)"
+        type: string
+        default: "150"
+      concurrency:
+        description: "Parallel requests (1-6, keep 2-3 to avoid bans)"
+        type: string
+        default: "2"
+      delay_ms:
+        description: "Delay per worker in ms"
+        type: string
+        default: "650"
+      auto_continue:
+        description: "Automatically chain next batch until 100% done"
+        type: boolean
+        default: true
+      max_runs:
+        description: "Max chained batches for this session"
+        type: string
+        default: "30"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: dataset-write
+  cancel-in-progress: false
+
+jobs:
+  seed-streams:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Crawl MediaFusion stream audio batch
+        env:
+          MEDIAFUSION_MANIFEST_URL: ${{ vars.MEDIAFUSION_MANIFEST_URL }}
+        run: >
+          node scripts/sync-mediafusion-streams.mjs
+          --mode=seed
+          --batch=${{ inputs.batch_size }}
+          --max-minutes=${{ inputs.max_minutes }}
+          --concurrency=${{ inputs.concurrency }}
+          --delay=${{ inputs.delay_ms }}
+
+      - name: Pull latest before rebuilding index
+        run: git pull --rebase --autostash origin "${{ github.ref_name }}"
+
+      - name: Rebuild unified IMDb index
+        run: node scripts/build-index.mjs
+
+      - name: Commit & push batch
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -n "$(git status --porcelain data/ state/mf_stream_checked/)" ]; then
+            echo "made_progress=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "made_progress=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          git add data/ state/
+          if git diff --cached --quiet; then
+            echo "No stream language changes to commit."
+          else
+            git commit -m "data: seed MediaFusion stream audio languages"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
+
+      - name: Check remaining titles
+        id: next
+        if: ${{ success() && inputs.auto_continue }}
+        env:
+          MAX_RUNS: ${{ inputs.max_runs }}
+          MADE_PROGRESS: ${{ steps.commit.outputs.made_progress }}
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const summary = JSON.parse(fs.readFileSync("state/mf_stream_summary.json", "utf8"));
+            const maxRuns = parseInt(process.env.MAX_RUNS || "1", 10);
+            const nextRuns = Number.isFinite(maxRuns) ? maxRuns - 1 : 0;
+            const madeProgress = process.env.MADE_PROGRESS === "true";
+
+            const shouldContinue =
+              madeProgress &&
+              !summary.rateLimited &&
+              Number(summary.remainingUnchecked || 0) > 0 &&
+              nextRuns >= 1;
+
+            console.log({
+              remainingUnchecked: summary.remainingUnchecked,
+              rateLimited: summary.rateLimited,
+              madeProgress,
+              nextRuns,
+              shouldContinue,
+            });
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `continue=${shouldContinue}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `max_runs=${nextRuns}\n`);
+          '
+
+      - name: Dispatch next stream seed batch
+        if: ${{ success() && inputs.auto_continue && steps.next.outputs.continue == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sleep 15
+          gh workflow run seed-mediafusion-streams.yml \
+            --ref "${{ github.ref_name }}" \
+            -f batch_size="${{ inputs.batch_size }}" \
+            -f max_minutes="${{ inputs.max_minutes }}" \
+            -f concurrency="${{ inputs.concurrency }}" \
+            -f delay_ms="${{ inputs.delay_ms }}" \
+            -f auto_continue=true \
+            -f max_runs="${{ steps.next.outputs.max_runs }}"
