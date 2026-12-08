@@ -1,385 +1,515 @@
+import fs from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
+import readline from "node:readline";
+import { Readable } from "node:stream";
 import {
   ROOT_DIR,
   loadConfig,
   readJson,
+  writeJsonCompact,
   writeJsonPretty,
   fetchWithRetry,
-  tmdbFetchJson,
-  getTmdbAuth,
   normalizeImdbId,
   normalizeLangCode,
-  extractLangFromCatalog,
+  parseImdbNumeric,
+  shardKeyForNumeric,
+  formatUtcDate,
   sleep,
   ShardStore,
   parseCliArgs,
 } from "./lib.mjs";
 
-function getManifestUrls(cfg) {
-  const envOverride = (process.env.MEDIAFUSION_MANIFEST_URL || "").trim();
+const LANG_TOKEN_TO_ISO = {
+  en: "en", eng: "en", english: "en",
+  hi: "hi", hin: "hi", hindi: "hi",
+  ta: "ta", tam: "ta", tamil: "ta",
+  te: "te", tel: "te", telugu: "te",
+  ml: "ml", mal: "ml", malayalam: "ml",
+  kn: "kn", kan: "kn", kannada: "kn",
+  mr: "mr", mar: "mr", marathi: "mr",
+  bn: "bn", ben: "bn", bengali: "bn", bangla: "bn",
+  pa: "pa", pun: "pa", pan: "pa", punjabi: "pa",
+  gu: "gu", guj: "gu", gujarati: "gu",
+  ur: "ur", urd: "ur", urdu: "ur",
+  or: "or", ori: "or", odia: "or", oriya: "or",
+  as: "as", asm: "as", assamese: "as",
+  bho: "bh", bhojpuri: "bh",
+  ja: "ja", jpn: "ja", jap: "ja", japanese: "ja",
+  ko: "ko", kor: "ko", korean: "ko",
+  zh: "zh", chi: "zh", zho: "zh", chinese: "zh", mandarin: "zh", cantonese: "zh",
+  es: "es", spa: "es", spanish: "es", latino: "es", castilian: "es",
+  fr: "fr", fre: "fr", fra: "fr", french: "fr",
+  de: "de", ger: "de", deu: "de", german: "de",
+  it: "it", ita: "it", italian: "it",
+  pt: "pt", por: "pt", portuguese: "pt",
+  ru: "ru", rus: "ru", russian: "ru",
+  pl: "pl", pol: "pl", polish: "pl",
+  tr: "tr", tur: "tr", turkish: "tr",
+  ar: "ar", ara: "ar", arabic: "ar",
+  th: "th", tha: "th", thai: "th",
+  vi: "vi", vie: "vi", vietnamese: "vi",
+  id: "id", ind: "id", indonesian: "id",
+  ms: "ms", may: "ms", msa: "ms", malay: "ms",
+  tl: "tl", tgl: "tl", tagalog: "tl", filipino: "tl",
+  nl: "nl", dut: "nl", nld: "nl", dutch: "nl",
+  sv: "sv", swe: "sv", swedish: "sv",
+  no: "no", nor: "no", norwegian: "no",
+  da: "da", dan: "da", danish: "da",
+  fi: "fi", fin: "fi", finnish: "fi",
+  cs: "cs", cze: "cs", ces: "cs", czech: "cs",
+  sk: "sk", slo: "sk", slk: "sk", slovak: "sk",
+  hu: "hu", hun: "hu", hungarian: "hu",
+  ro: "ro", rum: "ro", ron: "ro", romanian: "ro",
+  el: "el", gre: "el", ell: "el", greek: "el",
+  he: "he", heb: "he", hebrew: "he",
+  uk: "uk", ukr: "uk", ukrainian: "uk",
+  fa: "fa", per: "fa", fas: "fa", persian: "fa", farsi: "fa",
+  sr: "sr", srp: "sr", serbian: "sr",
+  hr: "hr", hrv: "hr", croatian: "hr",
+  bg: "bg", bul: "bg", bulgarian: "bg",
+  ca: "ca", cat: "ca", catalan: "ca",
+};
+
+function getManifestBaseUrl(cfg) {
+  const envUrl = (process.env.MEDIAFUSION_MANIFEST_URL || "").trim();
   const configured = Array.isArray(cfg.mediafusion?.manifestUrls)
     ? cfg.mediafusion.manifestUrls
     : [];
-  const all = envOverride ? [envOverride, ...configured] : configured;
-  return [...new Set(all.map((u) => String(u || "").trim()).filter(Boolean))];
+  const raw = envUrl || configured.find(Boolean) || "";
+  if (!raw) throw new Error("MEDIAFUSION_MANIFEST_URL is not configured");
+  return raw.replace(/\/manifest\.json(\?.*)?$/i, "").replace(/\/+$/, "");
 }
 
-function manifestBaseUrl(manifestUrl) {
-  return manifestUrl.replace(/\/manifest\.json(\?.*)?$/i, "").replace(/\/+$/, "");
+function mapTokenToIso(rawToken) {
+  const clean = String(rawToken || "")
+    .toLowerCase()
+    .replace(/[^a-z]/g, "");
+  if (!clean) return null;
+  if (LANG_TOKEN_TO_ISO[clean]) return LANG_TOKEN_TO_ISO[clean];
+  if (clean.length === 2) return normalizeLangCode(clean);
+  return null;
 }
 
-function isCatalogExcluded(catalog, cfg) {
-  const type = String(catalog?.type || "").toLowerCase();
-  if (type !== "movie" && type !== "series") return true;
+// Parses MediaFusion's structured audio line (🌐 English | Hindi | Tamil ...)
+// across all playable streams; falls back to strict audio-only filename tags
+// only when a stream lacks the 🌐 line so subtitle tags never pollute results.
+function extractLanguagesFromStreams(streams) {
+  const found = new Set();
+  if (!Array.isArray(streams)) return [];
 
-  // Skip catalogs requiring search or mandatory filters
-  if (Array.isArray(catalog?.extra)) {
-    const hasRequiredExtra = catalog.extra.some(
-      (e) => e && e.isRequired === true
+  for (const s of streams) {
+    if (!s || typeof s !== "object") continue;
+    // Skip placeholder/error cards that aren't real streams
+    if (!s.infoHash && !s.url && !s.externalUrl) continue;
+
+    const text = [s.description, s.title, s.name].filter(Boolean).join("\n");
+    const globeMatches = [...text.matchAll(/🌐\s*([^\n\r]+)/gu)];
+
+    if (globeMatches.length > 0) {
+      for (const m of globeMatches) {
+        const parts = m[1].split(/[|,/+•&()[\]]+/);
+        for (const p of parts) {
+          const code = mapTokenToIso(p);
+          if (code) found.add(code);
+        }
+      }
+      continue;
+    }
+
+    // Strict fallback only when 🌐 line is absent: look for explicit audio brackets
+    const fname = [s.behaviorHints?.filename, text].filter(Boolean).join(" ");
+    const cleaned = fname.replace(
+      /\b(?:e?subs?|msubs?|subtitles?|napisy)\b[^\]\)\n]*/gi,
+      ""
     );
-    if (hasRequiredExtra) return true;
-  }
-
-  const patterns = (cfg.mediafusion?.excludeCatalogPatterns || []).map((p) =>
-    String(p).toLowerCase()
-  );
-  const combined = `${catalog.id || ""} ${catalog.name || ""}`.toLowerCase();
-  return patterns.some((p) => p && combined.includes(p));
-}
-
-async function fetchActiveManifest(manifestUrls) {
-  for (const url of manifestUrls) {
-    try {
-      const res = await fetchWithRetry(
-        url,
-        { headers: { Accept: "application/json" } },
-        { timeoutMs: 12000, retries: 2 }
-      );
-      if (!res.ok) {
-        console.warn(`[MF] Manifest HTTP ${res.status} for ${url}`);
+    const audioBlockRe =
+      /(?:\[|\(|\{)([^\]\)\}]{2,80})(?:\]|\)|\})/g;
+    for (const m of cleaned.matchAll(audioBlockRe)) {
+      const chunk = m[1];
+      if (!/(?:dual|multi|audio|dub|5\.1|7\.1|2\.0|ddp?|aac|ac3|atmos|lektor|\+)/i.test(chunk)) {
         continue;
       }
-      const manifest = await res.json();
-      if (Array.isArray(manifest?.catalogs)) {
-        return { manifestUrl: url, baseUrl: manifestBaseUrl(url), manifest };
+      for (const tok of chunk.split(/[\s|,/+&._-]+/)) {
+        const code = mapTokenToIso(tok);
+        if (code) found.add(code);
       }
-    } catch (err) {
-      console.warn(`[MF] Failed manifest ${url}: ${err.message}`);
     }
   }
-  throw new Error("All configured MediaFusion manifest URLs failed");
+
+  return [...found].sort();
 }
 
-function discoverLanguageCatalogs(manifest, cfg) {
-  const allowFilter = Array.isArray(cfg.mediafusion?.includeLanguages)
-    ? cfg.mediafusion.includeLanguages
-        .map((l) => normalizeLangCode(l))
-        .filter(Boolean)
-    : [];
-  const allowSet = new Set(allowFilter);
+async function loadTmdbPopularityMap(type) {
+  const map = new Map();
+  const now = new Date();
+  let stream = null;
 
-  const discovered = [];
-  for (const cat of manifest.catalogs || []) {
-    if (isCatalogExcluded(cat, cfg)) continue;
-    const lang = extractLangFromCatalog(cat);
-    if (!lang) continue;
-    if (allowSet.size > 0 && !allowSet.has(lang)) continue;
+  for (let offset = 0; offset <= 2; offset++) {
+    const d = new Date(now.getTime() - offset * 86400 * 1000);
+    const stamp = formatUtcDate(d, "TMDB_EXPORT");
+    const prefix = type === "tv" ? "tv_series_ids" : "movie_ids";
+    const url = `https://files.tmdb.org/p/exports/${prefix}_${stamp}.json.gz`;
+    try {
+      const res = await fetchWithRetry(url, {}, { timeoutMs: 25000, retries: 2 });
+      if (res.ok && res.body) {
+        stream = Readable.fromWeb(res.body).pipe(zlib.createGunzip());
+        break;
+      }
+    } catch {
+      // Try earlier date
+    }
+  }
+  if (!stream) return map;
 
-    discovered.push({
-      id: cat.id,
-      type: String(cat.type).toLowerCase(),
-      name: cat.name || cat.id,
-      lang,
-      key: `${String(cat.type).toLowerCase()}:${cat.id}`,
+  const rl = readline.createInterface({ input: stream, crlfDelay: Infinity });
+  for await (const line of rl) {
+    if (!line) continue;
+    try {
+      const row = JSON.parse(line);
+      if (row?.id != null) map.set(Number(row.id), Number(row.popularity || 0));
+    } catch {
+      // Skip malformed line
+    }
+  }
+  return map;
+}
+
+class CheckedStateStore {
+  constructor(dirPath, shardSize) {
+    this.dirPath = dirPath;
+    this.shardSize = shardSize;
+    this.shards = new Map();
+    this.dirty = new Set();
+  }
+
+  async loadAll() {
+    const map = new Map();
+    if (!existsSync(this.dirPath)) return map;
+    const files = (await fs.readdir(this.dirPath))
+      .filter((f) => f.endsWith(".json"))
+      .sort();
+    for (const file of files) {
+      const sk = file.replace(/\.json$/, "");
+      const obj = (await readJson(path.join(this.dirPath, file), {})) || {};
+      this.shards.set(sk, obj);
+      for (const [imdbId, day] of Object.entries(obj)) {
+        map.set(imdbId, Number(day || 0));
+      }
+    }
+    return map;
+  }
+
+  setDay(imdbId, epochDay) {
+    const num = parseImdbNumeric(imdbId);
+    if (num == null) return;
+    const sk = shardKeyForNumeric(num, this.shardSize);
+    let bucket = this.shards.get(sk);
+    if (!bucket) {
+      bucket = {};
+      this.shards.set(sk, bucket);
+    }
+    if (bucket[imdbId] !== epochDay) {
+      bucket[imdbId] = epochDay;
+      this.dirty.add(sk);
+    }
+  }
+
+  async flush() {
+    if (this.dirty.size === 0) return 0;
+    await fs.mkdir(this.dirPath, { recursive: true });
+    let written = 0;
+    for (const sk of this.dirty) {
+      await writeJsonCompact(
+        path.join(this.dirPath, `${sk}.json`),
+        this.shards.get(sk) || {}
+      );
+      written++;
+    }
+    this.dirty.clear();
+    return written;
+  }
+}
+
+async function loadAllUnifiedImdbEntries() {
+  const dir = path.join(ROOT_DIR, "data", "imdb");
+  const list = [];
+  if (!existsSync(dir)) return list;
+  const files = (await fs.readdir(dir))
+    .filter((f) => f.endsWith(".json"))
+    .sort();
+  for (const file of files) {
+    const obj = await readJson(path.join(dir, file), {});
+    if (!obj) continue;
+    for (const [imdbId, rec] of Object.entries(obj)) {
+      const num = parseImdbNumeric(imdbId);
+      if (num == null) continue;
+      list.push({
+        imdbId,
+        imdbNum: num,
+        type: rec?.type === "tv" ? "tv" : "movie",
+        tmdb: rec?.tmdb ? Number(rec.tmdb) : null,
+        mfCount: Array.isArray(rec?.mf) ? rec.mf.length : 0,
+      });
+    }
+  }
+  return list;
+}
+
+async function fetchStreamLanguages(baseUrl, item, timeoutMs) {
+  const pathPart =
+    item.type === "tv"
+      ? `stream/series/${encodeURIComponent(item.imdbId)}:1:1.json`
+      : `stream/movie/${encodeURIComponent(item.imdbId)}.json`;
+  const url = `${baseUrl}/${pathPart}`;
+
+  try {
+    const res = await fetch(url, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(timeoutMs),
     });
-  }
-  return discovered;
-}
 
-async function fetchCatalogPage(baseUrl, type, catalogId, skip) {
-  const encodedId = encodeURIComponent(catalogId);
-  const url =
-    skip > 0
-      ? `${baseUrl}/catalog/${type}/${encodedId}/skip=${skip}.json`
-      : `${baseUrl}/catalog/${type}/${encodedId}.json`;
-
-  const res = await fetchWithRetry(
-    url,
-    { headers: { Accept: "application/json" } },
-    { timeoutMs: 12000, retries: 2, baseDelayMs: 2500 }
-  );
-  if (!res.ok) {
-    return { ok: false, status: res.status, metas: [] };
-  }
-  const json = await res.json();
-  return {
-    ok: true,
-    status: res.status,
-    metas: Array.isArray(json?.metas) ? json.metas : [],
-  };
-}
-
-async function enrichImdbWithTmdb(imdbId, mfType, tmdbMovieStore, tmdbTvStore, timeoutMs) {
-  const res = await tmdbFetchJson(
-    `/find/${encodeURIComponent(imdbId)}`,
-    { external_source: "imdb_id" },
-    timeoutMs
-  );
-  if (!res.data) return false;
-
-  const movieHit = Array.isArray(res.data.movie_results)
-    ? res.data.movie_results[0]
-    : null;
-  const tvHit = Array.isArray(res.data.tv_results)
-    ? res.data.tv_results[0]
-    : null;
-
-  const picked =
-    mfType === "tv" ? tvHit || movieHit : movieHit || tvHit;
-  if (!picked?.id) return false;
-
-  const pickedType = picked === tvHit ? "tv" : "movie";
-  const store = pickedType === "tv" ? tmdbTvStore : tmdbMovieStore;
-  const existing = await store.getByNumericId(picked.id);
-  if (existing && existing.imdb === imdbId) return false;
-
-  // Fetch full details to also capture spoken_languages accurately
-  const fullRes = await tmdbFetchJson(
-    `/${pickedType}/${picked.id}`,
-    { append_to_response: "external_ids" },
-    timeoutMs
-  );
-  const src = fullRes.data || picked;
-  const orig = normalizeLangCode(src.original_language);
-  const spokenSet = new Set();
-  if (Array.isArray(src.spoken_languages)) {
-    for (const l of src.spoken_languages) {
-      const c = normalizeLangCode(l?.iso_639_1);
-      if (c) spokenSet.add(c);
+    if (res.status === 404) {
+      return { ok: true, status: 404, langs: [] };
     }
-  } else if (orig) {
-    spokenSet.add(orig);
+    if (res.status === 429 || res.status >= 500) {
+      return { ok: false, status: res.status, rateLimit: res.status === 429, langs: [] };
+    }
+    if (!res.ok) {
+      return { ok: false, status: res.status, rateLimit: false, langs: [] };
+    }
+
+    const json = await res.json();
+    const langs = extractLanguagesFromStreams(json?.streams);
+    return { ok: true, status: 200, langs };
+  } catch {
+    return { ok: false, status: 0, rateLimit: false, langs: [] };
   }
-
-  const rec = { imdb: imdbId };
-  if (orig) rec.orig = orig;
-  rec.spoken = [...spokenSet].sort();
-
-  return store.setByNumericId(picked.id, rec);
 }
 
 async function main() {
   const args = parseCliArgs(process.argv);
   const mode = String(args.mode || "update").toLowerCase();
   const cfg = await loadConfig();
+  const baseUrl = getManifestBaseUrl(cfg);
 
-  const manifestUrls = getManifestUrls(cfg);
-  if (manifestUrls.length === 0) {
-    throw new Error("No MediaFusion manifest URLs configured in config.json");
+  const imdbShardSize = Number(cfg.sharding?.imdbShardSize || 100000);
+  const batchLimit = Math.max(
+    1,
+    Number(args.batch || (mode === "seed" ? 15000 : 6000))
+  );
+  const maxMinutes = Math.max(
+    5,
+    Number(args["max-minutes"] || args.maxMinutes || 150)
+  );
+  const concurrency = Math.max(
+    1,
+    Math.min(6, Number(args.concurrency || 2))
+  );
+  const delayMs = Math.max(150, Number(args.delay || 650));
+  const timeoutMs = Math.max(3000, Number(args.timeout || 10000));
+  const hotRefreshDays = Math.max(1, Number(args["hot-days"] || 5));
+  const hotTopCount = Math.max(1000, Number(args["hot-top"] || 20000));
+  const maxConsecutiveErrors = Math.max(5, Number(args["max-errors"] || 15));
+
+  const todayEpochDay = Math.floor(Date.now() / 86400000);
+  const deadlineMs = Date.now() + maxMinutes * 60 * 1000;
+
+  const checkedStore = new CheckedStateStore(
+    path.join(ROOT_DIR, "state", "mf_stream_checked"),
+    imdbShardSize
+  );
+  const [allItems, checkedMap, moviePop, tvPop] = await Promise.all([
+    loadAllUnifiedImdbEntries(),
+    checkedStore.loadAll(),
+    loadTmdbPopularityMap("movie"),
+    loadTmdbPopularityMap("tv"),
+  ]);
+
+  for (const item of allItems) {
+    const popMap = item.type === "tv" ? tvPop : moviePop;
+    item.pop = item.tmdb && popMap.has(item.tmdb) ? popMap.get(item.tmdb) : 0;
+    item.lastDay = checkedMap.get(item.imdbId) || 0;
   }
 
-  const { manifestUrl, baseUrl, manifest } = await fetchActiveManifest(manifestUrls);
-  const catalogs = discoverLanguageCatalogs(manifest, cfg);
-  console.log(
-    `[MF] Connected to ${baseUrl} | mode=${mode} | languageCatalogs=${catalogs.length}`
+  // Sort globally by popularity descending (popular & recent titles first)
+  allItems.sort(
+    (a, b) =>
+      b.pop - a.pop || b.mfCount - a.mfCount || b.imdbNum - a.imdbNum
   );
 
-  if (catalogs.length === 0) {
-    console.warn("[MF] No language catalogs discovered from manifest. Exiting cleanly.");
+  let queue = [];
+  let initialUnchecked = 0;
+
+  if (mode === "seed") {
+    queue = allItems.filter((it) => it.lastDay === 0);
+    initialUnchecked = queue.length;
+  } else {
+    // Daily update mode:
+    // Tier 1: Any brand-new unchecked titles (100% immediate)
+    // Tier 2: Hot/popular titles or newest releases not checked in `hotRefreshDays` (catches EN -> EN+HI dubs)
+    // Tier 3: Rolling full-catalog sweep ordered by oldest `lastDay` first (catches old titles getting new packs)
+    const tier1 = [];
+    const tier2 = [];
+    const tier3 = [];
+
+    for (let idx = 0; idx < allItems.length; idx++) {
+      const it = allItems[idx];
+      if (it.lastDay === 0) {
+        tier1.push(it);
+      } else {
+        const ageDays = todayEpochDay - it.lastDay;
+        const isHot = idx < hotTopCount || it.imdbNum >= 20000000;
+        if (isHot && ageDays >= hotRefreshDays) {
+          tier2.push(it);
+        } else if (ageDays >= 1) {
+          tier3.push(it);
+        }
+      }
+    }
+
+    tier2.sort((a, b) => a.lastDay - b.lastDay || b.pop - a.pop);
+    tier3.sort((a, b) => a.lastDay - b.lastDay || b.pop - a.pop);
+
+    initialUnchecked = tier1.length;
+    queue = [...tier1, ...tier2, ...tier3];
+  }
+
+  const targetSlice = queue.slice(0, batchLimit);
+  console.log(
+    `[MF-STREAMS] mode=${mode} totalImdb=${allItems.length} unchecked=${initialUnchecked} queued=${targetSlice.length} concurrency=${concurrency} delayMs=${delayMs} maxMin=${maxMinutes}`
+  );
+
+  if (targetSlice.length === 0) {
+    const summaryPath = path.join(ROOT_DIR, "state", "mf_stream_summary.json");
+    await writeJsonPretty(summaryPath, {
+      mode,
+      totalImdb: allItems.length,
+      checkedCount: checkedMap.size,
+      remainingUnchecked: initialUnchecked,
+      lastRunAt: new Date().toISOString(),
+      lastRunProcessed: 0,
+      lastRunNewLangLinks: 0,
+      stoppedByTimeBudget: false,
+      rateLimited: false,
+    });
     return;
   }
 
-  const imdbShardSize = Number(cfg.sharding?.imdbShardSize || 100000);
-  const tmdbShardSize = Number(cfg.sharding?.tmdbShardSize || 10000);
-  const delayMs = Math.max(500, Number(cfg.mediafusion?.requestDelayMs ?? 3500));
-  const pageSize = Math.max(10, Number(cfg.mediafusion?.pageSize ?? 25));
-  const maxIncPages = Math.max(
-    1,
-    Number(cfg.mediafusion?.incrementalMaxPagesPerCatalog ?? 3)
-  );
-  const seedPagesOverride = args.pages ? Number(args.pages) : null;
-  const seedBudget =
-    Number.isFinite(seedPagesOverride) && seedPagesOverride > 0
-      ? seedPagesOverride
-      : Number(cfg.mediafusion?.seedPagesPerRun ?? 40);
+  let cursorIdx = 0;
+  let consecutiveErrors = 0;
+  let rateLimited = false;
+  let stoppedByTimeBudget = false;
+  let failedCount = 0;
+  let okCount = 0;
+  const fetchedResults = [];
 
+  async function worker() {
+    while (true) {
+      if (rateLimited || stoppedByTimeBudget) return;
+      if (Date.now() >= deadlineMs) {
+        stoppedByTimeBudget = true;
+        return;
+      }
+
+      const myIdx = cursorIdx++;
+      if (myIdx >= targetSlice.length) return;
+      const item = targetSlice[myIdx];
+
+      const res = await fetchStreamLanguages(baseUrl, item, timeoutMs);
+
+      if (res.ok) {
+        consecutiveErrors = 0;
+        okCount++;
+        fetchedResults.push({ item, langs: res.langs });
+      } else {
+        failedCount++;
+        consecutiveErrors++;
+        if (res.rateLimit) {
+          await sleep(Math.min(30000, 4000 * consecutiveErrors));
+        }
+        if (consecutiveErrors >= maxConsecutiveErrors) {
+          rateLimited = true;
+          console.warn(
+            `[MF-STREAMS] Circuit breaker tripped after ${consecutiveErrors} consecutive errors (last HTTP ${res.status}). Flushing progress safely.`
+          );
+          return;
+        }
+      }
+
+      if (delayMs > 0 && !rateLimited && !stoppedByTimeBudget) {
+        await sleep(delayMs);
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: concurrency }, () => worker()));
+
+  // Apply results sequentially (race-free shard writes)
   const mfStore = new ShardStore(
     path.join(ROOT_DIR, "data", "mediafusion", "raw"),
     imdbShardSize
   );
-  const tmdbMovieStore = new ShardStore(
-    path.join(ROOT_DIR, "data", "tmdb", "movie"),
-    tmdbShardSize
-  );
-  const tmdbTvStore = new ShardStore(
-    path.join(ROOT_DIR, "data", "tmdb", "tv"),
-    tmdbShardSize
-  );
 
-  const cursorPath = path.join(ROOT_DIR, "state", "mf_cursor.json");
-  const cursor = (await readJson(cursorPath, { catalogs: {} })) || {
-    catalogs: {},
-  };
-  cursor.catalogs = cursor.catalogs || {};
+  let newLangLinks = 0;
+  let titlesWithStreams = 0;
+  let newlyCheckedCount = 0;
 
-  const newlyDiscoveredImdb = new Map();
-  let totalRequests = 0;
-  let newLinks = 0;
+  for (const { item, langs } of fetchedResults) {
+    if (item.lastDay === 0) newlyCheckedCount++;
+    checkedStore.setDay(item.imdbId, todayEpochDay);
 
-  async function ingestMetas(metas, cat) {
-    const mediaType = cat.type === "series" ? "tv" : "movie";
-    let addedOnPage = 0;
+    if (langs.length === 0) continue;
+    titlesWithStreams++;
 
-    for (const meta of metas) {
-      const imdbId = normalizeImdbId(meta?.id);
-      if (!imdbId) continue;
-
-      const existing = await mfStore.getByImdbId(imdbId);
-      const langs = new Set(existing?.langs || []);
-      const hadLang = langs.has(cat.lang);
-      langs.add(cat.lang);
-
-      const record = {
-        type: existing?.type || mediaType,
-        langs: [...langs].sort(),
-      };
-      const changed = await mfStore.setByImdbId(imdbId, record);
-      if (!hadLang) {
-        addedOnPage++;
-        newLinks++;
-      }
-      if (!existing) {
-        newlyDiscoveredImdb.set(imdbId, mediaType);
-      } else if (changed && !newlyDiscoveredImdb.has(imdbId)) {
-        // Keep enrichment focused on brand-new IMDb IDs
+    const existing = await mfStore.getByImdbId(item.imdbId);
+    const merged = new Set(existing?.langs || []);
+    let addedHere = 0;
+    for (const lang of langs) {
+      if (!merged.has(lang)) {
+        merged.add(lang);
+        addedHere++;
       }
     }
-    return addedOnPage;
-  }
 
-  if (mode === "update") {
-    for (const cat of catalogs) {
-      for (let page = 0; page < maxIncPages; page++) {
-        const skip = page * pageSize;
-        if (totalRequests > 0) await sleep(delayMs);
-        totalRequests++;
-
-        const res = await fetchCatalogPage(baseUrl, cat.type, cat.id, skip);
-        if (!res.ok) {
-          console.warn(
-            `[MF] ${cat.key} skip=${skip} failed HTTP ${res.status}`
-          );
-          break;
-        }
-        if (res.metas.length === 0) break;
-
-        const added = await ingestMetas(res.metas, cat);
-        if (added === 0 && page > 0) break;
-        if (res.metas.length < pageSize) break;
-      }
-
-      cursor.catalogs[cat.key] = {
-        ...(cursor.catalogs[cat.key] || { nextSkip: pageSize, done: false }),
-        lang: cat.lang,
-        lastChecked: new Date().toISOString(),
-      };
+    if (addedHere > 0 || !existing) {
+      newLangLinks += addedHere;
+      await mfStore.setByImdbId(item.imdbId, {
+        type: existing?.type || item.type,
+        langs: [...merged].sort(),
+      });
     }
-    cursor.lastUpdateRun = new Date().toISOString();
-  } else {
-    // Seed mode: round-robin pages across all catalogs not marked done
-    let pagesSpent = 0;
-    let madeProgress = true;
-
-    while (pagesSpent < seedBudget && madeProgress) {
-      madeProgress = false;
-      for (const cat of catalogs) {
-        if (pagesSpent >= seedBudget) break;
-
-        const state = cursor.catalogs[cat.key] || {
-          lang: cat.lang,
-          nextSkip: 0,
-          done: false,
-        };
-        if (state.done) continue;
-
-        madeProgress = true;
-        if (totalRequests > 0) await sleep(delayMs);
-        totalRequests++;
-        pagesSpent++;
-
-        const res = await fetchCatalogPage(
-          baseUrl,
-          cat.type,
-          cat.id,
-          state.nextSkip
-        );
-        if (!res.ok) {
-          console.warn(
-            `[MF:seed] ${cat.key} skip=${state.nextSkip} HTTP ${res.status}`
-          );
-          continue;
-        }
-
-        if (res.metas.length === 0) {
-          state.done = true;
-        } else {
-          await ingestMetas(res.metas, cat);
-          state.nextSkip += res.metas.length;
-          if (res.metas.length < pageSize) {
-            state.done = true;
-          }
-        }
-        state.lang = cat.lang;
-        state.lastChecked = new Date().toISOString();
-        cursor.catalogs[cat.key] = state;
-      }
-    }
-    cursor.lastSeedRun = new Date().toISOString();
   }
 
   const mfShardsWritten = await mfStore.flush();
-  console.log(
-    `[MF] requests=${totalRequests} newLangLinks=${newLinks} newImdbIds=${newlyDiscoveredImdb.size} mfShardsWritten=${mfShardsWritten}`
+  const stateShardsWritten = await checkedStore.flush();
+  const remainingUnchecked = Math.max(0, initialUnchecked - newlyCheckedCount);
+
+  const summary = {
+    mode,
+    totalImdb: allItems.length,
+    checkedCount: checkedMap.size + newlyCheckedCount,
+    remainingUnchecked,
+    lastRunAt: new Date().toISOString(),
+    lastRunProcessed: okCount,
+    lastRunFailed: failedCount,
+    lastRunTitlesWithLangs: titlesWithStreams,
+    lastRunNewLangLinks: newLangLinks,
+    mfShardsWritten,
+    stateShardsWritten,
+    stoppedByTimeBudget,
+    rateLimited,
+  };
+
+  await writeJsonPretty(
+    path.join(ROOT_DIR, "state", "mf_stream_summary.json"),
+    summary
   );
-
-  // Optional TMDB enrichment for newly discovered MediaFusion IMDb IDs
-  if (
-    cfg.mediafusion?.enrichMissingWithTmdb &&
-    getTmdbAuth() &&
-    newlyDiscoveredImdb.size > 0
-  ) {
-    const existingImdbStore = new ShardStore(
-      path.join(ROOT_DIR, "data", "imdb"),
-      imdbShardSize
-    );
-    let enriched = 0;
-    const timeoutMs = Number(cfg.tmdb?.requestTimeoutMs || 8000);
-
-    for (const [imdbId, mfType] of newlyDiscoveredImdb.entries()) {
-      const existingUnified = await existingImdbStore.getByImdbId(imdbId);
-      if (existingUnified?.tmdb && existingUnified?.orig) continue;
-      const changed = await enrichImdbWithTmdb(
-        imdbId,
-        mfType,
-        tmdbMovieStore,
-        tmdbTvStore,
-        timeoutMs
-      );
-      if (changed) enriched++;
-    }
-
-    const movieShards = await tmdbMovieStore.flush();
-    const tvShards = await tmdbTvStore.flush();
-    console.log(
-      `[MF->TMDB] enriched=${enriched} movieShards=${movieShards} tvShards=${tvShards}`
-    );
-  }
-
-  cursor.lastManifestUrl = manifestUrl;
-  await writeJsonPretty(cursorPath, cursor);
+  console.log("[MF-STREAMS] Done:", JSON.stringify(summary));
 }
 
 main().catch((err) => {
-  console.error("sync-mediafusion failed:", err);
+  console.error("sync-mediafusion-streams failed:", err);
   process.exit(1);
 });
