@@ -6,7 +6,7 @@
   "tt18312380": {"type":"movie","langs":["bn","cs","da","en","es","fi","fr","hi","it","no","pl","pt","ro","ru","sv","ta","te"]},
   "tt18332852": {"type":"tv","langs":["da","en","fi","fr","hu","it","no","ru","sv","zh"]},
   "tt18335752": {"type":"tv","langs":["da","de","en","es","fi","fr","hu","it","no","pl","sv","uk"]},
-  "tt18341722": {"type":"tv","langs":["ta"]},
+  "tt18341722": {"type":"tv","langs":["ta","te"]},
   "tt18344724": {"type":"movie","langs":["es"]},
   "tt18347622": {"type":"tv","langs":["cs","en","fr","hi","it","pl","ru","uk"]},
   "tt18351090": {"type":"movie","langs":["en","es","fr","hi","it","kn","ml","pl","pt","ta","te"]},
@@ -23,5 +23,7 @@
   "tt18382850": {"type":"movie","langs":["bn","en","es","fr","hi","it","pt","ro","ru","ta","te","uk"]},
   "tt18392014": {"type":"movie","langs":["de","en","es","fr","hi","hu","it","kn","ml","pl","pt","ro","ru","ta","te","uk"]},
   "tt18394190": {"type":"movie","langs":["en","es","fr","hi","hu","it","pl","ru","tr","uk"]},
-  "tt18394428": {"type":"movie","langs":["en","es","fr","it","pl","pt"]}
+  "tt18394428": {"type":"movie","langs":["en","es","fr","it","pl","pt"]},
+  "tt18394610": {"type":"movie","langs":["en","es","hu","it","pl","zh"]},
+  "tt18396866": {"type":"movie","langs":["en","it","nl"]}
 }

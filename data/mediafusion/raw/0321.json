@@ -18,13 +18,15 @@
   "tt32124574": {"type":"movie","langs":["ta"]},
   "tt32125269": {"type":"tv","langs":["en"]},
   "tt32125478": {"type":"movie","langs":["ta"]},
+  "tt32128870": {"type":"movie","langs":["ja"]},
   "tt32129665": {"type":"movie","langs":["bn","da","en","es","fi","hi","it","no","pl","ru","sv","ta","te","th","uk"]},
   "tt32129938": {"type":"movie","langs":["cs","da","en","es","fi","fr","hi","hu","it","no","pl","ru","sv","ta","te"]},
   "tt32129958": {"type":"tv","langs":["fr"]},
   "tt32132630": {"type":"tv","langs":["en","fr","it","ru","uk","zh"]},
   "tt32132697": {"type":"tv","langs":["en","it"]},
+  "tt32135632": {"type":"movie","langs":["fr"]},
   "tt32135710": {"type":"movie","langs":["hi","ml","ta","te"]},
-  "tt32135720": {"type":"movie","langs":["hi","kn","te"]},
+  "tt32135720": {"type":"movie","langs":["bn","en","hi","kn","ml","ta","te"]},
   "tt32135732": {"type":"movie","langs":["kn"]},
   "tt32138452": {"type":"movie","langs":["da","de","en","es","fi","fr","hi","hu","it","no","pl","ro","ru","sv","ta","te","uk"]},
   "tt32138523": {"type":"movie","langs":["en","hu","it","pl"]},
@@ -42,7 +44,7 @@
   "tt32159809": {"type":"tv","langs":["en","es","it","pl","ru"]},
   "tt32159989": {"type":"movie","langs":["bn","cs","en","es","fr","hi","hu","it","kn","ml","pl","pt","ro","ru","ta","te","th"]},
   "tt32161505": {"type":"movie","langs":["hi","kn","ml","ta","te"]},
-  "tt32161542": {"type":"movie","langs":["hi","kn","ml","ta","te"]},
+  "tt32161542": {"type":"movie","langs":["en","hi","kn","ml","ta","te"]},
   "tt32166552": {"type":"tv","langs":["fr"]},
   "tt32166743": {"type":"movie","langs":["ml"]},
   "tt32169142": {"type":"movie","langs":["hi","ta"]},
@@ -61,5 +63,6 @@
   "tt32192760": {"type":"movie","langs":["en","fr","ja"]},
   "tt32194932": {"type":"movie","langs":["de","en","es","fr","hi","it","pl","pt","ro","ru","ta","te"]},
   "tt32199328": {"type":"tv","langs":["en","es","fr","it","ko","ru","zh"]},
-  "tt32199626": {"type":"movie","langs":["te"]}
+  "tt32199626": {"type":"movie","langs":["te"]},
+  "tt32199858": {"type":"tv","langs":["fr"]}
 }
