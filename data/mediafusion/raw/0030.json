@@ -1,6 +1,7 @@
 {
   "tt3001638": {"type":"movie","langs":["en","hi","ru"]},
   "tt3003668": {"type":"movie","langs":["en","it","ko","ru","zh"]},
+  "tt3003996": {"type":"movie","langs":["zh"]},
   "tt3004544": {"type":"movie","langs":["en","it"]},
   "tt3004696": {"type":"tv","langs":["ru"]},
   "tt3004774": {"type":"movie","langs":["hi"]},
@@ -48,11 +49,14 @@
   "tt3029558": {"type":"movie","langs":["en","fr","hi","ja","nl","ta","te","zh"]},
   "tt3030354": {"type":"movie","langs":["fr"]},
   "tt3031654": {"type":"movie","langs":["fr","it"]},
+  "tt3032028": {"type":"movie","langs":["de"]},
   "tt3032060": {"type":"movie","langs":["sv"]},
   "tt3032282": {"type":"movie","langs":["sv"]},
   "tt3032476": {"type":"tv","langs":["de","en","es","fr","hi","it","nl","pl","pt","ru","sv"]},
   "tt3033080": {"type":"movie","langs":["da","fi","no","sv"]},
+  "tt3036740": {"type":"movie","langs":["en","hi","it","ru"]},
   "tt3037336": {"type":"movie","langs":["el"]},
+  "tt3037342": {"type":"movie","langs":["nl","ru"]},
   "tt3038546": {"type":"tv","langs":["en"]},
   "tt3038708": {"type":"movie","langs":["cs","en","fr","hi","it","pl","pt","ro","ru","ta","uk","zh"]},
   "tt3039932": {"type":"movie","langs":["ja"]},
@@ -73,6 +77,7 @@
   "tt3054776": {"type":"movie","langs":["en","es","ml","ms","nl","ru","zh"]},
   "tt3054798": {"type":"movie","langs":["en","es","hi","ko","ru","th","zh"]},
   "tt3055402": {"type":"movie","langs":["en","es","hu","ru","sv"]},
+  "tt3056202": {"type":"movie","langs":["it"]},
   "tt3056436": {"type":"movie","langs":["ta"]},
   "tt3059816": {"type":"movie","langs":["en","nl","zh"]},
   "tt3060492": {"type":"movie","langs":["pl"]},
@@ -149,5 +154,6 @@
   "tt3097396": {"type":"movie","langs":["en","pl","ro","ru"]},
   "tt3098306": {"type":"movie","langs":["hu"]},
   "tt3098874": {"type":"movie","langs":["en","hu","ru","uk"]},
+  "tt3099370": {"type":"movie","langs":["en","fr","pt","ru","uk"]},
   "tt3099498": {"type":"movie","langs":["de","en","es","fr","hu","it","ko","nl","pl","pt","ro","ru","sv","uk","zh"]}
 }
