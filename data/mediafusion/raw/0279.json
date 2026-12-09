@@ -1,7 +1,10 @@
 {
   "tt27902121": {"type":"movie","langs":["en","fr","pl","ru"]},
+  "tt27906298": {"type":"movie","langs":["en","es","ru","uk"]},
+  "tt27906470": {"type":"movie","langs":["pt"]},
   "tt27906902": {"type":"movie","langs":["kn","ml","ta"]},
-  "tt27907811": {"type":"movie","langs":["hi","kn","ml","ta","te"]},
+  "tt27907811": {"type":"movie","langs":["en","hi","kn","ml","ro","ta","te","th"]},
+  "tt27907969": {"type":"movie","langs":["fr"]},
   "tt27908623": {"type":"movie","langs":["kn"]},
   "tt27908694": {"type":"tv","langs":["hi","ml","ta"]},
   "tt27908713": {"type":"tv","langs":["ta"]},
@@ -11,6 +14,7 @@
   "tt27911000": {"type":"movie","langs":["cs","en","es","fr","hi","hu","it","pl","pt","ru","ta","te","uk","zh"]},
   "tt27911395": {"type":"movie","langs":["hi","ta","te"]},
   "tt27911420": {"type":"movie","langs":["fr"]},
+  "tt27911892": {"type":"movie","langs":["en","pt","ru","uk"]},
   "tt27915407": {"type":"movie","langs":["en","hu","pl","uk"]},
   "tt27917153": {"type":"movie","langs":["ta"]},
   "tt27917202": {"type":"movie","langs":["te"]},
@@ -29,7 +33,8 @@
   "tt27931052": {"type":"movie","langs":["en","hu"]},
   "tt27933302": {"type":"tv","langs":["fr"]},
   "tt27935495": {"type":"movie","langs":["en","it","pt","zh"]},
-  "tt27936770": {"type":"movie","langs":["hi","ta","te"]},
+  "tt27935510": {"type":"movie","langs":["en","zh"]},
+  "tt27936770": {"type":"movie","langs":["en","es","hi","ro","ta","te","uk"]},
   "tt27936852": {"type":"tv","langs":["ml","ta"]},
   "tt27940442": {"type":"movie","langs":["hi","kn","ta","te"]},
   "tt27950365": {"type":"tv","langs":["ml"]},
@@ -61,5 +66,7 @@
   "tt27995114": {"type":"tv","langs":["de","en","es","fr","he","hi","hu","it","ru","ta","te","uk"]},
   "tt27995594": {"type":"movie","langs":["en","hi","ro","ta","te"]},
   "tt27996020": {"type":"movie","langs":["en","hi","ta","th"]},
-  "tt27996409": {"type":"movie","langs":["ta"]}
+  "tt27996409": {"type":"movie","langs":["ta"]},
+  "tt27999306": {"type":"movie","langs":["th"]},
+  "tt27999888": {"type":"tv","langs":["en","it","ru"]}
 }

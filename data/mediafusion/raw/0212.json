@@ -8,11 +8,13 @@
   "tt21211254": {"type":"tv","langs":["ml"]},
   "tt21211474": {"type":"movie","langs":["fr","hi","ja","pl"]},
   "tt21212718": {"type":"movie","langs":["el","fr","hu","pl"]},
+  "tt21213174": {"type":"movie","langs":["de","ko"]},
   "tt21214558": {"type":"movie","langs":["ta"]},
   "tt21216020": {"type":"movie","langs":["fr","ja"]},
   "tt21216104": {"type":"tv","langs":["fr","ja"]},
   "tt21216562": {"type":"tv","langs":["ko"]},
   "tt21216870": {"type":"movie","langs":["en","es","fr","it","pl","ru","sv"]},
+  "tt21220802": {"type":"movie","langs":["en","fr","it","pl","ro"]},
   "tt21220842": {"type":"movie","langs":["en","it"]},
   "tt21221240": {"type":"movie","langs":["da","fi","no","sv"]},
   "tt21222278": {"type":"tv","langs":["ru"]},
@@ -36,6 +38,7 @@
   "tt21249100": {"type":"tv","langs":["en"]},
   "tt21249120": {"type":"tv","langs":["ar"]},
   "tt21249656": {"type":"movie","langs":["es","pl"]},
+  "tt21249808": {"type":"movie","langs":["es","fr","hu","pl","ru"]},
   "tt21250176": {"type":"movie","langs":["es","ja","pl"]},
   "tt21253596": {"type":"movie","langs":["en","hi","kn","ml","ta","te"]},
   "tt21254598": {"type":"movie","langs":["en","es","fr","hi","hu","it","ko","ml","pt","ru","th","uk"]},
@@ -67,6 +70,7 @@
   "tt21281774": {"type":"movie","langs":["en","es"]},
   "tt21282348": {"type":"tv","langs":["fr"]},
   "tt21284218": {"type":"movie","langs":["en","es","fr","hi","hu","it","pl","pt","ro","ru","uk"]},
+  "tt21284358": {"type":"movie","langs":["es","fr"]},
   "tt21284442": {"type":"movie","langs":["en"]},
   "tt21285562": {"type":"movie","langs":["da","en","es","fi","fr","hu","it","no","pl","sv","uk"]},
   "tt21287452": {"type":"movie","langs":["te"]},
@@ -75,5 +79,6 @@
   "tt21289712": {"type":"tv","langs":["fr","ko","zh"]},
   "tt21291992": {"type":"movie","langs":["en","es","fr","hu","it","pl","ru","uk","zh"]},
   "tt21293272": {"type":"movie","langs":["da","en","fi","fr","it","ko","no","pt","ru","sv","zh"]},
-  "tt21298322": {"type":"movie","langs":["hi","ta","te"]}
+  "tt21298322": {"type":"movie","langs":["en","es","hi","nl","ta","te"]},
+  "tt21298582": {"type":"movie","langs":["nl"]}
 }

@@ -429,7 +429,7 @@
   "tt13729162": {"tmdb":194763,"type":"tv","orig":"hi","spoken":["hi"],"mf":[]},
   "tt13729210": {"tmdb":121190,"type":"tv","orig":"sr","spoken":["sr"],"mf":[]},
   "tt13729220": {"tmdb":858815,"type":"movie","orig":"id","spoken":["id"],"mf":["en","es","id","pl"]},
-  "tt13729232": {"tmdb":786977,"type":"movie","orig":"fr","spoken":["fr"],"mf":[]},
+  "tt13729232": {"tmdb":786977,"type":"movie","orig":"fr","spoken":["fr"],"mf":["fr","zh"]},
   "tt13729248": {"tmdb":274499,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
   "tt13729286": {"tmdb":15677,"type":"tv","orig":"ko","spoken":["ko"],"mf":[]},
   "tt13729294": {"tmdb":282530,"type":"movie","orig":"en","spoken":[],"mf":[]},
@@ -1066,7 +1066,7 @@
   "tt13784364": {"tmdb":137440,"type":"tv","orig":"en","spoken":["en","it"],"mf":[]},
   "tt13784374": {"tmdb":1503332,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt13784584": {"tmdb":125116,"type":"tv","orig":"en","spoken":["en"],"mf":["en","it","ru"]},
-  "tt13784650": {"tmdb":797271,"type":"movie","orig":"zh","spoken":["en","zh"],"mf":[]},
+  "tt13784650": {"tmdb":797271,"type":"movie","orig":"zh","spoken":["en","zh"],"mf":["fr","pl","zh"]},
   "tt13784756": {"tmdb":1013919,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt13784812": {"tmdb":340309,"type":"tv","orig":"vi","spoken":[],"mf":[]},
   "tt13784818": {"tmdb":114885,"type":"tv","orig":"nl","spoken":["nl"],"mf":[]},
@@ -1278,7 +1278,7 @@
   "tt13799872": {"tmdb":859791,"type":"movie","orig":"fa","spoken":[],"mf":[]},
   "tt13799892": {"tmdb":745527,"type":"movie","orig":"es","spoken":["es"],"mf":[]},
   "tt13799920": {"tmdb":114451,"type":"tv","orig":"eu","spoken":["es","eu"],"mf":[]},
-  "tt13799986": {"tmdb":852626,"type":"movie","orig":"ja","spoken":["ja"],"mf":[]},
+  "tt13799986": {"tmdb":852626,"type":"movie","orig":"ja","spoken":["ja"],"mf":["ja"]},
   "tt13799988": {"tmdb":113867,"type":"tv","orig":"de","spoken":["de"],"mf":[]},
   "tt13799994": {"tmdb":1080485,"type":"movie","orig":"en","spoken":["en"],"mf":[]}
 }
