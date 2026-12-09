@@ -1,5 +1,6 @@
 {
   "tt21800162": {"type":"movie","langs":["en","es","fr","it","ja","pl","zh"]},
+  "tt21800888": {"type":"movie","langs":["ko","zh"]},
   "tt21801640": {"type":"movie","langs":["kn"]},
   "tt21803130": {"type":"tv","langs":["ml"]},
   "tt21806310": {"type":"tv","langs":["en"]},
@@ -8,6 +9,7 @@
   "tt21810110": {"type":"movie","langs":["hi","kn","ml","ta","te"]},
   "tt21810682": {"type":"movie","langs":["en","es","fr","hi","pl","ro","ru","tr","zh"]},
   "tt21811062": {"type":"tv","langs":["hi","ta","te"]},
+  "tt21811188": {"type":"movie","langs":["en","fr","ru"]},
   "tt21811418": {"type":"tv","langs":["en","sv"]},
   "tt21812486": {"type":"movie","langs":["ta"]},
   "tt21815562": {"type":"movie","langs":["de","en","es","fr","hi","hu","it","pl","pt","ru"]},
@@ -23,6 +25,7 @@
   "tt21826522": {"type":"tv","langs":["fr"]},
   "tt21827042": {"type":"tv","langs":["ko","ru"]},
   "tt21828868": {"type":"tv","langs":["fr","ko","ru"]},
+  "tt21830836": {"type":"movie","langs":["en","es","fr","it","pl","pt","uk"]},
   "tt21830902": {"type":"movie","langs":["en","es","fr","hi","hu","it","pl","pt","ru","tr","uk","zh"]},
   "tt21831910": {"type":"tv","langs":["de","en","es","fr","hi","it","pt"]},
   "tt21835934": {"type":"movie","langs":["ta"]},
@@ -35,6 +38,8 @@
   "tt21844490": {"type":"tv","langs":["en","fr","ja","ru"]},
   "tt21844644": {"type":"tv","langs":["en","fr"]},
   "tt21844706": {"type":"tv","langs":["en"]},
+  "tt21849122": {"type":"tv","langs":["pl"]},
+  "tt21853596": {"type":"movie","langs":["en","es","fr","hi","it","pl","pt","ru","uk"]},
   "tt21855564": {"type":"movie","langs":["ml"]},
   "tt21856734": {"type":"tv","langs":["ja","zh"]},
   "tt21860836": {"type":"movie","langs":["en","es","fr","ru","uk"]},
@@ -49,6 +54,6 @@
   "tt21875418": {"type":"tv","langs":["ko"]},
   "tt21875462": {"type":"tv","langs":["ko","ru"]},
   "tt21881796": {"type":"movie","langs":["kn"]},
-  "tt21882650": {"type":"tv","langs":["hi","kn","ml","ta","te"]},
+  "tt21882650": {"type":"tv","langs":["en","hi","kn","ml","ta","te"]},
   "tt21883062": {"type":"tv","langs":["en","ta"]}
 }
