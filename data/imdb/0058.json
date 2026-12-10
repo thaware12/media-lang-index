@@ -905,7 +905,7 @@
   "tt5832182": {"tmdb":491231,"type":"movie","orig":"ru","spoken":["ru"],"mf":[]},
   "tt5832370": {"tmdb":997679,"type":"movie","orig":"en","spoken":["en","hy","ku","tr"],"mf":[]},
   "tt5832452": {"tmdb":849370,"type":"movie","orig":"de","spoken":["fr"],"mf":[]},
-  "tt5832544": {"tmdb":434395,"type":"movie","orig":"te","spoken":["te"],"mf":[]},
+  "tt5832544": {"tmdb":434395,"type":"movie","orig":"te","spoken":["te"],"mf":["ta","te"]},
   "tt5832556": {"tmdb":1009283,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt5832668": {"tmdb":null,"type":"movie","orig":null,"spoken":[],"mf":["hi","ta"]},
   "tt5832670": {"tmdb":675093,"type":"movie","orig":"en","spoken":[],"mf":[]},
