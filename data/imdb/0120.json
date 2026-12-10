@@ -974,7 +974,7 @@
   "tt12077006": {"tmdb":748499,"type":"movie","orig":"bg","spoken":["bg"],"mf":[]},
   "tt12077010": {"tmdb":880489,"type":"movie","orig":"tr","spoken":["tr"],"mf":[]},
   "tt12077022": {"tmdb":1104142,"type":"movie","orig":"ro","spoken":["mo"],"mf":[]},
-  "tt12077032": {"tmdb":598268,"type":"movie","orig":"ru","spoken":["en","ru"],"mf":[]},
+  "tt12077032": {"tmdb":598268,"type":"movie","orig":"ru","spoken":["en","ru"],"mf":["ru"]},
   "tt12077068": {"tmdb":101323,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
   "tt12077076": {"tmdb":654142,"type":"movie","orig":"ru","spoken":["ru"],"mf":[]},
   "tt12077086": {"tmdb":597904,"type":"movie","orig":"ru","spoken":["lv","ru"],"mf":[]},

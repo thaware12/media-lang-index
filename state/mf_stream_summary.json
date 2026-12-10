@@ -1,15 +1,15 @@
 {
   "mode": "seed",
   "totalImdb": 791132,
-  "checkedCount": 260281,
-  "remainingUnchecked": 530851,
-  "lastRunAt": "2026-12-10T19:28:00.306Z",
-  "lastRunProcessed": 10459,
-  "lastRunFailed": 1533,
-  "lastRunTitlesWithLangs": 754,
-  "lastRunNewLangLinks": 1679,
-  "mfShardsWritten": 243,
-  "stateShardsWritten": 453,
-  "stoppedByTimeBudget": true,
-  "rateLimited": false
+  "checkedCount": 264669,
+  "remainingUnchecked": 526463,
+  "lastRunAt": "2026-12-10T20:30:21.158Z",
+  "lastRunProcessed": 4388,
+  "lastRunFailed": 637,
+  "lastRunTitlesWithLangs": 301,
+  "lastRunNewLangLinks": 651,
+  "mfShardsWritten": 155,
+  "stateShardsWritten": 388,
+  "stoppedByTimeBudget": false,
+  "rateLimited": true
 }
