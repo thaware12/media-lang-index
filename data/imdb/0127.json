@@ -602,7 +602,7 @@
   "tt12743948": {"tmdb":1444392,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt12743970": {"tmdb":226975,"type":"tv","orig":"pt","spoken":["pt"],"mf":[]},
   "tt12744088": {"tmdb":942129,"type":"movie","orig":"en","spoken":["en","zh"],"mf":[]},
-  "tt12744120": {"tmdb":768331,"type":"movie","orig":"it","spoken":["it"],"mf":[]},
+  "tt12744120": {"tmdb":768331,"type":"movie","orig":"it","spoken":["it"],"mf":["it"]},
   "tt12744422": {"tmdb":730391,"type":"movie","orig":"ru","spoken":["ru"],"mf":[]},
   "tt12745024": {"tmdb":913066,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt12745164": {"tmdb":726739,"type":"movie","orig":"en","spoken":["de","en","fr"],"mf":["da","en","es","fi","fr","no","pl","sv","uk","zh"]},

@@ -67,7 +67,7 @@
   "tt19812132": {"tmdb":926198,"type":"movie","orig":"sv","spoken":[],"mf":[]},
   "tt19812256": {"tmdb":1319018,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt19812260": {"tmdb":1024358,"type":"movie","orig":"en","spoken":[],"mf":[]},
-  "tt19812266": {"tmdb":579821,"type":"movie","orig":"ru","spoken":["ru"],"mf":[]},
+  "tt19812266": {"tmdb":579821,"type":"movie","orig":"ru","spoken":["ru"],"mf":["en","ru"]},
   "tt19812296": {"tmdb":1239987,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt19812364": {"tmdb":980648,"type":"movie","orig":"es","spoken":["es"],"mf":[]},
   "tt19812394": {"tmdb":971666,"type":"movie","orig":"es","spoken":["es"],"mf":[]},
