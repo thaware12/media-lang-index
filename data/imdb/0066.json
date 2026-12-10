@@ -1832,7 +1832,7 @@
   "tt6688162": {"tmdb":1217920,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt6688216": {"tmdb":1132633,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt6688234": {"tmdb":1006887,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
-  "tt6688304": {"tmdb":569367,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
+  "tt6688304": {"tmdb":569367,"type":"movie","orig":"en","spoken":["en"],"mf":["hu"]},
   "tt6688324": {"tmdb":454687,"type":"movie","orig":"de","spoken":["de"],"mf":[]},
   "tt6688354": {"tmdb":436549,"type":"movie","orig":"en","spoken":["de","el","en","hi","hu","pl","tr"],"mf":["cs","el","en","hi","it","ru","zh"]},
   "tt6688750": {"tmdb":72089,"type":"tv","orig":"en","spoken":["en"],"mf":["fr","ru"]},

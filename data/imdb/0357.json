@@ -403,7 +403,7 @@
   "tt35785804": {"tmdb":289098,"type":"tv","orig":"hi","spoken":["en","hi"],"mf":[]},
   "tt35785887": {"tmdb":1517969,"type":"movie","orig":"fr","spoken":["en","fr"],"mf":[]},
   "tt35786196": {"tmdb":1188286,"type":"movie","orig":"zh","spoken":["zh"],"mf":[]},
-  "tt35786199": {"tmdb":1673401,"type":"movie","orig":"zh","spoken":["zh"],"mf":["hi","ta","te"]},
+  "tt35786199": {"tmdb":1673401,"type":"movie","orig":"zh","spoken":["zh"],"mf":["en","hi","ta","te","zh"]},
   "tt35786272": {"tmdb":123317,"type":"tv","orig":"de","spoken":["de"],"mf":[]},
   "tt35786326": {"tmdb":237864,"type":"tv","orig":"fr","spoken":["en"],"mf":[]},
   "tt35786725": {"tmdb":1562890,"type":"movie","orig":"en","spoken":["bo","en","zh"],"mf":[]},

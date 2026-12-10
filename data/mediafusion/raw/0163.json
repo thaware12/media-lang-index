@@ -45,10 +45,12 @@
   "tt16378164": {"type":"movie","langs":["en","pt"]},
   "tt16378354": {"type":"movie","langs":["vi"]},
   "tt16378482": {"type":"movie","langs":["es"]},
+  "tt16379224": {"type":"movie","langs":["en","es","zh"]},
   "tt16379454": {"type":"movie","langs":["en","uk"]},
   "tt16379644": {"type":"movie","langs":["kn","ml"]},
   "tt16381430": {"type":"movie","langs":["ru"]},
   "tt16383300": {"type":"movie","langs":["ta"]},
   "tt16385150": {"type":"tv","langs":["hi"]},
-  "tt16389768": {"type":"tv","langs":["fr"]}
+  "tt16389768": {"type":"tv","langs":["fr"]},
+  "tt16389940": {"type":"movie","langs":["en","hi","ru","zh"]}
 }

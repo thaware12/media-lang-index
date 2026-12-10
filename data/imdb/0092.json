@@ -5,7 +5,7 @@
   "tt9200438": {"tmdb":932028,"type":"movie","orig":"uk","spoken":[],"mf":[]},
   "tt9200454": {"tmdb":158614,"type":"tv","orig":"en","spoken":[],"mf":[]},
   "tt9200610": {"tmdb":669107,"type":"movie","orig":"de","spoken":["de"],"mf":[]},
-  "tt9200644": {"tmdb":576723,"type":"movie","orig":"es","spoken":["es"],"mf":[]},
+  "tt9200644": {"tmdb":576723,"type":"movie","orig":"es","spoken":["es"],"mf":["en","es"]},
   "tt9200664": {"tmdb":255399,"type":"tv","orig":"en","spoken":[],"mf":[]},
   "tt9200666": {"tmdb":612029,"type":"movie","orig":"de","spoken":["de"],"mf":[]},
   "tt9200668": {"tmdb":564281,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
