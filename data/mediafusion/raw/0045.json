@@ -1,5 +1,6 @@
 {
   "tt4500678": {"type":"movie","langs":["es"]},
+  "tt4500734": {"type":"movie","langs":["en","hi"]},
   "tt4500922": {"type":"movie","langs":["cs","de","en","es","fr","hi","it","ja","ko","pl","ru","uk","zh"]},
   "tt4501244": {"type":"movie","langs":["da","en","es","fi","fr","hi","hu","it","no","pl","ro","ru","sv","uk","zh"]},
   "tt4501268": {"type":"movie","langs":["en","hi","ml","pl","pt","ro","ta","te"]},
@@ -42,8 +43,10 @@
   "tt4526136": {"type":"movie","langs":["nl"]},
   "tt4526546": {"type":"movie","langs":["en","es","fr","hu","sv","uk"]},
   "tt4526950": {"type":"movie","langs":["fr"]},
+  "tt4527268": {"type":"movie","langs":["en","es","fr","pl","pt","ro","uk"]},
   "tt4528454": {"type":"movie","langs":["en","hi","it","pl","pt"]},
   "tt4530422": {"type":"movie","langs":["de","en","es","fr","hi","hu","it","ja","pl","pt","ro","ru","sv","ta","te","uk","zh"]},
+  "tt4530832": {"type":"movie","langs":["en","hi","hu","pl","sv","ta","te"]},
   "tt4531006": {"type":"movie","langs":["fr"]},
   "tt4531412": {"type":"movie","langs":["fr"]},
   "tt4531694": {"type":"movie","langs":["fr"]},
@@ -65,8 +68,11 @@
   "tt4538916": {"type":"movie","langs":["en","es","hu","pl","pt","sk","zh"]},
   "tt4539114": {"type":"movie","langs":["fr"]},
   "tt4539954": {"type":"tv","langs":["ru"]},
+  "tt4540434": {"type":"movie","langs":["en","pl","sv"]},
   "tt4540534": {"type":"movie","langs":["cs","en","fr","hi","pl","ru","zh"]},
   "tt4540710": {"type":"movie","langs":["da","en","fi","fr","hu","it","no","pl","ru","sk","sv","uk","zh"]},
+  "tt4542726": {"type":"movie","langs":["en"]},
+  "tt4543902": {"type":"movie","langs":["ko"]},
   "tt4544696": {"type":"movie","langs":["fr"]},
   "tt4546450": {"type":"movie","langs":["ro"]},
   "tt4546694": {"type":"movie","langs":["cs","de","es","fr","hi","pt","ro"]},
@@ -152,5 +158,6 @@
   "tt4594836": {"type":"movie","langs":["en","es","fr","hi","it"]},
   "tt4595186": {"type":"movie","langs":["cs","en","es","fr","hi","hu","pl","pt","ru","sk","uk","zh"]},
   "tt4595882": {"type":"movie","langs":["cs","en","es","fr","hi","hu","pl","pt","ru","uk","zh"]},
-  "tt4596408": {"type":"movie","langs":["ko"]}
+  "tt4596408": {"type":"movie","langs":["ko"]},
+  "tt4596814": {"type":"movie","langs":["en","hi","te"]}
 }
