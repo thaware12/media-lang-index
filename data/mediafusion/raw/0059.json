@@ -1,4 +1,5 @@
 {
+  "tt5900118": {"type":"movie","langs":["ml"]},
   "tt5900208": {"type":"movie","langs":["es"]},
   "tt5901326": {"type":"movie","langs":["it"]},
   "tt5902484": {"type":"movie","langs":["bn","es","hi","ml","ta"]},
@@ -37,7 +38,7 @@
   "tt5923962": {"type":"movie","langs":["en","es","fr","it","ja","pl","pt","ru","sv","tr","uk","zh"]},
   "tt5924572": {"type":"tv","langs":["en","es","fr","it","pl","ru","uk","zh"]},
   "tt5925374": {"type":"movie","langs":["ta"]},
-  "tt5925772": {"type":"movie","langs":["ml"]},
+  "tt5925772": {"type":"movie","langs":["en","ml"]},
   "tt5926530": {"type":"movie","langs":["ru"]},
   "tt5927352": {"type":"movie","langs":["it","tr"]},
   "tt5929654": {"type":"movie","langs":["en","es","fr","hu","nl","pl","pt","ru","sk","sv","uk","zh"]},
@@ -86,6 +87,7 @@
   "tt5952594": {"type":"movie","langs":["cs","en","es","fr","hi","it","pl","pt","uk"]},
   "tt5952634": {"type":"tv","langs":["en","hi","hu","it","ru"]},
   "tt5953556": {"type":"movie","langs":["en","hi","te"]},
+  "tt5953674": {"type":"movie","langs":["fr"]},
   "tt5953804": {"type":"movie","langs":["sv"]},
   "tt5953880": {"type":"movie","langs":["fr"]},
   "tt5954088": {"type":"movie","langs":["es","hi","th"]},
@@ -135,6 +137,7 @@
   "tt5981802": {"type":"movie","langs":["fr"]},
   "tt5982852": {"type":"movie","langs":["cs","en","es","hi","ro","ru"]},
   "tt5985052": {"type":"movie","langs":["de","en","fr"]},
+  "tt5986246": {"type":"movie","langs":["fr"]},
   "tt5986440": {"type":"movie","langs":["ar","pl","ru","tr","ur"]},
   "tt5987402": {"type":"movie","langs":["pl","ru"]},
   "tt5988216": {"type":"movie","langs":["en"]},
@@ -158,8 +161,9 @@
   "tt5996836": {"type":"movie","langs":["en","hi","ml","ru"]},
   "tt5997666": {"type":"movie","langs":["en","fr","hi","ru","zh"]},
   "tt5997928": {"type":"movie","langs":["en","hi","zh"]},
-  "tt5998104": {"type":"movie","langs":["ml"]},
+  "tt5998104": {"type":"movie","langs":["en","ml"]},
   "tt5998744": {"type":"movie","langs":["zh"]},
+  "tt5999382": {"type":"movie","langs":["ar"]},
   "tt5999530": {"type":"movie","langs":["ja","pl","ru","uk","zh"]},
   "tt5999588": {"type":"movie","langs":["hi","ja","ko","ru","zh"]}
 }
