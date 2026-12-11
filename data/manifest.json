@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T02:45:36.040Z",
+  "updatedAt": "2026-12-11T08:13:07.180Z",
   "sharding": {
     "tmdbShardSize": 10000,
     "imdbShardSize": 100000
@@ -8,8 +8,8 @@
   "stats": {
     "tmdbMovies": 1218435,
     "tmdbTv": 238831,
-    "imdbEntries": 791857,
-    "mediafusionEntries": 57349
+    "imdbEntries": 791864,
+    "mediafusionEntries": 57374
   },
   "originalLanguages": {
     "en": 662152,
@@ -192,7 +192,7 @@
     "pi": 1
   },
   "mediafusionLanguages": {
-    "ar": 1403,
+    "ar": 1451,
     "as": 1,
     "bg": 93,
     "bn": 1305,
@@ -208,15 +208,15 @@
     "fr": 21689,
     "gu": 16,
     "he": 138,
-    "hi": 12750,
+    "hi": 12751,
     "hr": 29,
     "hu": 6562,
     "id": 284,
     "it": 15297,
     "ja": 4102,
-    "kn": 1602,
+    "kn": 1603,
     "ko": 2719,
-    "ml": 2138,
+    "ml": 2142,
     "mr": 95,
     "ms": 7,
     "nl": 6245,
@@ -229,8 +229,8 @@
     "sk": 1308,
     "sr": 36,
     "sv": 10400,
-    "ta": 6817,
-    "te": 5303,
+    "ta": 6831,
+    "te": 5309,
     "th": 1793,
     "tl": 14,
     "tr": 690,
