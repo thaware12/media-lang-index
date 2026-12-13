@@ -125,7 +125,7 @@
   "tt29923413": {"tmdb":1341784,"type":"movie","orig":"he","spoken":["he"],"mf":[]},
   "tt29923461": {"tmdb":1290986,"type":"movie","orig":"ar","spoken":[],"mf":[]},
   "tt29923470": {"tmdb":1196027,"type":"movie","orig":"en","spoken":["en","fi"],"mf":[]},
-  "tt29923681": {"tmdb":1068501,"type":"movie","orig":"bn","spoken":[],"mf":[]},
+  "tt29923681": {"tmdb":1068501,"type":"movie","orig":"bn","spoken":[],"mf":["bn","en"]},
   "tt29923688": {"tmdb":1226263,"type":"movie","orig":"ta","spoken":["ta"],"mf":["ta"]},
   "tt29923727": {"tmdb":239400,"type":"tv","orig":"da","spoken":["da"],"mf":[]},
   "tt29923738": {"tmdb":475394,"type":"movie","orig":null,"spoken":[],"mf":[]},
