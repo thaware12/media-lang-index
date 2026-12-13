@@ -628,7 +628,7 @@
   "tt13243382": {"tmdb":1100062,"type":"movie","orig":"kn","spoken":[],"mf":[]},
   "tt13243448": {"tmdb":731110,"type":"movie","orig":"fi","spoken":["fi"],"mf":[]},
   "tt13243484": {"tmdb":1055616,"type":"movie","orig":"kn","spoken":["kn"],"mf":[]},
-  "tt13243538": {"tmdb":498176,"type":"movie","orig":"kn","spoken":["kn"],"mf":[]},
+  "tt13243538": {"tmdb":498176,"type":"movie","orig":"kn","spoken":["kn"],"mf":["hi","kn"]},
   "tt13243610": {"tmdb":746459,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt13243836": {"tmdb":111204,"type":"tv","orig":"ja","spoken":["ja"],"mf":["en","es","fr"]},
   "tt13243898": {"tmdb":751490,"type":"movie","orig":"en","spoken":["da","en","es","ko"],"mf":[]},
