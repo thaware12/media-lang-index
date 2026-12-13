@@ -66,7 +66,7 @@
   "tt19351076": {"tmdb":941000,"type":"movie","orig":"fi","spoken":["fi"],"mf":[]},
   "tt19351896": {"tmdb":210288,"type":"tv","orig":"el","spoken":["el"],"mf":[]},
   "tt19351900": {"tmdb":951046,"type":"movie","orig":"da","spoken":["en","fr"],"mf":[]},
-  "tt19351904": {"tmdb":1132448,"type":"movie","orig":"pa","spoken":["pa"],"mf":[]},
+  "tt19351904": {"tmdb":1132448,"type":"movie","orig":"pa","spoken":["pa"],"mf":["pa"]},
   "tt19351932": {"tmdb":1325456,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt19351970": {"tmdb":1426701,"type":"movie","orig":"ru","spoken":[],"mf":[]},
   "tt19352108": {"tmdb":940519,"type":"movie","orig":"fr","spoken":["it"],"mf":[]},
