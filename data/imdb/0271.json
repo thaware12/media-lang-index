@@ -845,7 +845,7 @@
   "tt27191834": {"tmdb":1151655,"type":"movie","orig":"mr","spoken":["mr"],"mf":[]},
   "tt27191945": {"tmdb":1112373,"type":"movie","orig":"te","spoken":["te"],"mf":[]},
   "tt27191956": {"tmdb":1164334,"type":"movie","orig":"en","spoken":["en","kv"],"mf":[]},
-  "tt27191961": {"tmdb":1099954,"type":"movie","orig":"bn","spoken":["bn"],"mf":[]},
+  "tt27191961": {"tmdb":1099954,"type":"movie","orig":"bn","spoken":["bn"],"mf":["bn","en"]},
   "tt27191979": {"tmdb":223001,"type":"tv","orig":"en","spoken":[],"mf":[]},
   "tt27191983": {"tmdb":1102680,"type":"movie","orig":"ru","spoken":["ru"],"mf":[]},
   "tt27192026": {"tmdb":1268107,"type":"movie","orig":"mr","spoken":["mr"],"mf":[]},
