@@ -1023,7 +1023,7 @@
   "tt11268806": {"tmdb":90927,"type":"tv","orig":"hi","spoken":["hi"],"mf":[]},
   "tt11268828": {"tmdb":647391,"type":"movie","orig":"sv","spoken":[],"mf":[]},
   "tt11268864": {"tmdb":728106,"type":"movie","orig":"az","spoken":["az"],"mf":[]},
-  "tt11268878": {"tmdb":980320,"type":"movie","orig":"ta","spoken":["ta"],"mf":[]},
+  "tt11268878": {"tmdb":980320,"type":"movie","orig":"ta","spoken":["ta"],"mf":["hi"]},
   "tt11268888": {"tmdb":1560457,"type":"movie","orig":"fa","spoken":["fa"],"mf":[]},
   "tt11268936": {"tmdb":656229,"type":"movie","orig":"te","spoken":["te"],"mf":[]},
   "tt11268942": {"tmdb":1071886,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
