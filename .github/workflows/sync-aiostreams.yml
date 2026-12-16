@@ -32,7 +32,7 @@ on:
       only_missing:
         description: "Batch: only check titles missing from MediaFusion"
         type: boolean
-        default: true
+        default: false
       batch_size:
         description: "Batch: max titles per run (keep 150-300 safe)"
         type: string
@@ -49,9 +49,18 @@ on:
         description: "Time cap in minutes"
         type: string
         default: "45"
+      auto_continue:
+        description: "Automatically chain the next batch (ignored when imdb_id is set)"
+        type: boolean
+        default: false
+      max_runs:
+        description: "Max chained batches for this session (safety cap)"
+        type: string
+        default: "5"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: dataset-write
@@ -103,12 +112,8 @@ jobs:
             else
               CMD+=(--all-seasons=false --series-probes="1:1")
             fi
-            if [ "$ONLY_MISSING" = "true" ]; then
-              CMD+=(--only-missing)
-            fi
-            if [ "$SAVE_EPISODES" = "true" ]; then
-              CMD+=(--save-episodes)
-            fi
+            CMD+=(--only-missing="$ONLY_MISSING")
+            CMD+=(--save-episodes="$SAVE_EPISODES")
           fi
           echo "Running: ${CMD[*]}"
           "${CMD[@]}"
@@ -120,9 +125,17 @@ jobs:
         run: node scripts/build-index.mjs
 
       - name: Commit & push changes
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -n "$(git status --porcelain data/ state/aio_stream_checked/)" ]; then
+            echo "made_progress=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "made_progress=false" >> "$GITHUB_OUTPUT"
+          fi
+
           git add data/ state/
           if git diff --cached --quiet; then
             echo "No AIOStreams language changes to commit."
@@ -130,3 +143,55 @@ jobs:
             git commit -m "data: sync AIOStreams audio languages"
             git push origin "HEAD:${{ github.ref_name }}"
           fi
+
+      - name: Check remaining titles
+        id: next
+        if: ${{ success() && inputs.imdb_id == '' && inputs.auto_continue }}
+        env:
+          MAX_RUNS: ${{ inputs.max_runs }}
+          MADE_PROGRESS: ${{ steps.commit.outputs.made_progress }}
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const summary = JSON.parse(fs.readFileSync("state/aio_stream_summary.json", "utf8"));
+            const maxRuns = parseInt(process.env.MAX_RUNS || "1", 10);
+            const nextRuns = Number.isFinite(maxRuns) ? maxRuns - 1 : 0;
+            const madeProgress = process.env.MADE_PROGRESS === "true";
+
+            const shouldContinue =
+              madeProgress &&
+              !summary.rateLimited &&
+              Number(summary.remainingUnchecked || 0) > 0 &&
+              nextRuns >= 1;
+
+            console.log({
+              remainingUnchecked: summary.remainingUnchecked,
+              rateLimited: summary.rateLimited,
+              madeProgress,
+              nextRuns,
+              shouldContinue,
+            });
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `continue=${shouldContinue}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `max_runs=${nextRuns}\n`);
+          '
+
+      - name: Dispatch next AIOStreams batch
+        if: ${{ success() && inputs.imdb_id == '' && inputs.auto_continue && steps.next.outputs.continue == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sleep 15
+          gh workflow run sync-aiostreams.yml \
+            --ref "${{ github.ref_name }}" \
+            -f imdb_id="" \
+            -f all_seasons="${{ inputs.all_seasons }}" \
+            -f episodes="${{ inputs.episodes }}" \
+            -f mode="${{ inputs.mode }}" \
+            -f only_missing="${{ inputs.only_missing }}" \
+            -f batch_size="${{ inputs.batch_size }}" \
+            -f save_episodes="${{ inputs.save_episodes }}" \
+            -f delay_ms="${{ inputs.delay_ms }}" \
+            -f max_minutes="${{ inputs.max_minutes }}" \
+            -f auto_continue=true \
+            -f max_runs="${{ steps.next.outputs.max_runs }}"
