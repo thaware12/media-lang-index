@@ -1,0 +1,117 @@
+name: Sync AIOStreams Languages (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      imdb_id:
+        description: "Test 1 IMDb ID e.g. tt0903747 (leave blank for batch)"
+        type: string
+        default: ""
+      media_type:
+        description: "Type for single-title test only"
+        type: choice
+        default: "tv"
+        options:
+          - tv
+          - movie
+      episodes:
+        description: "Episodes to probe (e.g. 1:1 or 1:1,1:2)"
+        type: string
+        default: "1:1"
+      mode:
+        description: "Batch mode (ignored when imdb_id is set)"
+        type: choice
+        default: "seed"
+        options:
+          - seed
+          - update
+      only_missing:
+        description: "Batch: only check titles missing from MediaFusion"
+        type: boolean
+        default: true
+      batch_size:
+        description: "Batch: max titles per run (keep 200-500 safe)"
+        type: string
+        default: "300"
+      save_episodes:
+        description: "Save per-episode language map in data/aiostreams/raw"
+        type: boolean
+        default: true
+      delay_ms:
+        description: "Delay between requests in ms (keep at least 2500)"
+        type: string
+        default: "3000"
+      max_minutes:
+        description: "Time cap in minutes"
+        type: string
+        default: "45"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dataset-write
+  cancel-in-progress: false
+
+jobs:
+  sync-aiostreams:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run AIOStreams language crawler
+        env:
+          AIOSTREAMS_MANIFEST_URL: ${{ secrets.AIOSTREAMS_MANIFEST_URL }}
+          IMDB_ID: ${{ inputs.imdb_id }}
+          MEDIA_TYPE: ${{ inputs.media_type }}
+          EPISODES: ${{ inputs.episodes }}
+          MODE: ${{ inputs.mode }}
+          ONLY_MISSING: ${{ inputs.only_missing }}
+          BATCH_SIZE: ${{ inputs.batch_size }}
+          SAVE_EPISODES: ${{ inputs.save_episodes }}
+          DELAY_MS: ${{ inputs.delay_ms }}
+          MAX_MINUTES: ${{ inputs.max_minutes }}
+        run: |
+          if [ -n "$IMDB_ID" ]; then
+            CMD=(node scripts/sync-aiostreams.mjs --imdb="$IMDB_ID" --type="$MEDIA_TYPE" --delay="$DELAY_MS")
+            if [ "$MEDIA_TYPE" = "tv" ] && [ -n "$EPISODES" ]; then
+              CMD+=(--episodes="$EPISODES")
+            fi
+          else
+            CMD=(node scripts/sync-aiostreams.mjs --mode="$MODE" --batch="$BATCH_SIZE" --max-minutes="$MAX_MINUTES" --concurrency=1 --delay="$DELAY_MS")
+            if [ -n "$EPISODES" ]; then
+              CMD+=(--series-probes="$EPISODES")
+            fi
+            if [ "$ONLY_MISSING" = "true" ]; then
+              CMD+=(--only-missing)
+            fi
+            if [ "$SAVE_EPISODES" = "true" ]; then
+              CMD+=(--save-episodes)
+            fi
+          fi
+          echo "Running: ${CMD[*]}"
+          "${CMD[@]}"
+
+      - name: Pull latest before rebuilding index
+        run: git pull --rebase --autostash origin "${{ github.ref_name }}"
+
+      - name: Rebuild unified IMDb index
+        run: node scripts/build-index.mjs
+
+      - name: Commit & push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ state/
+          if git diff --cached --quiet; then
+            echo "No AIOStreams language changes to commit."
+          else
+            git commit -m "data: sync AIOStreams audio languages"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
