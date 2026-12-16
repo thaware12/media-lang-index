@@ -33,7 +33,7 @@
     "minPopularity": 0,
     "concurrency": 1,
     "requestDelayMs": 2500,
-    "requestTimeoutMs": 20000,
+    "requestTimeoutMs": 40000,
     "seedBatchSize": 2000,
     "updateBatchSize": 800,
     "hotRefreshDays": 14,
