@@ -1,0 +1,76 @@
+name: Update AIOStreams Languages (Daily)
+
+on:
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: "Max titles to check/refresh per daily run"
+        type: string
+        default: "200"
+      max_minutes:
+        description: "Time cap in minutes"
+        type: string
+        default: "45"
+      hot_days:
+        description: "Re-check popular/recent titles after N days"
+        type: string
+        default: "14"
+      delay_ms:
+        description: "Delay between requests in ms"
+        type: string
+        default: "3000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dataset-write
+  cancel-in-progress: false
+
+jobs:
+  update-aiostreams:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Refresh new, popular, and stale AIOStreams languages
+        env:
+          AIOSTREAMS_MANIFEST_URL: ${{ secrets.AIOSTREAMS_MANIFEST_URL }}
+        run: >
+          node scripts/sync-aiostreams.mjs
+          --mode=update
+          --batch=${{ inputs.batch_size || '200' }}
+          --max-minutes=${{ inputs.max_minutes || '45' }}
+          --concurrency=1
+          --delay=${{ inputs.delay_ms || '3000' }}
+          --hot-days=${{ inputs.hot_days || '14' }}
+          --all-seasons=true
+          --max-seasons=0
+          --save-episodes=true
+          --only-missing=false
+
+      - name: Pull latest before rebuilding index
+        run: git pull --rebase --autostash origin "${{ github.ref_name }}"
+
+      - name: Rebuild unified IMDb index
+        run: node scripts/build-index.mjs
+
+      - name: Commit & push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ state/
+          if git diff --cached --quiet; then
+            echo "No AIOStreams language updates detected."
+          else
+            git commit -m "data: daily AIOStreams audio update"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
