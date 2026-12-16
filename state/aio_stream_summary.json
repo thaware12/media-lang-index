@@ -1,0 +1,17 @@
+{
+  "mode": "seed",
+  "host": "https://aiostreamsfortheweebsstable.midnightignite.me",
+  "scopedTitles": 156538,
+  "checkedCount": 1,
+  "remainingUnchecked": 156537,
+  "lastRunAt": "2026-12-16T17:05:02.076Z",
+  "lastRunProcessed": 1,
+  "lastRunFailed": 12,
+  "lastRunTitlesWithLangs": 1,
+  "lastRunNewLangLinks": 3,
+  "aioShardsWritten": 1,
+  "stateShardsWritten": 1,
+  "stoppedByTimeBudget": false,
+  "stoppedBySignal": false,
+  "rateLimited": true
+}
