@@ -133,7 +133,7 @@ function getAioBaseUrl(cfg) {
   const raw = envUrl || configured.find(Boolean) || "";
   if (!raw) {
     throw new Error(
-      "AIOSTREAMS_MANIFEST_URL is not set (add it to .env or config.json)"
+      "AIOSTREAMS_MANIFEST_URL is not set (add it as a GitHub Secret or in .env)"
     );
   }
   return raw.replace(/\/manifest\.json(\?.*)?$/i, "").replace(/\/+$/, "");
@@ -159,7 +159,7 @@ function mapAioToken(rawToken, allowTwoLetter = true) {
     clean = localeMatch[1].toLowerCase();
   }
 
-  // Handle multi-word AIOStreams language names like "Latin American Spanish", "Brazilian Portuguese"
+  // Handle multi-word AIOStreams language names like "Latin American Spanish"
   clean = clean.replace(/^[^a-z]+|[^a-z]+$/g, "");
   if (!clean || IGNORED_TOKENS.has(clean)) return null;
 
@@ -423,13 +423,27 @@ function parseEpisodeSpecs(args, cfg) {
   return list.length > 0 ? list : ["1:1"];
 }
 
-async function runSingleTitleMode(baseUrl, args, cfg, aioStore, checkedStore, todayEpochDay) {
+async function runSingleTitleMode(
+  baseUrl,
+  args,
+  cfg,
+  aioStore,
+  checkedStore,
+  todayEpochDay
+) {
   const imdbId = normalizeImdbId(args.imdb);
   if (!imdbId) throw new Error(`Invalid --imdb value: ${args.imdb}`);
 
-  const type = String(args.type || "tv").toLowerCase() === "movie" ? "movie" : "tv";
-  const timeoutMs = Math.max(5000, Number(args.timeout || cfg.aiostreams?.requestTimeoutMs || 20000));
-  const delayMs = Math.max(500, Number(args.delay || cfg.aiostreams?.requestDelayMs || 2500));
+  const type =
+    String(args.type || "tv").toLowerCase() === "movie" ? "movie" : "tv";
+  const timeoutMs = Math.max(
+    5000,
+    Number(args.timeout || cfg.aiostreams?.requestTimeoutMs || 20000)
+  );
+  const delayMs = Math.max(
+    500,
+    Number(args.delay || cfg.aiostreams?.requestDelayMs || 2500)
+  );
 
   const existing = await aioStore.getByImdbId(imdbId);
   const mergedLangs = new Set(existing?.langs || []);
@@ -442,11 +456,18 @@ async function runSingleTitleMode(baseUrl, args, cfg, aioStore, checkedStore, to
     console.log(`[AIO] movie ${imdbId} -> [${res.langs.join(", ")}]`);
   } else {
     const probes = parseEpisodeSpecs(args, cfg);
-    console.log(`[AIO] series ${imdbId} probing ${probes.length} episode(s): ${probes.join(", ")}`);
+    console.log(
+      `[AIO] series ${imdbId} probing ${probes.length} episode(s): ${probes.join(", ")}`
+    );
     for (let i = 0; i < probes.length; i++) {
       const epKey = probes[i];
       if (i > 0) await sleep(delayMs);
-      const res = await fetchSingleStream(baseUrl, "tv", `${imdbId}:${epKey}`, timeoutMs);
+      const res = await fetchSingleStream(
+        baseUrl,
+        "tv",
+        `${imdbId}:${epKey}`,
+        timeoutMs
+      );
       if (!res.ok) {
         console.warn(`[AIO] ${imdbId}:${epKey} failed HTTP ${res.status}`);
         continue;
@@ -494,17 +515,29 @@ async function main() {
   );
 
   // Targeted single-title / per-episode mode:
-  // e.g. node scripts/sync-aiostreams.mjs --imdb=tt0903747 --type=tv --season=1 --ep-from=1 --ep-to=7
+  // e.g. node scripts/sync-aiostreams.mjs --imdb=tt0903747 --type=tv --episodes=1:1,1:2
   if (args.imdb) {
     await checkedStore.loadAll();
-    await runSingleTitleMode(baseUrl, args, cfg, aioStore, checkedStore, todayEpochDay);
+    await runSingleTitleMode(
+      baseUrl,
+      args,
+      cfg,
+      aioStore,
+      checkedStore,
+      todayEpochDay
+    );
     return;
   }
 
   const mode = String(args.mode || "update").toLowerCase();
   const batchLimit = Math.max(
     1,
-    Number(args.batch || (mode === "seed" ? aioCfg.seedBatchSize || 2000 : aioCfg.updateBatchSize || 800))
+    Number(
+      args.batch ||
+        (mode === "seed"
+          ? aioCfg.seedBatchSize || 2000
+          : aioCfg.updateBatchSize || 800)
+    )
   );
   const maxMinutes = Math.max(
     5,
@@ -514,9 +547,18 @@ async function main() {
     1,
     Math.min(3, Number(args.concurrency || aioCfg.concurrency || 1))
   );
-  const delayMs = Math.max(500, Number(args.delay || aioCfg.requestDelayMs || 2500));
-  const timeoutMs = Math.max(5000, Number(args.timeout || aioCfg.requestTimeoutMs || 20000));
-  const hotRefreshDays = Math.max(1, Number(args["hot-days"] || aioCfg.hotRefreshDays || 14));
+  const delayMs = Math.max(
+    500,
+    Number(args.delay || aioCfg.requestDelayMs || 2500)
+  );
+  const timeoutMs = Math.max(
+    5000,
+    Number(args.timeout || aioCfg.requestTimeoutMs || 20000)
+  );
+  const hotRefreshDays = Math.max(
+    1,
+    Number(args["hot-days"] || aioCfg.hotRefreshDays || 14)
+  );
   const topCap = Number(args.top ?? aioCfg.maxTopTitles ?? 50000);
   const minPop = Number(args["min-pop"] ?? aioCfg.minPopularity ?? 0);
   const onlyMissing = Boolean(args["only-missing"] || aioCfg.onlyMissing);
@@ -545,7 +587,7 @@ async function main() {
   );
 
   // Restrict to high-yield popular + recent catalog when topCap > 0
-  let scoped = allItems.filter((it, idx) => {
+  const scoped = allItems.filter((it, idx) => {
     if (onlyMissing && it.mfCount > 0) return false;
     if (minPop > 0 && it.pop < minPop && it.imdbNum < 20000000) return false;
     if (topCap > 0 && idx >= topCap && it.imdbNum < 20000000) return false;
@@ -578,12 +620,36 @@ async function main() {
     `[AIO] host=${safeOrigin(baseUrl)} mode=${mode} scoped=${scoped.length} unchecked=${initialUnchecked} queued=${targetSlice.length} probes=${seriesProbes.join(",")} concurrency=${concurrency} delayMs=${delayMs}`
   );
 
-  if (targetSlice.length === 0) return;
+  if (targetSlice.length === 0) {
+    await writeJsonPretty(
+      path.join(ROOT_DIR, "state", "aio_stream_summary.json"),
+      {
+        mode,
+        host: safeOrigin(baseUrl),
+        scopedTitles: scoped.length,
+        checkedCount: checkedMap.size,
+        remainingUnchecked: initialUnchecked,
+        lastRunAt: new Date().toISOString(),
+        lastRunProcessed: 0,
+        lastRunFailed: 0,
+        lastRunTitlesWithLangs: 0,
+        lastRunNewLangLinks: 0,
+        aioShardsWritten: 0,
+        stateShardsWritten: 0,
+        stoppedByTimeBudget: false,
+        stoppedBySignal: false,
+        rateLimited: false,
+      }
+    );
+    return;
+  }
 
   let stopRequested = false;
   const handleSignal = () => {
     if (!stopRequested) {
-      console.log("\n[AIO] Interrupt received — finishing active request and flushing progress...");
+      console.log(
+        "\n[AIO] Interrupt received — finishing active request and flushing progress..."
+      );
       stopRequested = true;
     }
   };
@@ -622,7 +688,11 @@ async function main() {
           ? { ...(existing?.eps || {}), ...epsFound }
           : null;
 
-      if (addedHere > 0 || !existing || (epsObj && Object.keys(epsFound).length > 0)) {
+      if (
+        addedHere > 0 ||
+        !existing ||
+        (epsObj && Object.keys(epsFound).length > 0)
+      ) {
         newLangLinks += addedHere;
         const rec = {
           type: existing?.type || item.type,
@@ -664,7 +734,12 @@ async function main() {
       let lastRes = null;
 
       if (item.type === "movie") {
-        lastRes = await fetchSingleStream(baseUrl, "movie", item.imdbId, timeoutMs);
+        lastRes = await fetchSingleStream(
+          baseUrl,
+          "movie",
+          item.imdbId,
+          timeoutMs
+        );
         if (lastRes.ok) {
           for (const l of lastRes.langs) collected.add(l);
         } else {
