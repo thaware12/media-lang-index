@@ -389,17 +389,19 @@ async function main() {
     queue = allItems.filter((it) => it.lastDay === 0);
     initialUnchecked = queue.length;
   } else {
-    const tier1 = [];
+    const tier1Hot = [];
+    const tier1Tail = [];
     const tier2 = [];
     const tier3 = [];
 
     for (let idx = 0; idx < allItems.length; idx++) {
       const it = allItems[idx];
+      const isHot = idx < hotTopCount || it.imdbNum >= 20000000;
       if (it.lastDay === 0) {
-        tier1.push(it);
+        if (isHot) tier1Hot.push(it);
+        else tier1Tail.push(it);
       } else {
         const ageDays = todayEpochDay - it.lastDay;
-        const isHot = idx < hotTopCount || it.imdbNum >= 20000000;
         if (isHot && ageDays >= hotRefreshDays) {
           tier2.push(it);
         } else if (ageDays >= 1) {
@@ -411,8 +413,8 @@ async function main() {
     tier2.sort((a, b) => a.lastDay - b.lastDay || b.pop - a.pop);
     tier3.sort((a, b) => a.lastDay - b.lastDay || b.pop - a.pop);
 
-    initialUnchecked = tier1.length;
-    queue = [...tier1, ...tier2, ...tier3];
+    initialUnchecked = tier1Hot.length + tier1Tail.length;
+    queue = [...tier1Hot, ...tier2, ...tier1Tail, ...tier3];
   }
 
   const targetSlice = queue.slice(0, batchLimit);
