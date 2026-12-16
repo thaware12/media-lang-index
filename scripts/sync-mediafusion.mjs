@@ -375,7 +375,11 @@ async function main() {
     );
   }
 
-  cursor.lastManifestUrl = manifestUrl;
+  try {
+    cursor.lastManifestUrl = new URL(manifestUrl).origin;
+  } catch {
+    cursor.lastManifestUrl = null;
+  }
   await writeJsonPretty(cursorPath, cursor);
 }
 
