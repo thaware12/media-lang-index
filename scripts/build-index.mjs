@@ -42,11 +42,13 @@ async function main() {
   const mfEntries = await readAllShardsInDir(
     path.join(ROOT_DIR, "data", "mediafusion", "raw")
   );
+  const aioEntries = await readAllShardsInDir(
+    path.join(ROOT_DIR, "data", "aiostreams", "raw")
+  );
 
-  // Map imdbId -> unified raw-facts object (no derived dub flags)
   const unifiedByImdb = new Map();
   const origLangCounts = new Map();
-  const mfLangLists = new Map();
+  const streamLangLists = new Map();
 
   const countOrig = (lang) => {
     if (!lang) return;
@@ -80,32 +82,39 @@ async function main() {
     }
   }
 
-  for (const [imdbId, mfRec] of mfEntries) {
-    const langs = Array.isArray(mfRec.langs) ? [...new Set(mfRec.langs)].sort() : [];
-    for (const lang of langs) {
-      let set = mfLangLists.get(lang);
+  const mergeStreamSource = (entries) => {
+    for (const [imdbId, srcRec] of entries) {
+      const langs = Array.isArray(srcRec?.langs) ? srcRec.langs : [];
+      const existing = unifiedByImdb.get(imdbId);
+      if (existing) {
+        const merged = new Set([...(existing.mf || []), ...langs]);
+        existing.mf = [...merged].sort();
+      } else {
+        unifiedByImdb.set(imdbId, {
+          tmdb: null,
+          type: srcRec?.type || "movie",
+          orig: null,
+          spoken: [],
+          mf: [...new Set(langs)].sort(),
+        });
+      }
+    }
+  };
+
+  mergeStreamSource(mfEntries);
+  mergeStreamSource(aioEntries);
+
+  for (const [imdbId, record] of unifiedByImdb.entries()) {
+    for (const lang of record.mf || []) {
+      let set = streamLangLists.get(lang);
       if (!set) {
         set = new Set();
-        mfLangLists.set(lang, set);
+        streamLangLists.set(lang, set);
       }
       set.add(imdbId);
     }
-
-    const existing = unifiedByImdb.get(imdbId);
-    if (existing) {
-      existing.mf = langs;
-    } else {
-      unifiedByImdb.set(imdbId, {
-        tmdb: null,
-        type: mfRec.type || "movie",
-        orig: null,
-        spoken: [],
-        mf: langs,
-      });
-    }
   }
 
-  // Group unified entries into IMDb shards
   const shards = new Map();
   for (const [imdbId, record] of unifiedByImdb.entries()) {
     const num = parseImdbNumeric(imdbId);
@@ -125,15 +134,14 @@ async function main() {
     await writeJsonCompact(path.join(imdbDir, `${sk}.json`), bucket);
   }
 
-  // Optional per-language IMDb ID lists for MediaFusion
   const mfLangCounts = {};
   const langsDir = path.join(ROOT_DIR, "data", "mediafusion", "langs");
-  if (generateLangLists && mfLangLists.size > 0) {
+  if (generateLangLists && streamLangLists.size > 0) {
     await fs.mkdir(langsDir, { recursive: true });
   }
 
-  for (const lang of [...mfLangLists.keys()].sort()) {
-    const sortedIds = [...mfLangLists.get(lang)].sort((a, b) => {
+  for (const lang of [...streamLangLists.keys()].sort()) {
+    const sortedIds = [...streamLangLists.get(lang)].sort((a, b) => {
       return (parseImdbNumeric(a) || 0) - (parseImdbNumeric(b) || 0);
     });
     mfLangCounts[lang] = sortedIds.length;
@@ -158,6 +166,7 @@ async function main() {
       tmdbTv: tmdbTv.length,
       imdbEntries: unifiedByImdb.size,
       mediafusionEntries: mfEntries.length,
+      aiostreamsEntries: aioEntries.length,
     },
     originalLanguages: sortedOrigCounts,
     mediafusionLanguages: mfLangCounts,
@@ -165,7 +174,7 @@ async function main() {
 
   await writeJsonPretty(path.join(ROOT_DIR, "data", "manifest.json"), manifest);
   console.log(
-    `[BUILD] imdbEntries=${unifiedByImdb.size} imdbShards=${shards.size} mfLangs=${Object.keys(mfLangCounts).length}`
+    `[BUILD] imdbEntries=${unifiedByImdb.size} imdbShards=${shards.size} mfEntries=${mfEntries.length} aioEntries=${aioEntries.length} langs=${Object.keys(mfLangCounts).length}`
   );
 }
 
