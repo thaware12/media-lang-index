@@ -26,8 +26,10 @@
   },
   "aiostreams": {
     "manifestUrls": [],
+    "allSeasons": true,
+    "maxSeasons": 0,
     "seriesProbes": ["1:1"],
-    "saveEpisodes": false,
+    "saveEpisodes": true,
     "onlyMissing": false,
     "maxTopTitles": 50000,
     "minPopularity": 0,
