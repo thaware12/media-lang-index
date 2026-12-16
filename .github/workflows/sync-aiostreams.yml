@@ -14,10 +14,14 @@ on:
         options:
           - tv
           - movie
+      all_seasons:
+        description: "Probe Episode 1 of EVERY aired season via Cinemeta (no limit)"
+        type: boolean
+        default: true
       episodes:
-        description: "Episodes to probe (e.g. 1:1 or 1:1,1:2)"
+        description: "Optional manual episodes e.g. 1:1,1:2 (leave blank to use all_seasons)"
         type: string
-        default: "1:1"
+        default: ""
       mode:
         description: "Batch mode (ignored when imdb_id is set)"
         type: choice
@@ -30,11 +34,11 @@ on:
         type: boolean
         default: true
       batch_size:
-        description: "Batch: max titles per run (keep 200-500 safe)"
+        description: "Batch: max titles per run (keep 150-300 safe)"
         type: string
-        default: "300"
+        default: "200"
       save_episodes:
-        description: "Save per-episode language map in data/aiostreams/raw"
+        description: "Save per-season/episode language map in data/aiostreams/raw"
         type: boolean
         default: true
       delay_ms:
@@ -70,6 +74,7 @@ jobs:
           AIOSTREAMS_MANIFEST_URL: ${{ secrets.AIOSTREAMS_MANIFEST_URL }}
           IMDB_ID: ${{ inputs.imdb_id }}
           MEDIA_TYPE: ${{ inputs.media_type }}
+          ALL_SEASONS: ${{ inputs.all_seasons }}
           EPISODES: ${{ inputs.episodes }}
           MODE: ${{ inputs.mode }}
           ONLY_MISSING: ${{ inputs.only_missing }}
@@ -79,14 +84,24 @@ jobs:
           MAX_MINUTES: ${{ inputs.max_minutes }}
         run: |
           if [ -n "$IMDB_ID" ]; then
-            CMD=(node scripts/sync-aiostreams.mjs --imdb="$IMDB_ID" --type="$MEDIA_TYPE" --delay="$DELAY_MS")
-            if [ "$MEDIA_TYPE" = "tv" ] && [ -n "$EPISODES" ]; then
-              CMD+=(--episodes="$EPISODES")
+            CMD=(node scripts/sync-aiostreams.mjs --imdb="$IMDB_ID" --type="$MEDIA_TYPE" --delay="$DELAY_MS" --max-seasons=0)
+            if [ "$MEDIA_TYPE" = "tv" ]; then
+              if [ -n "$EPISODES" ]; then
+                CMD+=(--episodes="$EPISODES" --all-seasons=false)
+              elif [ "$ALL_SEASONS" = "true" ]; then
+                CMD+=(--all-seasons=true)
+              else
+                CMD+=(--all-seasons=false --episodes="1:1")
+              fi
             fi
           else
-            CMD=(node scripts/sync-aiostreams.mjs --mode="$MODE" --batch="$BATCH_SIZE" --max-minutes="$MAX_MINUTES" --concurrency=1 --delay="$DELAY_MS")
+            CMD=(node scripts/sync-aiostreams.mjs --mode="$MODE" --batch="$BATCH_SIZE" --max-minutes="$MAX_MINUTES" --concurrency=1 --delay="$DELAY_MS" --max-seasons=0)
             if [ -n "$EPISODES" ]; then
-              CMD+=(--series-probes="$EPISODES")
+              CMD+=(--series-probes="$EPISODES" --all-seasons=false)
+            elif [ "$ALL_SEASONS" = "true" ]; then
+              CMD+=(--all-seasons=true)
+            else
+              CMD+=(--all-seasons=false --series-probes="1:1")
             fi
             if [ "$ONLY_MISSING" = "true" ]; then
               CMD+=(--only-missing)
