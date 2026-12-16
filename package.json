@@ -11,7 +11,6 @@
     "sync:tmdb:update": "node scripts/sync-tmdb.mjs --mode=update",
     "sync:mf:seed": "node scripts/sync-mediafusion.mjs --mode=seed",
     "sync:mf:update": "node scripts/sync-mediafusion.mjs --mode=update",
-    "sync:mf:streams:update": "node scripts/sync-mediafusion-streams.mjs --mode=update",
     "sync:aio:seed": "node scripts/sync-aiostreams.mjs --mode=seed",
     "sync:aio:update": "node scripts/sync-aiostreams.mjs --mode=update",
     "build:index": "node scripts/build-index.mjs"
