@@ -24,21 +24,6 @@
     "pageSize": 25,
     "enrichMissingWithTmdb": true
   },
-  "tmdb": {
-    "includeAdult": false,
-    "minPopularityOnSeed": 0,
-    "concurrency": 18,
-    "seedBatchSize": 15000,
-    "changesLookbackDays": 2,
-    "requestTimeoutMs": 8000
-  },
-  "sharding": {
-    "tmdbShardSize": 10000,
-    "imdbShardSize": 100000,
-    "generatePerLanguageLists": true
-  }
-}
-
   "aiostreams": {
     "manifestUrls": [],
     "seriesProbes": ["1:1"],
@@ -54,3 +39,17 @@
     "hotRefreshDays": 14,
     "maxMinutes": 120
   },
+  "tmdb": {
+    "includeAdult": false,
+    "minPopularityOnSeed": 0,
+    "concurrency": 18,
+    "seedBatchSize": 15000,
+    "changesLookbackDays": 2,
+    "requestTimeoutMs": 8000
+  },
+  "sharding": {
+    "tmdbShardSize": 10000,
+    "imdbShardSize": 100000,
+    "generatePerLanguageLists": true
+  }
+}
