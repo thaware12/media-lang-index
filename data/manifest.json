@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T17:05:07.736Z",
+  "updatedAt": "2026-12-16T17:26:04.526Z",
   "sharding": {
     "tmdbShardSize": 10000,
     "imdbShardSize": 100000
@@ -10,7 +10,7 @@
     "tmdbTv": 239267,
     "imdbEntries": 793071,
     "mediafusionEntries": 64749,
-    "aiostreamsEntries": 1
+    "aiostreamsEntries": 2
   },
   "originalLanguages": {
     "en": 663412,
@@ -208,7 +208,7 @@
     "fi": 4208,
     "fr": 23186,
     "gu": 53,
-    "he": 166,
+    "he": 167,
     "hi": 14421,
     "hr": 42,
     "hu": 6877,
@@ -217,14 +217,15 @@
     "ja": 4434,
     "kn": 1723,
     "ko": 2899,
+    "lt": 1,
     "ml": 2422,
     "mr": 201,
     "ms": 7,
-    "nl": 6674,
+    "nl": 6675,
     "no": 3832,
     "pa": 268,
     "pl": 16002,
-    "pt": 7064,
+    "pt": 7065,
     "ro": 3789,
     "ru": 24637,
     "sk": 1367,
@@ -234,7 +235,7 @@
     "te": 5798,
     "th": 1921,
     "tl": 17,
-    "tr": 785,
+    "tr": 786,
     "uk": 9696,
     "ur": 3,
     "vi": 71,
