@@ -38,3 +38,19 @@
     "generatePerLanguageLists": true
   }
 }
+
+  "aiostreams": {
+    "manifestUrls": [],
+    "seriesProbes": ["1:1"],
+    "saveEpisodes": false,
+    "onlyMissing": false,
+    "maxTopTitles": 50000,
+    "minPopularity": 0,
+    "concurrency": 1,
+    "requestDelayMs": 2500,
+    "requestTimeoutMs": 20000,
+    "seedBatchSize": 2000,
+    "updateBatchSize": 800,
+    "hotRefreshDays": 14,
+    "maxMinutes": 120
+  },
