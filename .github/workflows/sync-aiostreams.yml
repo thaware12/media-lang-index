@@ -15,7 +15,15 @@ on:
           - tv
           - movie
       all_seasons:
-        description: "Probe Episode 1 of EVERY aired season via Cinemeta (no limit)"
+        description: "Probe E1 of every aired season (over season_cap -> latest season only)"
+        type: boolean
+        default: true
+      season_cap:
+        description: "Check all seasons up to N; over N checks latest season only (0 = unlimited)"
+        type: string
+        default: "20"
+      skip_serials:
+        description: "Skip Talk-Show, News, Game-Show, Reality-TV, Soap, and daily serials"
         type: boolean
         default: true
       episodes:
@@ -34,27 +42,31 @@ on:
         type: boolean
         default: false
       batch_size:
-        description: "Batch: max titles per run (keep 150-300 safe)"
+        description: "Batch: max titles per run"
         type: string
-        default: "200"
+        default: "1000"
+      concurrency:
+        description: "Parallel workers (1-4; 2 is safe and 2x faster)"
+        type: string
+        default: "2"
       save_episodes:
         description: "Save per-season/episode language map in data/aiostreams/raw"
         type: boolean
         default: true
       delay_ms:
-        description: "Delay between requests in ms (keep at least 2500)"
+        description: "Delay between requests in ms"
         type: string
-        default: "3000"
+        default: "1500"
       max_minutes:
-        description: "Time cap in minutes"
+        description: "Time cap in minutes (150 = 2.5 hrs)"
         type: string
-        default: "45"
+        default: "150"
       auto_continue:
         description: "Automatically chain the next batch (ignored when imdb_id is set)"
         type: boolean
         default: false
       max_runs:
-        description: "Max chained batches for this session (safety cap)"
+        description: "Max chained batches for this session"
         type: string
         default: "5"
 
@@ -84,16 +96,19 @@ jobs:
           IMDB_ID: ${{ inputs.imdb_id }}
           MEDIA_TYPE: ${{ inputs.media_type }}
           ALL_SEASONS: ${{ inputs.all_seasons }}
+          SEASON_CAP: ${{ inputs.season_cap }}
+          SKIP_SERIALS: ${{ inputs.skip_serials }}
           EPISODES: ${{ inputs.episodes }}
           MODE: ${{ inputs.mode }}
           ONLY_MISSING: ${{ inputs.only_missing }}
           BATCH_SIZE: ${{ inputs.batch_size }}
+          CONCURRENCY: ${{ inputs.concurrency }}
           SAVE_EPISODES: ${{ inputs.save_episodes }}
           DELAY_MS: ${{ inputs.delay_ms }}
           MAX_MINUTES: ${{ inputs.max_minutes }}
         run: |
           if [ -n "$IMDB_ID" ]; then
-            CMD=(node scripts/sync-aiostreams.mjs --imdb="$IMDB_ID" --type="$MEDIA_TYPE" --delay="$DELAY_MS" --max-seasons=0)
+            CMD=(node scripts/sync-aiostreams.mjs --imdb="$IMDB_ID" --type="$MEDIA_TYPE" --delay="$DELAY_MS" --season-cap="$SEASON_CAP")
             if [ "$MEDIA_TYPE" = "tv" ]; then
               if [ -n "$EPISODES" ]; then
                 CMD+=(--episodes="$EPISODES" --all-seasons=false)
@@ -104,7 +119,7 @@ jobs:
               fi
             fi
           else
-            CMD=(node scripts/sync-aiostreams.mjs --mode="$MODE" --batch="$BATCH_SIZE" --max-minutes="$MAX_MINUTES" --concurrency=1 --delay="$DELAY_MS" --max-seasons=0)
+            CMD=(node scripts/sync-aiostreams.mjs --mode="$MODE" --batch="$BATCH_SIZE" --max-minutes="$MAX_MINUTES" --concurrency="$CONCURRENCY" --delay="$DELAY_MS" --season-cap="$SEASON_CAP" --skip-serials="$SKIP_SERIALS")
             if [ -n "$EPISODES" ]; then
               CMD+=(--series-probes="$EPISODES" --all-seasons=false)
             elif [ "$ALL_SEASONS" = "true" ]; then
@@ -186,10 +201,13 @@ jobs:
             --ref "${{ github.ref_name }}" \
             -f imdb_id="" \
             -f all_seasons="${{ inputs.all_seasons }}" \
+            -f season_cap="${{ inputs.season_cap }}" \
+            -f skip_serials="${{ inputs.skip_serials }}" \
             -f episodes="${{ inputs.episodes }}" \
             -f mode="${{ inputs.mode }}" \
             -f only_missing="${{ inputs.only_missing }}" \
             -f batch_size="${{ inputs.batch_size }}" \
+            -f concurrency="${{ inputs.concurrency }}" \
             -f save_episodes="${{ inputs.save_episodes }}" \
             -f delay_ms="${{ inputs.delay_ms }}" \
             -f max_minutes="${{ inputs.max_minutes }}" \
