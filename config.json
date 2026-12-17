@@ -27,19 +27,21 @@
   "aiostreams": {
     "manifestUrls": [],
     "allSeasons": true,
-    "maxSeasons": 0,
+    "seasonCap": 20,
+    "skipSerials": true,
     "seriesProbes": ["1:1"],
     "saveEpisodes": true,
     "onlyMissing": false,
     "maxTopTitles": 50000,
     "minPopularity": 0,
-    "concurrency": 1,
-    "requestDelayMs": 2500,
+    "recentMinPopularity": 2,
+    "concurrency": 2,
+    "requestDelayMs": 1500,
     "requestTimeoutMs": 40000,
-    "seedBatchSize": 2000,
-    "updateBatchSize": 800,
+    "seedBatchSize": 1000,
+    "updateBatchSize": 500,
     "hotRefreshDays": 14,
-    "maxMinutes": 120
+    "maxMinutes": 150
   },
   "tmdb": {
     "includeAdult": false,
