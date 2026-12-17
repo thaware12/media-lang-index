@@ -1,18 +1,18 @@
-name: Update AIOStreams Languages (Daily)
+name: Auto Sync AIOStreams Languages
 
 on:
   schedule:
-    - cron: "0 18 * * *"
+    - cron: "0 */4 * * *"
   workflow_dispatch:
     inputs:
       batch_size:
-        description: "Max titles to check/refresh per daily run"
+        description: "Manual override: max titles for this run"
         type: string
-        default: "500"
+        default: "2000"
       max_minutes:
-        description: "Time cap in minutes"
+        description: "Manual override: time cap in minutes"
         type: string
-        default: "90"
+        default: "180"
       hot_days:
         description: "Re-check popular/recent titles after N days"
         type: string
@@ -24,7 +24,7 @@ on:
       delay_ms:
         description: "Delay between requests in ms"
         type: string
-        default: "1500"
+        default: "1200"
 
 permissions:
   contents: write
@@ -34,7 +34,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update-aiostreams:
+  auto-sync-aiostreams:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,17 +45,100 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Refresh new, popular, and stale AIOStreams languages
+      - name: Decide run mode (fast seed vs daily maintenance)
+        id: decide
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          IN_BATCH: ${{ inputs.batch_size }}
+          IN_MAX_MIN: ${{ inputs.max_minutes }}
+          IN_HOT_DAYS: ${{ inputs.hot_days }}
+          IN_CONCURRENCY: ${{ inputs.concurrency }}
+          IN_DELAY: ${{ inputs.delay_ms }}
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+
+            const eventName = process.env.EVENT_NAME || "";
+            let remaining = 1;
+            let hoursSinceLast = 999;
+
+            if (fs.existsSync("state/aio_stream_summary.json")) {
+              try {
+                const summary = JSON.parse(
+                  fs.readFileSync("state/aio_stream_summary.json", "utf8")
+                );
+                remaining = Number(summary.remainingUnchecked ?? 1);
+                const lastMs = Date.parse(summary.lastRunAt || "");
+                if (Number.isFinite(lastMs)) {
+                  hoursSinceLast = (Date.now() - lastMs) / 3600000;
+                }
+              } catch {
+                remaining = 1;
+              }
+            }
+
+            let shouldRun = false;
+            let phase = "idle-skip";
+            let batch = process.env.IN_BATCH || "500";
+            let maxMinutes = process.env.IN_MAX_MIN || "90";
+            let hotDays = process.env.IN_HOT_DAYS || "14";
+            let concurrency = process.env.IN_CONCURRENCY || "2";
+            let delayMs = process.env.IN_DELAY || "1500";
+
+            if (eventName === "workflow_dispatch") {
+              shouldRun = true;
+              phase = "manual";
+            } else if (remaining > 0) {
+              shouldRun = true;
+              phase = "seed";
+              batch = "2000";
+              maxMinutes = "180";
+              delayMs = "1200";
+            } else if (hoursSinceLast >= 20) {
+              shouldRun = true;
+              phase = "daily-maintenance";
+              batch = "500";
+              maxMinutes = "90";
+              delayMs = "1500";
+            }
+
+            console.log({
+              eventName,
+              phase,
+              remaining,
+              hoursSinceLast: Number(hoursSinceLast.toFixed(2)),
+              shouldRun,
+              batch,
+              maxMinutes,
+              concurrency,
+              delayMs,
+            });
+
+            const out = [
+              `should_run=${shouldRun}`,
+              `phase=${phase}`,
+              `batch=${batch}`,
+              `max_minutes=${maxMinutes}`,
+              `hot_days=${hotDays}`,
+              `concurrency=${concurrency}`,
+              `delay_ms=${delayMs}`,
+            ].join("\n") + "\n";
+
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, out);
+          '
+
+      - name: Run AIOStreams sync
+        if: steps.decide.outputs.should_run == 'true'
         env:
           AIOSTREAMS_MANIFEST_URL: ${{ secrets.AIOSTREAMS_MANIFEST_URL }}
         run: >
           node scripts/sync-aiostreams.mjs
           --mode=update
-          --batch=${{ inputs.batch_size || '500' }}
-          --max-minutes=${{ inputs.max_minutes || '90' }}
-          --concurrency=${{ inputs.concurrency || '2' }}
-          --delay=${{ inputs.delay_ms || '1500' }}
-          --hot-days=${{ inputs.hot_days || '14' }}
+          --batch=${{ steps.decide.outputs.batch }}
+          --max-minutes=${{ steps.decide.outputs.max_minutes }}
+          --concurrency=${{ steps.decide.outputs.concurrency }}
+          --delay=${{ steps.decide.outputs.delay_ms }}
+          --hot-days=${{ steps.decide.outputs.hot_days }}
           --all-seasons=true
           --season-cap=20
           --skip-serials=true
@@ -63,12 +146,15 @@ jobs:
           --only-missing=false
 
       - name: Pull latest before rebuilding index
+        if: steps.decide.outputs.should_run == 'true'
         run: git pull --rebase --autostash origin "${{ github.ref_name }}"
 
       - name: Rebuild unified IMDb index
+        if: steps.decide.outputs.should_run == 'true'
         run: node scripts/build-index.mjs
 
       - name: Commit & push if changed
+        if: steps.decide.outputs.should_run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -76,6 +162,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No AIOStreams language updates detected."
           else
-            git commit -m "data: daily AIOStreams audio update"
+            git commit -m "data: auto AIOStreams sync (${{ steps.decide.outputs.phase }})"
             git push origin "HEAD:${{ github.ref_name }}"
           fi
