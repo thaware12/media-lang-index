@@ -8,19 +8,23 @@ on:
       batch_size:
         description: "Max titles to check/refresh per daily run"
         type: string
-        default: "200"
+        default: "500"
       max_minutes:
         description: "Time cap in minutes"
         type: string
-        default: "45"
+        default: "90"
       hot_days:
         description: "Re-check popular/recent titles after N days"
         type: string
         default: "14"
+      concurrency:
+        description: "Parallel workers"
+        type: string
+        default: "2"
       delay_ms:
         description: "Delay between requests in ms"
         type: string
-        default: "3000"
+        default: "1500"
 
 permissions:
   contents: write
@@ -47,13 +51,14 @@ jobs:
         run: >
           node scripts/sync-aiostreams.mjs
           --mode=update
-          --batch=${{ inputs.batch_size || '200' }}
-          --max-minutes=${{ inputs.max_minutes || '45' }}
-          --concurrency=1
-          --delay=${{ inputs.delay_ms || '3000' }}
+          --batch=${{ inputs.batch_size || '500' }}
+          --max-minutes=${{ inputs.max_minutes || '90' }}
+          --concurrency=${{ inputs.concurrency || '2' }}
+          --delay=${{ inputs.delay_ms || '1500' }}
           --hot-days=${{ inputs.hot_days || '14' }}
           --all-seasons=true
-          --max-seasons=0
+          --season-cap=20
+          --skip-serials=true
           --save-episodes=true
           --only-missing=false
 
