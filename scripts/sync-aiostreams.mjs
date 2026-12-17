@@ -98,6 +98,16 @@ const IGNORED_TOKENS = new Set([
   "other",
 ]);
 
+const SKIP_SERIES_GENRES = new Set([
+  "talk-show",
+  "talk",
+  "news",
+  "game-show",
+  "reality-tv",
+  "reality",
+  "soap",
+]);
+
 const VALID_ISO_CODES = new Set(Object.values(LANG_TOKEN_TO_ISO));
 
 function parseBool(val, fallback = false) {
@@ -162,13 +172,11 @@ function mapAioToken(rawToken, allowTwoLetter = true) {
     .toLowerCase();
   if (!clean) return null;
 
-  // Handle locale codes like "pt-br", "es-419", "zh-cn", "en-us"
   const localeMatch = clean.match(/^([a-z]{2,3})[-_]([a-z0-9]{2,4})$/i);
   if (localeMatch) {
     clean = localeMatch[1].toLowerCase();
   }
 
-  // Handle multi-word AIOStreams language names like "Latin American Spanish"
   clean = clean.replace(/^[^a-z]+|[^a-z]+$/g, "");
   if (!clean || IGNORED_TOKENS.has(clean)) return null;
 
@@ -199,7 +207,6 @@ function extractLanguagesFromAioStreams(streams) {
     const text = [s.description, s.title, s.name].filter(Boolean).join("\n");
     let matchedStructured = false;
 
-    // 1. Dedicated Custom Formatter markers (AIO_LANGS:... and AIO_NAMES:...)
     for (const m of text.matchAll(/AIO_LANGS:([^\n\r]+)/g)) {
       matchedStructured = true;
       for (const tok of m[1].split(/[|,/+•]+/)) {
@@ -216,7 +223,6 @@ function extractLanguagesFromAioStreams(streams) {
     }
     if (matchedStructured) continue;
 
-    // 2. Built-in AIOStreams formatters (🌎 or 🌐), stopping before 📝 subtitles
     const globeMatches = [...text.matchAll(/(?:🌐|🌎)\s*([^\n\r📝]+)/gu)];
     if (globeMatches.length > 0) {
       for (const m of globeMatches) {
@@ -228,7 +234,6 @@ function extractLanguagesFromAioStreams(streams) {
       continue;
     }
 
-    // 3. Strict filename fallback only when no AIOStreams language line exists
     const fname = [s.behaviorHints?.filename, text].filter(Boolean).join(" ");
     const cleaned = fname.replace(
       /\b(?:e?subs?|msubs?|subtitles?|napisy)\b[^\]\)\n]*/gi,
@@ -254,7 +259,11 @@ function extractLanguagesFromAioStreams(streams) {
   return [...found].sort();
 }
 
-async function fetchSeriesSeasonProbes(imdbId, maxSeasons = 0) {
+async function fetchSeriesMetaAndProbes(
+  imdbId,
+  seasonCap = 20,
+  skipSerials = true
+) {
   const url = `https://v3-cinemeta.strem.io/meta/series/${encodeURIComponent(
     imdbId
   )}.json`;
@@ -263,14 +272,31 @@ async function fetchSeriesSeasonProbes(imdbId, maxSeasons = 0) {
       headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(8000),
     });
-    if (!res.ok) return ["1:1"];
+    if (!res.ok) return { skip: false, probes: ["1:1"] };
 
     const json = await res.json();
-    const videos = Array.isArray(json?.meta?.videos) ? json.meta.videos : [];
-    if (videos.length === 0) return ["1:1"];
+    const meta = json?.meta || {};
+    const rawGenres = Array.isArray(meta.genres)
+      ? meta.genres
+      : Array.isArray(meta.genre)
+      ? meta.genre
+      : [];
+    const genres = rawGenres.map((g) => String(g || "").trim().toLowerCase());
+    const isAnimation = genres.includes("animation");
+
+    if (skipSerials) {
+      const blocked = genres.find((g) => SKIP_SERIES_GENRES.has(g));
+      if (blocked) {
+        return { skip: true, reason: blocked, probes: [] };
+      }
+    }
+
+    const videos = Array.isArray(meta.videos) ? meta.videos : [];
+    if (videos.length === 0) return { skip: false, probes: ["1:1"] };
 
     const nowMs = Date.now();
     const seasonFirstEp = new Map();
+    const seasonEpCount = new Map();
 
     for (const v of videos) {
       const s = Number(v?.season);
@@ -288,17 +314,41 @@ async function fetchSeriesSeasonProbes(imdbId, maxSeasons = 0) {
       if (prev == null || e < prev) {
         seasonFirstEp.set(s, e);
       }
+      seasonEpCount.set(s, (seasonEpCount.get(s) || 0) + 1);
     }
 
-    if (seasonFirstEp.size === 0) return ["1:1"];
+    if (seasonFirstEp.size === 0) return { skip: false, probes: ["1:1"] };
 
-    let seasons = [...seasonFirstEp.keys()].sort((a, b) => a - b);
-    if (maxSeasons > 0) {
-      seasons = seasons.slice(0, maxSeasons);
+    // Skip daily soap operas / TV serials (100+ episodes in one season, non-anime)
+    if (skipSerials && !isAnimation) {
+      const maxEpsInSeason = Math.max(...seasonEpCount.values());
+      if (maxEpsInSeason >= 100) {
+        return { skip: true, reason: "daily-serial", probes: [] };
+      }
     }
-    return seasons.map((s) => `${s}:${seasonFirstEp.get(s)}`);
+
+    const seasons = [...seasonFirstEp.keys()].sort((a, b) => a - b);
+
+    // Over 20 seasons: check ONLY the single latest aired season
+    if (seasonCap > 0 && seasons.length > seasonCap) {
+      const latestSeason = seasons[seasons.length - 1];
+      return {
+        skip: false,
+        latestOnly: true,
+        totalSeasons: seasons.length,
+        probes: [`${latestSeason}:${seasonFirstEp.get(latestSeason)}`],
+      };
+    }
+
+    // 1 to 20 seasons: check Episode 1 of EVERY aired season
+    return {
+      skip: false,
+      latestOnly: false,
+      totalSeasons: seasons.length,
+      probes: seasons.map((s) => `${s}:${seasonFirstEp.get(s)}`),
+    };
   } catch {
-    return ["1:1"];
+    return { skip: false, probes: ["1:1"] };
   }
 }
 
@@ -514,7 +564,7 @@ async function runSingleTitleMode(
   );
   const delayMs = Math.max(
     500,
-    Number(args.delay || aioCfg.requestDelayMs || 2500)
+    Number(args.delay || aioCfg.requestDelayMs || 1500)
   );
   const hasExplicitEps = Boolean(
     args.episodes || (args.season != null && args["ep-from"] != null)
@@ -522,9 +572,9 @@ async function runSingleTitleMode(
   const allSeasons = hasExplicitEps
     ? false
     : parseBool(args["all-seasons"], aioCfg.allSeasons !== false);
-  const maxSeasons = Math.max(
+  const seasonCap = Math.max(
     0,
-    Number(args["max-seasons"] ?? aioCfg.maxSeasons ?? 0)
+    Number(args["season-cap"] ?? aioCfg.seasonCap ?? 20)
   );
 
   const existing = await aioStore.getByImdbId(imdbId);
@@ -539,9 +589,18 @@ async function runSingleTitleMode(
       `[AIO] movie ${imdbId} (streams=${res.streamCount}) -> [${res.langs.join(", ")}]`
     );
   } else {
-    const probes = allSeasons
-      ? await fetchSeriesSeasonProbes(imdbId, maxSeasons)
-      : parseExplicitEpisodeSpecs(args, cfg);
+    let probes;
+    if (allSeasons) {
+      const meta = await fetchSeriesMetaAndProbes(imdbId, seasonCap, false);
+      probes = meta.probes;
+      if (meta.latestOnly) {
+        console.log(
+          `[AIO] series ${imdbId} has ${meta.totalSeasons} seasons (> ${seasonCap}) -> checking latest season only: ${probes.join(", ")}`
+        );
+      }
+    } else {
+      probes = parseExplicitEpisodeSpecs(args, cfg);
+    }
     console.log(
       `[AIO] series ${imdbId} probing ${probes.length} episode(s): ${probes.join(", ")}`
     );
@@ -602,8 +661,6 @@ async function main() {
     imdbShardSize
   );
 
-  // Targeted single-title / all-seasons mode:
-  // e.g. node scripts/sync-aiostreams.mjs --imdb=tt0903747 --type=tv --all-seasons=true
   if (args.imdb) {
     await checkedStore.loadAll();
     await runSingleTitleMode(
@@ -623,21 +680,21 @@ async function main() {
     Number(
       args.batch ||
         (mode === "seed"
-          ? aioCfg.seedBatchSize || 2000
-          : aioCfg.updateBatchSize || 800)
+          ? aioCfg.seedBatchSize || 1000
+          : aioCfg.updateBatchSize || 500)
     )
   );
   const maxMinutes = Math.max(
     5,
-    Number(args["max-minutes"] || args.maxMinutes || aioCfg.maxMinutes || 120)
+    Number(args["max-minutes"] || args.maxMinutes || aioCfg.maxMinutes || 150)
   );
   const concurrency = Math.max(
     1,
-    Math.min(3, Number(args.concurrency || aioCfg.concurrency || 1))
+    Math.min(4, Number(args.concurrency || aioCfg.concurrency || 2))
   );
   const delayMs = Math.max(
     500,
-    Number(args.delay || aioCfg.requestDelayMs || 2500)
+    Number(args.delay || aioCfg.requestDelayMs || 1500)
   );
   const timeoutMs = Math.max(
     5000,
@@ -649,15 +706,19 @@ async function main() {
   );
   const topCap = Number(args.top ?? aioCfg.maxTopTitles ?? 50000);
   const minPop = Number(args["min-pop"] ?? aioCfg.minPopularity ?? 0);
+  const recentMinPop = Number(
+    args["recent-min-pop"] ?? aioCfg.recentMinPopularity ?? 2
+  );
   const onlyMissing = parseBool(args["only-missing"], Boolean(aioCfg.onlyMissing));
   const saveEpisodes = parseBool(args["save-episodes"], aioCfg.saveEpisodes !== false);
+  const skipSerials = parseBool(args["skip-serials"], aioCfg.skipSerials !== false);
   const hasExplicitProbes = Boolean(args.episodes || args["series-probes"]);
   const useAllSeasons = hasExplicitProbes
     ? false
     : parseBool(args["all-seasons"], aioCfg.allSeasons !== false);
-  const maxSeasons = Math.max(
+  const seasonCap = Math.max(
     0,
-    Number(args["max-seasons"] ?? aioCfg.maxSeasons ?? 0)
+    Number(args["season-cap"] ?? aioCfg.seasonCap ?? 20)
   );
   const seriesProbes = parseExplicitEpisodeSpecs(args, cfg);
   const maxConsecutiveErrors = Math.max(3, Number(args["max-errors"] || 10));
@@ -682,11 +743,13 @@ async function main() {
     (a, b) => b.pop - a.pop || b.imdbNum - a.imdbNum || b.mfCount - a.mfCount
   );
 
-  // Restrict to high-yield popular + recent catalog when topCap > 0
+  // Scope: Top popular titles + recent releases that actually have popularity (or MF data)
   const scoped = allItems.filter((it, idx) => {
     if (onlyMissing && it.mfCount > 0) return false;
-    if (minPop > 0 && it.pop < minPop && it.imdbNum < 20000000) return false;
-    if (topCap > 0 && idx >= topCap && it.imdbNum < 20000000) return false;
+    const isWatchableRecent =
+      it.imdbNum >= 20000000 && (it.pop >= recentMinPop || it.mfCount > 0);
+    if (minPop > 0 && it.pop < minPop && !isWatchableRecent) return false;
+    if (topCap > 0 && idx >= topCap && !isWatchableRecent) return false;
     return true;
   });
 
@@ -713,12 +776,12 @@ async function main() {
 
   const targetSlice = queue.slice(0, batchLimit);
   const probeLabel = useAllSeasons
-    ? maxSeasons > 0
-      ? `all-seasons(cap=${maxSeasons})`
+    ? seasonCap > 0
+      ? `all-seasons(<= ${seasonCap}, >${seasonCap}=latest)`
       : "all-seasons(unlimited)"
     : seriesProbes.join(",");
   console.log(
-    `[AIO] host=${safeOrigin(baseUrl)} mode=${mode} scoped=${scoped.length} unchecked=${initialUnchecked} queued=${targetSlice.length} probes=${probeLabel} concurrency=${concurrency} delayMs=${delayMs}`
+    `[AIO] host=${safeOrigin(baseUrl)} mode=${mode} scoped=${scoped.length} unchecked=${initialUnchecked} queued=${targetSlice.length} probes=${probeLabel} skipSerials=${skipSerials} concurrency=${concurrency} delayMs=${delayMs}`
   );
 
   if (targetSlice.length === 0) {
@@ -732,6 +795,7 @@ async function main() {
         remainingUnchecked: initialUnchecked,
         lastRunAt: new Date().toISOString(),
         lastRunProcessed: 0,
+        lastRunSkippedSerials: 0,
         lastRunFailed: 0,
         lastRunTitlesWithLangs: 0,
         lastRunNewLangLinks: 0,
@@ -750,7 +814,7 @@ async function main() {
   const handleSignal = () => {
     if (!stopRequested) {
       console.log(
-        "\n[AIO] Interrupt received — finishing active request and flushing progress..."
+        "\n[AIO] Interrupt received — finishing active requests and flushing progress..."
       );
       stopRequested = true;
     }
@@ -763,12 +827,39 @@ async function main() {
   let rateLimited = false;
   let stoppedByTimeBudget = false;
   let okCount = 0;
+  let skippedSerials = 0;
   let failedCount = 0;
   let newLangLinks = 0;
   let titlesWithLangs = 0;
   let newlyCheckedCount = 0;
   let seasonRequests = 0;
   let pendingFlush = 0;
+
+  // Serialize store writes/flushes so concurrency > 1 is 100% race-free
+  let saveChain = Promise.resolve();
+  function enqueueSave(fn) {
+    saveChain = saveChain.then(fn, fn);
+    return saveChain;
+  }
+
+  async function maybeCheckpoint() {
+    pendingFlush++;
+    if (pendingFlush >= flushEvery) {
+      pendingFlush = 0;
+      await aioStore.flush();
+      await checkedStore.flush();
+      console.log(
+        `[AIO] Checkpoint: processed=${okCount} skippedSerials=${skippedSerials} / ${targetSlice.length} withLangs=${titlesWithLangs} newLinks=${newLangLinks} seasonReqs=${seasonRequests} failed=${failedCount}`
+      );
+    }
+  }
+
+  async function markSkippedSerial(item) {
+    skippedSerials++;
+    if (item.lastDay === 0) newlyCheckedCount++;
+    checkedStore.setDay(item.imdbId, todayEpochDay);
+    await maybeCheckpoint();
+  }
 
   async function saveResult(item, langs, epsFound) {
     if (item.lastDay === 0) newlyCheckedCount++;
@@ -808,15 +899,7 @@ async function main() {
       }
     }
 
-    pendingFlush++;
-    if (pendingFlush >= flushEvery) {
-      pendingFlush = 0;
-      await aioStore.flush();
-      await checkedStore.flush();
-      console.log(
-        `[AIO] Checkpoint: processed=${okCount}/${targetSlice.length} withLangs=${titlesWithLangs} newLinks=${newLangLinks} seasonReqs=${seasonRequests} failed=${failedCount}`
-      );
-    }
+    await maybeCheckpoint();
   }
 
   async function worker() {
@@ -849,9 +932,21 @@ async function main() {
           itemOk = false;
         }
       } else {
-        const probes = useAllSeasons
-          ? await fetchSeriesSeasonProbes(item.imdbId, maxSeasons)
-          : seriesProbes;
+        let probes = seriesProbes;
+        if (useAllSeasons) {
+          const meta = await fetchSeriesMetaAndProbes(
+            item.imdbId,
+            seasonCap,
+            skipSerials
+          );
+          if (meta.skip) {
+            await enqueueSave(() => markSkippedSerial(item));
+            await sleep(150);
+            continue;
+          }
+          probes = meta.probes;
+        }
+
         let consecutiveEmptySeasons = 0;
 
         for (let p = 0; p < probes.length; p++) {
@@ -877,7 +972,6 @@ async function main() {
             epsFound[epKey] = lastRes.langs;
             for (const l of lastRes.langs) collected.add(l);
           }
-          // Dead-show guard: stop probing further seasons only if 2 seasons in a row have 0 streams total
           if (lastRes.streamCount === 0) {
             consecutiveEmptySeasons++;
             if (useAllSeasons && consecutiveEmptySeasons >= 2) break;
@@ -890,7 +984,9 @@ async function main() {
       if (itemOk) {
         consecutiveErrors = 0;
         okCount++;
-        await saveResult(item, [...collected].sort(), epsFound);
+        await enqueueSave(() =>
+          saveResult(item, [...collected].sort(), epsFound)
+        );
       } else {
         failedCount++;
         consecutiveErrors++;
@@ -913,6 +1009,7 @@ async function main() {
   }
 
   await Promise.all(Array.from({ length: concurrency }, () => worker()));
+  await saveChain;
 
   const aioShardsWritten = await aioStore.flush();
   const stateShardsWritten = await checkedStore.flush();
@@ -925,6 +1022,7 @@ async function main() {
     remainingUnchecked: Math.max(0, initialUnchecked - newlyCheckedCount),
     lastRunAt: new Date().toISOString(),
     lastRunProcessed: okCount,
+    lastRunSkippedSerials: skippedSerials,
     lastRunFailed: failedCount,
     lastRunTitlesWithLangs: titlesWithLangs,
     lastRunNewLangLinks: newLangLinks,
