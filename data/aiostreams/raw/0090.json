@@ -1,7 +1,10 @@
 {
   "tt9014894": {"type":"tv","langs":["ja","ko","ru","zh"],"eps":{"1:1":["ja","ko","ru","zh"],"2:1":["ko","ru"]}},
   "tt9018736": {"type":"tv","langs":["ar","cs","de","en","es","fr","hi","hu","it","ko","lt","pl","pt","ru","ta","te","th","uk","zh"],"eps":{"1:1":["ar","de","en","es","fr","hi","hu","it","ko","lt","pl","pt","ru","ta","te","th","uk","zh"],"2:1":["ar","cs","en","es","fr","hi","hu","it","pl","pt","ru","ta","te","uk"]}},
+  "tt9054354": {"type":"tv","langs":["ar","de","en","es","fi","fr","it","ja","pt","ru","uk","zh"],"eps":{"1:1":["ar","de","en","es","fi","fr","it","ja","pt","ru","uk","zh"],"2:1":["en","es","fi","fr","ja","pt","ru","zh"]}},
   "tt9054364": {"type":"tv","langs":["ar","bg","de","en","es","fi","fr","hi","id","it","ja","ms","pt","ru","th","zh"],"eps":{"1:1":["ar","de","en","es","fi","fr","it","ja","pt","ru","zh"],"2:1":["ar","bg","de","en","es","fr","it","ja","pt","ru","zh"],"3:1":["ar","de","en","es","fr","id","it","ja","ms","pt","ru","th","zh"],"4:1":["ar","de","en","es","fr","hi","id","it","ja","pt","ru","th","zh"]}},
   "tt9055008": {"type":"tv","langs":["en","es","fr","it","pl","pt","ru","uk","zh"],"eps":{"1:1":["en","es","fr","it","pl","pt","ru","uk","zh"],"2:1":["en","es","fr","it","pl","pt","ru","zh"],"3:1":["en","es","fr","it","pl","ru","uk","zh"],"4:1":["en","es","fr","it","pt","ru","uk","zh"]}},
+  "tt9058134": {"type":"tv","langs":["de","en","es","fr","it","ja","pt","ru","th","zh"],"eps":{"1:1":["en","es","fr","it","ja","ru","zh"],"2:1":["de","en","es","fr","it","ja","pt","ru","th","zh"]}},
+  "tt9077530": {"type":"tv","langs":["cs","de","en","es","fr","hi","hu","it","nl","pl","pt","ru","sv","zh"],"eps":{"1:1":["cs","en","es","fr","hi","it","nl","pl","pt","ru","sv","zh"],"2:1":["en","es","fr","hi","hu","it","pl","pt","ru"],"3:1":["de","en","es","fr","hi","hu","it","pl","pt","ru","zh"],"4:1":["cs","en","es","fr","hi","hu","it","pl","ru"],"5:1":["en","es","fr","hi","it","pl","pt","ru","zh"],"6:1":["cs","en","es","fr","hi","it","pl","pt","ru","zh"],"7:1":["cs","en","es","fr","hi","it","pl","pt","ru"]}},
   "tt9089548": {"type":"tv","langs":["en","zh"],"eps":{"1:1":["en","zh"]}}
 }
