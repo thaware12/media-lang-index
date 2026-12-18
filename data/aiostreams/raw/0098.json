@@ -5,5 +5,8 @@
   "tt9860690": {"type":"tv","langs":["en","fr","pl","ru","uk"],"eps":{"1:1":["en","fr","pl","ru","uk"],"2:1":["en","fr"]}},
   "tt9864008": {"type":"tv","langs":["fi","ja","zh"],"eps":{"1:1":["fi","ja","zh"],"2:51":["ja","zh"]}},
   "tt9864132": {"type":"tv","langs":["ja","zh"],"eps":{"1:1":["ja","zh"],"2:1":["ja","zh"]}},
+  "tt9875860": {"type":"tv","langs":["bg","ru"],"eps":{"1:1":["bg","ru"],"2:1":["ru"],"3:1":["ru"],"4:1":["ru"]}},
+  "tt9883676": {"type":"tv","langs":["en","es","fi","fr","ja","ro","ru","zh"],"eps":{"1:1":["en","es","fr","ja","ro","ru","zh"],"2:1":["en","es","fi","fr","ja","ru","zh"]}},
+  "tt9885888": {"type":"tv","langs":["en","es","it","ja","pt","ru","zh"],"eps":{"1:1":["en","es","it","ja","pt","ru","zh"]}},
   "tt9886006": {"type":"tv","langs":["ar","en","es","fr","it","ja","ru","zh"],"eps":{"1:1":["ar","en","es","fr","it","ja","ru","zh"]}}
 }
