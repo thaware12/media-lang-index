@@ -27,6 +27,60 @@ async function readAllShardsInDir(dirPath) {
   return entries;
 }
 
+function extractSeasonMap(epsObj) {
+  if (!epsObj || typeof epsObj !== "object") return null;
+  const bySeason = new Map();
+
+  for (const [epKey, epLangs] of Object.entries(epsObj)) {
+    if (!Array.isArray(epLangs) || epLangs.length === 0) continue;
+    const seasonNum = Number(String(epKey).split(":")[0]);
+    if (!Number.isInteger(seasonNum) || seasonNum < 1) continue;
+    const key = String(seasonNum);
+    let set = bySeason.get(key);
+    if (!set) {
+      set = new Set();
+      bySeason.set(key, set);
+    }
+    for (const lang of epLangs) {
+      if (lang) set.add(String(lang));
+    }
+  }
+
+  if (bySeason.size === 0) return null;
+  const out = {};
+  const sortedKeys = [...bySeason.keys()].sort((a, b) => Number(a) - Number(b));
+  for (const k of sortedKeys) {
+    out[k] = [...bySeason.get(k)].sort();
+  }
+  return out;
+}
+
+function mergeSeasonMaps(existingMap, incomingMap) {
+  if (!incomingMap) return existingMap || null;
+  if (!existingMap) return incomingMap;
+
+  const merged = new Map();
+  for (const src of [existingMap, incomingMap]) {
+    for (const [seasonKey, langs] of Object.entries(src)) {
+      let set = merged.get(seasonKey);
+      if (!set) {
+        set = new Set();
+        merged.set(seasonKey, set);
+      }
+      for (const l of langs || []) {
+        if (l) set.add(String(l));
+      }
+    }
+  }
+
+  const out = {};
+  const sortedKeys = [...merged.keys()].sort((a, b) => Number(a) - Number(b));
+  for (const k of sortedKeys) {
+    out[k] = [...merged.get(k)].sort();
+  }
+  return out;
+}
+
 async function main() {
   const cfg = await loadConfig();
   const imdbShardSize = Number(cfg.sharding?.imdbShardSize || 100000);
@@ -82,29 +136,49 @@ async function main() {
     }
   }
 
-  const mergeStreamSource = (entries) => {
+  let seasonMapCount = 0;
+
+  const mergeStreamSource = (entries, includeSeasons = false) => {
     for (const [imdbId, srcRec] of entries) {
       const langs = Array.isArray(srcRec?.langs) ? srcRec.langs : [];
-      const existing = unifiedByImdb.get(imdbId);
+      const seasonMap = includeSeasons ? extractSeasonMap(srcRec?.eps) : null;
+
+      const allLangs = new Set(langs);
+      if (seasonMap) {
+        for (const epLangs of Object.values(seasonMap)) {
+          for (const l of epLangs) allLangs.add(l);
+        }
+      }
+
+      let existing = unifiedByImdb.get(imdbId);
       if (existing) {
-        const merged = new Set([...(existing.mf || []), ...langs]);
+        const merged = new Set([...(existing.mf || []), ...allLangs]);
         existing.mf = [...merged].sort();
       } else {
-        unifiedByImdb.set(imdbId, {
+        existing = {
           tmdb: null,
           type: srcRec?.type || "movie",
           orig: null,
           spoken: [],
-          mf: [...new Set(langs)].sort(),
-        });
+          mf: [...allLangs].sort(),
+        };
+        unifiedByImdb.set(imdbId, existing);
+      }
+
+      if (seasonMap) {
+        const mergedSeasons = mergeSeasonMaps(existing.s, seasonMap);
+        if (mergedSeasons && Object.keys(mergedSeasons).length > 0) {
+          existing.s = mergedSeasons;
+        }
       }
     }
   };
 
-  mergeStreamSource(mfEntries);
-  mergeStreamSource(aioEntries);
+  mergeStreamSource(mfEntries, false);
+  mergeStreamSource(aioEntries, true);
 
   for (const [imdbId, record] of unifiedByImdb.entries()) {
+    if (record.s) seasonMapCount++;
     for (const lang of record.mf || []) {
       let set = streamLangLists.get(lang);
       if (!set) {
@@ -167,6 +241,7 @@ async function main() {
       imdbEntries: unifiedByImdb.size,
       mediafusionEntries: mfEntries.length,
       aiostreamsEntries: aioEntries.length,
+      aiostreamsWithSeasons: seasonMapCount,
     },
     originalLanguages: sortedOrigCounts,
     mediafusionLanguages: mfLangCounts,
@@ -174,7 +249,7 @@ async function main() {
 
   await writeJsonPretty(path.join(ROOT_DIR, "data", "manifest.json"), manifest);
   console.log(
-    `[BUILD] imdbEntries=${unifiedByImdb.size} imdbShards=${shards.size} mfEntries=${mfEntries.length} aioEntries=${aioEntries.length} langs=${Object.keys(mfLangCounts).length}`
+    `[BUILD] imdbEntries=${unifiedByImdb.size} imdbShards=${shards.size} mfEntries=${mfEntries.length} aioEntries=${aioEntries.length} withSeasons=${seasonMapCount} langs=${Object.keys(mfLangCounts).length}`
   );
 }
 
