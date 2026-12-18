@@ -2,6 +2,7 @@
   "tt3205802": {"type":"tv","langs":["de","el","en","es","fa","fr","hu","it","pl","pt","ro","ru","uk","zh"],"eps":{"1:1":["de","en","es","fa","fr","hu","it","pl","pt","ru","zh"],"2:1":["de","el","en","es","fr","hu","it","pl","pt","ru"],"3:1":["de","en","es","fr","it","pl","pt","ru","uk"],"4:1":["de","en","es","fr","it","pl","ru","zh"],"5:1":["de","en","es","fr","it","pl","pt","ru","zh"],"6:1":["de","en","es","fr","it","pl","pt","ro","ru","zh"]}},
   "tt3212600": {"type":"tv","langs":["bn","en","hi","ru","zh"],"eps":{"28:1":["bn","en","hi","ru","zh"]}},
   "tt3213642": {"type":"tv","langs":["ar","en","es","fr","ja","ru","zh"],"eps":{"1:1":["en","es","fr","ja","zh"],"2:1":["ar","en","fr","ja","ru","zh"]}},
+  "tt3213652": {"type":"tv","langs":["zh"],"eps":{"1:1":["zh"]}},
   "tt3216608": {"type":"tv","langs":["es","fr"],"eps":{"1:1":["es","fr"]}},
   "tt3219170": {"type":"tv","langs":["en","ru"],"eps":{"1:1":["en","ru"],"2:1":["en","ru"]}},
   "tt3225270": {"type":"tv","langs":["de","en","es","fi","fr","ja","pl","pt","ru","zh"],"eps":{"1:1":["en","es","fi","fr","ja","pt","ru","zh"],"2:1":["de","en","es","fr","ja","pl","pt","ru","zh"]}},
@@ -10,9 +11,13 @@
   "tt3230454": {"type":"tv","langs":["bg","en","es","fr","it","lt","pl","pt","ru","sv","uk","zh"],"eps":{"1:1":["bg","en","es","fr","it","pl","ru","sv","uk","zh"],"2:1":["en","es","fr","it","pl","pt","ru","uk","zh"],"3:1":["en","es","fr","it","pt","ru","zh"],"4:1":["bg","en","es","fr","it","lt","ru","zh"]}},
   "tt3230854": {"type":"tv","langs":["ar","cs","da","de","en","es","fi","fr","hu","it","ja","ko","nl","no","pl","pt","ro","ru","sv","tr","uk","zh"],"eps":{"1:1":["ar","cs","de","en","es","fr","hu","it","ja","ko","nl","pl","pt","ro","ru","sv","tr","uk","zh"],"2:1":["ar","cs","de","en","es","fr","hu","it","ja","ko","pl","pt","ru","sv","tr","zh"],"3:1":["cs","da","de","en","es","fi","fr","hu","it","ja","ko","no","pl","pt","ru","sv","tr","uk","zh"],"4:1":["ar","cs","de","en","es","fr","hu","it","ja","ko","pl","pt","ru","sv","tr","uk","zh"],"5:1":["ar","cs","de","en","es","fr","hu","it","ja","ko","pl","pt","ro","ru","sv","tr","uk","zh"],"6:1":["de","en","es","fr","hu","it","pl","pt","ru","uk","zh"]}},
   "tt3232262": {"type":"tv","langs":["en","es","fr","pl","ru","uk"],"eps":{"1:1":["en","es","fr","ru","uk"],"2:1":["en","es","pl","ru","uk"]}},
+  "tt3243098": {"type":"tv","langs":["en","hi","ko","ru","ta","te","zh"],"eps":{"1:1":["en","hi","ko","ru","ta","te","zh"]}},
   "tt3250026": {"type":"tv","langs":["en","es","fr","hu","it","pl","pt","ro","ru","zh"],"eps":{"1:1":["en","es","fr","it","pt","ru"],"2:1":["en","fr","it","pl","ru"],"3:1":["en","es","fr","hu","it","pl","ro","ru","zh"]}},
+  "tt3253638": {"type":"tv","langs":["ko","ru"],"eps":{"1:1":["ko","ru"]}},
   "tt3281548": {"type":"movie","langs":["bg","bn","cs","da","de","en","es","fr","hi","hu","it","ja","ko","lt","nl","pl","pt","ro","ru","sv","ta","te","tr","uk","zh"]},
   "tt3281796": {"type":"tv","langs":["en","es","fr","hi","it","nl","pl","pt","ru","zh"],"eps":{"1:1":["en","es","fr","hi","it","nl","pl","pt","ru","zh"],"2:1":["en","es","fr","it","pl","ru"],"3:1":["en","es","fr","it","pl","ru"],"4:1":["en","es","fr","it","pl","ru","zh"],"5:1":["en","es","fr","it","pl","ru"],"6:1":["en","es","fr","it","pl","ru","zh"]}},
+  "tt3283828": {"type":"tv","langs":["en","hi"],"eps":{"1:1":["en","hi"],"2:1":["en","hi"],"3:1":["en","hi"],"4:1":["en","hi"],"5:1":["en","hi"],"6:1":["en","hi"]}},
   "tt3288518": {"type":"tv","langs":["bg","cs","de","en","es","et","fr","hu","it","pl","ru","zh"],"eps":{"1:1":["cs","en","es","fr","hu","it","pl","ru","zh"],"2:1":["cs","en","es","fr","hu","it","ru","zh"],"3:1":["cs","de","en","es","fr","it","ru","zh"],"4:1":["cs","en","es","fr","it","ru","zh"],"5:1":["cs","de","en","es","fr","it","ru","zh"],"6:1":["cs","en","es","et","fr","it","ru","zh"],"7:1":["bg","cs","en","fr","it","ru","zh"]}},
-  "tt3294962": {"type":"tv","langs":["hu"],"eps":{"10:1":["hu"]}}
+  "tt3294962": {"type":"tv","langs":["hu"],"eps":{"10:1":["hu"]}},
+  "tt3296884": {"type":"tv","langs":["el","fr","ja","ru","zh"],"eps":{"1:1":["el","fr","ja","ru","zh"]}}
 }

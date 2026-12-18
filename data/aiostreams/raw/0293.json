@@ -1,3 +1,6 @@
 {
-  "tt29355505": {"type":"movie","langs":["ar","bg","cs","da","de","en","es","fi","fr","he","hi","hu","it","ja","lt","nl","no","pl","pt","ro","ru","sk","sl","sv","ta","te","th","tr","uk","vi","zh"]}
+  "tt29355505": {"type":"movie","langs":["ar","bg","cs","da","de","en","es","fi","fr","he","hi","hu","it","ja","lt","nl","no","pl","pt","ro","ru","sk","sl","sv","ta","te","th","tr","uk","vi","zh"]},
+  "tt29362982": {"type":"tv","langs":["ru","zh"],"eps":{"1:1":["ru","zh"]}},
+  "tt29363632": {"type":"tv","langs":["cs","en","ru","zh"],"eps":{"1:1":["cs","en","ru","zh"]}},
+  "tt29366100": {"type":"tv","langs":["fr","hi","pl","pt","ru","zh"],"eps":{"1:1":["fr","hi","pl","pt","ru","zh"]}}
 }
