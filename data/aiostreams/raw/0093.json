@@ -1,8 +1,10 @@
 {
   "tt9304350": {"type":"tv","langs":["ar","de","en","es","fi","fr","ja","pt","ru","uk","zh"],"eps":{"1:1":["ar","de","en","es","fi","fr","ja","pt","ru","uk","zh"],"2:1":["ar","de","en","es","fi","fr","ja","pt","ru","uk","zh"],"3:1":["ar","de","en","es","fi","fr","ja","pt","ru","uk","zh"]}},
   "tt9307686": {"type":"tv","langs":["de","en","es","fr","hi","it","ja","pt","ru","ta","te","uk","zh"],"eps":{"1:1":["en","es","fr","hi","it","ja","pt","ru","ta","te","uk","zh"],"2:1":["en","es","fr","hi","it","ja","pt","ru","zh"],"3:1":["de","en","es","fr","hi","it","ja","pt","ru","ta","te","zh"]}},
+  "tt9318588": {"type":"tv","langs":["en","es","fr","ru"],"eps":{"1:1":["en","es","fr","ru"],"2:1":["es"],"3:1":["en","es"]}},
   "tt9335498": {"type":"tv","langs":["ar","de","el","en","es","fa","fi","fr","hi","id","it","ja","ko","no","pl","pt","ro","ru","ta","te","th","vi","zh"],"eps":{"1:1":["ar","de","el","en","es","fi","fr","hi","it","ja","ko","no","pt","ro","ru","zh"],"2:1":["ar","de","en","es","fr","hi","it","ja","ko","pl","pt","ru","ta","te","zh"],"3:1":["de","el","en","es","fr","hi","it","ja","ko","pl","pt","ru","ta","te","zh"],"4:1":["de","en","es","fa","fi","fr","hi","it","ja","pt","ru","ta","te","zh"],"5:1":["ar","de","en","es","fa","fr","hi","id","it","ja","pl","pt","ru","ta","te","th","vi","zh"]}},
   "tt9340526": {"type":"tv","langs":["en","es","fr","it","pl","ru","sv","te","zh"],"eps":{"1:1":["en","es","fr","it","pl","ru","sv","zh"],"2:1":["en","es","fr","it","pl","ru","sv","te","zh"],"3:1":["en","fr","ru"]}},
+  "tt9359796": {"type":"tv","langs":["en","es","fr","ja","ru","uk","zh"],"eps":{"1:1":["en","es","fr","ja","ru","uk","zh"]}},
   "tt9362722": {"type":"movie","langs":["bg","bn","cs","da","de","en","es","fa","fi","fr","gu","hi","hu","it","ja","kn","ko","lt","ml","mr","nl","no","pl","pt","ro","ru","sk","sv","ta","te","th","tr","uk","vi","zh"]},
   "tt9376612": {"type":"movie","langs":["ar","bn","cs","de","en","es","fr","hi","hu","it","ja","kn","ko","lt","ml","pl","pt","ro","ru","sk","ta","te","th","tr","uk","zh"]}
 }
