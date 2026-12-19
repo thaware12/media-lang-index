@@ -9,6 +9,7 @@
   "tt6920084": {"type":"movie","langs":["bg","bn","cs","da","de","en","es","fi","fr","hi","hu","it","ja","ko","lt","no","pl","pt","ru","sk","sv","ta","te","uk","zh"]},
   "tt6921882": {"type":"tv","langs":["en","no","pl","ru"],"eps":{"1:1":["en","no","pl","ru"],"2:1":["en","no","pl","ru"],"3:1":["en","no","pl","ru"],"4:1":["en","ru"]}},
   "tt6922826": {"type":"tv","langs":["en","es","it","pl","ru"],"eps":{"1:1":["en","it","pl"],"2:1":["es","it","ru"],"3:1":["es","it"]}},
+  "tt6928052": {"type":"tv","langs":["en","es","fr","it","pl","pt","zh"],"eps":{"1:1":["en","es","it","pl","pt","zh"],"2:1":["en","es","it","pl","zh"],"3:1":["en","es","fr","it","pl","zh"]}},
   "tt6928178": {"type":"tv","langs":["en","fr","ru","uk"],"eps":{"1:1":["en","fr","ru","uk"],"2:1":["en","ru"],"3:1":["ru"]}},
   "tt6932244": {"type":"tv","langs":["cs","en","es","fr","hi","it","pl","pt","ru","uk","zh"],"eps":{"1:1":["cs","en","es","fr","hi","it","pl","pt","ru","uk","zh"],"2:1":["en","es","fr","it","pl","ru","zh"],"3:1":["cs","en","es","fr","it","pl","pt","ru","zh"]}},
   "tt6941980": {"type":"tv","langs":["en","es","fa","fr","it","pl","ru"],"eps":{"1:1":["en","fr","it","pl"],"2:1":["en","es","it","ru"],"3:1":["en","es","fa","it"]}},
@@ -19,6 +20,7 @@
   "tt6966158": {"type":"tv","langs":["fr"],"eps":{"1:1":["fr"]}},
   "tt6966692": {"type":"movie","langs":["bn","cs","de","en","es","fr","hi","hu","it","lt","nl","pl","pt","ro","ru","sk","sv","ta","th","uk","zh"]},
   "tt6978870": {"type":"tv","langs":["en","zh"],"eps":{"1:1":["en","zh"]}},
+  "tt6982472": {"type":"tv","langs":["es","fr","ja","pt"],"eps":{"1:1":["es","fr","ja","pt"]}},
   "tt6987476": {"type":"tv","langs":["en","es","fr","it","pl","ru","sv","uk","zh"],"eps":{"1:1":["en","es","fr","it","pl","ru","zh"],"2:1":["en","es","fr","pl","ru","sv","uk","zh"],"3:1":["en","fr","it","ru","sv"],"4:1":["en","fr","ru","sv"]}},
   "tt6994156": {"type":"tv","langs":["en","es","fr","it","pt","ru","tr"],"eps":{"1:1":["en","es","fr","it","pt","ru","tr"],"2:1":["en","es","fr","it","ru","tr"],"3:1":["en","fr","ru"]}}
 }

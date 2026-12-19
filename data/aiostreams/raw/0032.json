@@ -20,10 +20,13 @@
   "tt3243098": {"type":"tv","langs":["en","hi","ko","ru","ta","te","zh"],"eps":{"1:1":["en","hi","ko","ru","ta","te","zh"]}},
   "tt3250026": {"type":"tv","langs":["en","es","fr","hu","it","pl","pt","ro","ru","zh"],"eps":{"1:1":["en","es","fr","it","pt","ru"],"2:1":["en","fr","it","pl","ru"],"3:1":["en","es","fr","hu","it","pl","ro","ru","zh"]}},
   "tt3253638": {"type":"tv","langs":["ko","ru"],"eps":{"1:1":["ko","ru"]}},
+  "tt3257166": {"type":"tv","langs":["el","en","fi","fr","it","ja","nl","ru","zh"],"eps":{"1:1":["el","en","fi","fr","it","ja","nl","ru","zh"]}},
+  "tt3270208": {"type":"tv","langs":["ru"],"eps":{"1:1":["ru"],"2:1":["ru"],"7:1":["ru"]}},
   "tt3281548": {"type":"movie","langs":["bg","bn","cs","da","de","en","es","fr","hi","hu","it","ja","ko","lt","nl","pl","pt","ro","ru","sv","ta","te","tr","uk","zh"]},
   "tt3281796": {"type":"tv","langs":["en","es","fr","hi","it","nl","pl","pt","ru","zh"],"eps":{"1:1":["en","es","fr","hi","it","nl","pl","pt","ru","zh"],"2:1":["en","es","fr","it","pl","ru"],"3:1":["en","es","fr","it","pl","ru"],"4:1":["en","es","fr","it","pl","ru","zh"],"5:1":["en","es","fr","it","pl","ru"],"6:1":["en","es","fr","it","pl","ru","zh"]}},
   "tt3283828": {"type":"tv","langs":["en","hi"],"eps":{"1:1":["en","hi"],"2:1":["en","hi"],"3:1":["en","hi"],"4:1":["en","hi"],"5:1":["en","hi"],"6:1":["en","hi"]}},
   "tt3288518": {"type":"tv","langs":["bg","cs","de","en","es","et","fr","hu","it","pl","ru","zh"],"eps":{"1:1":["cs","en","es","fr","hu","it","pl","ru","zh"],"2:1":["cs","en","es","fr","hu","it","ru","zh"],"3:1":["cs","de","en","es","fr","it","ru","zh"],"4:1":["cs","en","es","fr","it","ru","zh"],"5:1":["cs","de","en","es","fr","it","ru","zh"],"6:1":["cs","en","es","et","fr","it","ru","zh"],"7:1":["bg","cs","en","fr","it","ru","zh"]}},
+  "tt3292726": {"type":"tv","langs":["en","ru"],"eps":{"1:1":["en"],"2:1":["en","ru"]}},
   "tt3294962": {"type":"tv","langs":["hu"],"eps":{"10:1":["hu"]}},
   "tt3296884": {"type":"tv","langs":["el","fr","ja","ru","zh"],"eps":{"1:1":["el","fr","ja","ru","zh"]}}
 }

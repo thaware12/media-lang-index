@@ -310,7 +310,7 @@
   "tt20228246": {"tmdb":201910,"type":"tv","orig":"ja","spoken":["ja"],"mf":[]},
   "tt20228278": {"tmdb":1025827,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt20228352": {"tmdb":1025832,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
-  "tt20228406": {"tmdb":201902,"type":"tv","orig":"en","spoken":["en"],"mf":["fr","pl"]},
+  "tt20228406": {"tmdb":201902,"type":"tv","orig":"en","spoken":["en"],"mf":["en","es","fr","it","pl","ru","uk","zh"],"s":{"1":["en","es","fr","it","pl","ru","uk","zh"],"2":["en","es","fr","zh"]}},
   "tt20228422": {"tmdb":206427,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
   "tt20228550": {"tmdb":218843,"type":"tv","orig":"ja","spoken":["ja"],"mf":["de","en","es","fr","it","ja","pt","ru","th","zh"],"s":{"1":["de","en","es","fr","it","ja","pt","ru","th","zh"]}},
   "tt20228666": {"tmdb":1002448,"type":"movie","orig":"en","spoken":["en"],"mf":[]},

@@ -557,7 +557,7 @@
   "tt29363500": {"tmdb":261360,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
   "tt29363564": {"tmdb":241208,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
   "tt29363584": {"tmdb":240448,"type":"tv","orig":"zh","spoken":["en","zh"],"mf":[]},
-  "tt29363601": {"tmdb":258094,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
+  "tt29363601": {"tmdb":258094,"type":"tv","orig":"zh","spoken":["zh"],"mf":["en","ru","zh"],"s":{"1":["en","ru","zh"]}},
   "tt29363611": {"tmdb":263078,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
   "tt29363617": {"tmdb":241206,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
   "tt29363625": {"tmdb":229036,"type":"tv","orig":"zh","spoken":["zh"],"mf":["ru","zh"],"s":{"1":["ru","zh"]}},
