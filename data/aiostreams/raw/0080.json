@@ -3,6 +3,7 @@
   "tt8005374": {"type":"tv","langs":["da","en","fi","fr","no","ru","sv","uk"],"eps":{"1:1":["en","fr","ru","sv","uk"],"2:1":["en","ru","sv"],"3:1":["da","en","fi","no","sv","uk"]}},
   "tt8010544": {"type":"tv","langs":["en","es","fi","ja","pt","ru","zh"],"eps":{"1:1":["en","es","fi","ja","pt","ru","zh"]}},
   "tt8014982": {"type":"tv","langs":["cs","en","es","fr","hi","hu","it","pl","pt","ru","uk"],"eps":{"1:1":["cs","en","es","fr","hi","hu","it","pl","pt","ru","uk"]}},
+  "tt8019444": {"type":"tv","langs":["de","en","es","et","fr","it","ja","pl","pt","ru","vi","zh"],"eps":{"1:1":["de","en","es","fr","it","ja","pl","pt","ru","vi","zh"],"2:1":["de","en","et","fr","it","ja","pl","ru"],"3:1":["de","en","es","fr","it","ja","pl","vi","zh"],"4:1":["de","en","es","fr","it","ja","pl","pt","zh"],"5:1":["de","en","it","ja","pl","ru"]}},
   "tt8019790": {"type":"tv","langs":["en","fr","it","ru"],"eps":{"1:1":["en","fr","it","ru"],"2:1":["en","ru"]}},
   "tt8026448": {"type":"tv","langs":["en","ru","zh"],"eps":{"1:1":["en","ru","zh"],"2:1":["en","ru","zh"],"3:1":["en","ru","zh"],"4:1":["en","ru","zh"]}},
   "tt8036976": {"type":"movie","langs":["de","en","es","fr","hi","hu","it","lt","pl","pt","ru","th","tr","uk","zh"]},
@@ -17,5 +18,6 @@
   "tt8075454": {"type":"tv","langs":["en","fi","ja","ru","zh"],"eps":{"1:1":["en","fi","ja","ru","zh"]}},
   "tt8080122": {"type":"tv","langs":["en","es","fr","it","pl","pt","ru","tr","uk","zh"],"eps":{"1:1":["en","es","fr","it","pl","pt","ru","tr","uk","zh"],"2:1":["en","es","fr","it","pl","ru","tr","uk"],"3:1":["en","es","fr","it","pl","ru","uk","zh"],"4:1":["en","es","fr","pl","ru","uk","zh"]}},
   "tt8086718": {"type":"tv","langs":["el","en","fi","fr","hi","id","it","ja","ms","ru","th","zh"],"eps":{"1:1":["el","en","fi","fr","hi","it","ja","ru","zh"],"2:1":["fr","ja","ru","zh"],"3:1":["en","fr","id","ja","ms","ru","th","zh"],"4:1":["ja"]}},
+  "tt8091532": {"type":"tv","langs":["ru"],"eps":{"1:1":["ru"]}},
   "tt8097030": {"type":"movie","langs":["ar","bg","cs","da","en","es","fi","fr","hi","hu","id","it","ko","lt","ml","nl","no","pl","pt","ro","ru","sk","sv","ta","te","th","tr","uk","vi","zh"]}
 }

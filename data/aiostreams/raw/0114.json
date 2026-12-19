@@ -1,8 +1,11 @@
 {
+  "tt11405260": {"type":"tv","langs":["zh"],"eps":{"1:1":["zh"]}},
   "tt11418324": {"type":"tv","langs":["de","en","es","fr","ja","pt","ro","ru","uk","zh"],"eps":{"1:1":["de","en","es","fr","ja","pt","ro","ru","uk","zh"]}},
   "tt11428630": {"type":"tv","langs":["ar","de","en","es","fi","fr","it","ja","pt","ru","zh"],"eps":{"1:1":["ar","de","en","es","fi","fr","ja","pt","ru","zh"],"2:1":["ar","de","en","es","fi","fr","it","ja","pt","ru","zh"]}},
+  "tt11428682": {"type":"tv","langs":["ja","ru","zh"],"eps":{"1:1":["ja","ru","zh"]}},
   "tt11443824": {"type":"tv","langs":["en","fi","fr","ja","ml","ru","zh"],"eps":{"1:1":["en","fi","fr","ja","ml","ru","zh"]}},
   "tt11448214": {"type":"tv","langs":["ar","de","en","es","fi","fr","hi","it","ja","pt","ru","zh"],"eps":{"1:1":["en","es","fi","fr","hi","it","ja","pt","ru","zh"],"2:1":["en","es","fr","it","ja","pt","ru","zh"],"3:1":["ar","de","en","es","fr","hi","it","ja","pt","ru","zh"],"4:1":["de","en","es","fi","fr","hi","it","ja","pt","ru","zh"],"5:1":["de","en","es","fi","fr","ja","pt","ru","zh"]}},
   "tt11459562": {"type":"tv","langs":["ko"],"eps":{"1:1":["ko"]}},
-  "tt11463680": {"type":"tv","langs":["zh"],"eps":{"1:1":["zh"],"2:1":["zh"]}}
+  "tt11463680": {"type":"tv","langs":["zh"],"eps":{"1:1":["zh"],"2:1":["zh"]}},
+  "tt11470580": {"type":"tv","langs":["fr"],"eps":{"10:1":["fr"]}}
 }

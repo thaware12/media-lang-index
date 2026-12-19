@@ -1,12 +1,16 @@
 {
+  "tt31106862": {"type":"tv","langs":["en","fr"],"eps":{"1:1":["en"],"2:1":["en","fr"],"3:1":["en"]}},
   "tt31131295": {"type":"tv","langs":["ar","de","en","es","fr","hi","it","ja","pt","ru","ta","te","zh"],"eps":{"1:1":["ar","de","en","es","fr","hi","it","ja","pt","ru","ta","te","zh"]}},
   "tt31131310": {"type":"tv","langs":["ar","cs","da","de","en","es","fi","fr","he","hu","it","ja","nl","no","pl","pt","ro","ru","sk","sv","zh"],"eps":{"1:1":["da","de","en","es","fi","fr","hu","it","ja","nl","no","pl","pt","ro","ru","sk","sv","zh"],"2:1":["ar","cs","da","de","en","es","fr","he","hu","it","ja","nl","no","pl","pt","ru","sv","zh"]}},
   "tt31137273": {"type":"tv","langs":["ar","bg","cs","da","de","en","es","fr","he","hi","hu","id","it","ja","ko","ms","nl","no","pl","pt","ru","sv","th","uk","vi","zh"],"eps":{"1:1":["ar","bg","cs","da","de","en","es","fr","he","hi","hu","id","it","ja","ko","ms","nl","no","pl","pt","ru","sv","th","uk","vi","zh"]}},
   "tt31141567": {"type":"tv","langs":["de","en","es","fi","fr","hi","ja","pt","ru","zh"],"eps":{"1:1":["de","en","es","fi","fr","hi","ja","pt","ru","zh"]}},
   "tt31145115": {"type":"tv","langs":["ru","zh"],"eps":{"1:1":["ru","zh"]}},
+  "tt31169642": {"type":"tv","langs":["fi","fr","ja","ru","zh"],"eps":{"1:1":["fi","fr","ja","ru","zh"]}},
   "tt31170389": {"type":"movie","langs":["ar","bg","cs","da","de","en","es","fi","fr","he","hi","hr","hu","id","it","ko","lt","ms","nl","no","pl","pt","ru","sv","ta","te","th","uk","vi","zh"]},
   "tt31171500": {"type":"tv","langs":["en","fr","ko","ru","zh"],"eps":{"1:1":["en","fr","ko","ru","zh"]}},
   "tt31173604": {"type":"tv","langs":["en","hi","ru","zh"],"eps":{"1:1":["en","hi","ru","zh"]}},
+  "tt31173719": {"type":"tv","langs":["en","ru","zh"],"eps":{"1:1":["en","ru","zh"]}},
+  "tt31173732": {"type":"tv","langs":["fr","ru","zh"],"eps":{"1:1":["fr","ru","zh"]}},
   "tt31192372": {"type":"movie","langs":["en","es","fr","hi","nl","pl","pt","ru","ta","te","th","uk","zh"]},
   "tt31193180": {"type":"movie","langs":["cs","da","de","en","es","fi","fr","hi","hu","it","ko","lt","no","pl","pt","ru","sk","sv","th","tr","uk","zh"]}
 }

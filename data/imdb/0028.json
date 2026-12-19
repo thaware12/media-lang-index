@@ -63,7 +63,7 @@
   "tt2801858": {"tmdb":961034,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt2801942": {"tmdb":1256835,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt2801980": {"tmdb":169613,"type":"movie","orig":"ko","spoken":[],"mf":[]},
-  "tt2801992": {"tmdb":15993,"type":"tv","orig":"hi","spoken":["hi"],"mf":[]},
+  "tt2801992": {"tmdb":15993,"type":"tv","orig":"hi","spoken":["hi"],"mf":["hi"],"s":{"1":["hi"]}},
   "tt2802008": {"tmdb":57754,"type":"tv","orig":"en","spoken":["en"],"mf":["en","it","ru","sv"]},
   "tt2802062": {"tmdb":571273,"type":"movie","orig":"hi","spoken":["hi"],"mf":[]},
   "tt2802072": {"tmdb":1206270,"type":"movie","orig":"en","spoken":["en"],"mf":[]},

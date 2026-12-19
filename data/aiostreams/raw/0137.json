@@ -1,5 +1,6 @@
 {
   "tt13706018": {"type":"tv","langs":["ar","de","en","es","fi","fr","hi","id","it","ja","lt","pt","ru","ta","te","th","uk","vi","zh"],"eps":{"1:1":["ar","de","en","es","fi","fr","hi","id","it","ja","lt","pt","ru","ta","te","th","uk","vi","zh"],"2:1":["ar","de","en","es","fr","hi","it","ja","pt","ru","uk","zh"],"3:1":["de","en","es","fr","hi","it","ja","pt","ru","uk","zh"]}},
+  "tt13714610": {"type":"tv","langs":["en","es","fr","it","ru","uk","zh"],"eps":{"1:1":["en","es","fr","it","ru","uk","zh"]}},
   "tt13718450": {"type":"tv","langs":["ar","da","de","en","es","fr","hi","it","ja","pt","ru","ta","te","uk","zh"],"eps":{"1:1":["ar","da","de","en","es","fr","hi","it","ja","pt","ru","ta","te","uk","zh"]}},
   "tt13720112": {"type":"tv","langs":["cs","de","en","es","fr","hi","hu","it","ja","pl","pt","ro","ru","tr","uk","zh"],"eps":{"1:1":["cs","de","en","es","fr","hi","it","ja","pl","pt","ro","ru","tr","uk","zh"],"2:1":["cs","de","en","es","fr","hi","it","pl","pt","ru","tr","uk"],"3:1":["cs","de","en","es","fr","hi","hu","it","pl","pt","ru","uk"]}},
   "tt13721276": {"type":"tv","langs":["en","es","ja","pt","ru","zh"],"eps":{"1:1":["en","es","ja","pt","ru","zh"]}},
@@ -8,6 +9,7 @@
   "tt13759914": {"type":"tv","langs":["ja","zh"],"eps":{"1:1":["ja","zh"],"2:1":["zh"]}},
   "tt13759970": {"type":"tv","langs":["bg","cs","en","fr","hi","ko","pl","ru","th","zh"],"eps":{"1:1":["cs","en","fr","hi","ko","pl","ru","th","zh"],"2:1":["bg","en","fr","ko","ru","th","zh"],"3:1":["fr","ko","ru","th","zh"]}},
   "tt13774780": {"type":"tv","langs":["ja","zh"],"eps":{"1:1":["ja","zh"]}},
+  "tt13784584": {"type":"tv","langs":["bg","en","es","fr","it","ko","ru","uk","zh"],"eps":{"1:1":["bg","en","es","fr","it","ko","ru","uk"],"2:1":["en","es","fr","it","ru","uk","zh"]}},
   "tt13795432": {"type":"tv","langs":["ru","zh"],"eps":{"1:1":["ru","zh"]}},
   "tt13798316": {"type":"tv","langs":["bg","en","es","fr","ru","uk","zh"],"eps":{"1:1":["en","es","fr","ru","uk"],"2:1":["en","es","ru","zh"],"3:1":["bg","en","es"]}}
 }
