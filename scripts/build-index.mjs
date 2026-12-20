@@ -11,6 +11,8 @@ import {
   shardKeyForNumeric,
 } from "./lib.mjs";
 
+const ALLOWED_FORMATS = new Set(["imdb", "tmdb", "tvdb", "kitsu"]);
+
 async function readAllShardsInDir(dirPath) {
   const entries = [];
   if (!existsSync(dirPath)) return entries;
@@ -60,12 +62,50 @@ function normalizeRawEpisodes(epsObj) {
   return out;
 }
 
+function normalizeCountsObj(rawN) {
+  if (!rawN || typeof rawN !== "object") return null;
+  const keys = Object.keys(rawN)
+    .filter((k) => /^\d+$/.test(k) && Number(k) >= 1)
+    .sort((a, b) => Number(a) - Number(b));
+  if (keys.length === 0) return null;
+  const out = {};
+  for (const k of keys) {
+    const v = Number(rawN[k]);
+    if (Number.isInteger(v) && v >= 1) out[String(Number(k))] = v;
+  }
+  return Object.keys(out).length > 0 ? out : null;
+}
+
+function normalizeRawFormats(fmtsObj) {
+  if (!fmtsObj || typeof fmtsObj !== "object") return null;
+  const out = {};
+
+  for (const fmt of ["imdb", "tmdb", "tvdb", "kitsu"]) {
+    const raw = fmtsObj[fmt];
+    if (!raw || typeof raw !== "object") continue;
+
+    if (typeof raw.same === "string" && ALLOWED_FORMATS.has(raw.same)) {
+      out[fmt] = { same: raw.same };
+      continue;
+    }
+
+    const cleanN = normalizeCountsObj(raw.n);
+    const cleanEps = normalizeRawEpisodes(raw.eps);
+    if (!cleanN && !cleanEps) continue;
+
+    const entry = {};
+    if (cleanN) entry.n = cleanN;
+    if (cleanEps) entry.eps = cleanEps;
+    out[fmt] = entry;
+  }
+
+  return Object.keys(out).length > 0 ? out : null;
+}
+
 function mergeRawEpisodes(existingEps, incomingEps) {
   if (!incomingEps) return existingEps || null;
   if (!existingEps) return incomingEps;
-
-  const combined = { ...existingEps, ...incomingEps };
-  return normalizeRawEpisodes(combined);
+  return normalizeRawEpisodes({ ...existingEps, ...incomingEps });
 }
 
 async function main() {
@@ -124,16 +164,26 @@ async function main() {
   }
 
   let episodesMapCount = 0;
+  let multiFormatCount = 0;
 
   const mergeStreamSource = (entries, includeEpisodes = false) => {
     for (const [imdbId, srcRec] of entries) {
       const langs = Array.isArray(srcRec?.langs) ? srcRec.langs : [];
       const rawEps = includeEpisodes ? normalizeRawEpisodes(srcRec?.eps) : null;
+      const rawFmts = includeEpisodes ? normalizeRawFormats(srcRec?.fmts) : null;
 
       const allLangs = new Set(langs);
       if (rawEps) {
         for (const epLangs of Object.values(rawEps)) {
           for (const l of epLangs) allLangs.add(l);
+        }
+      }
+      if (rawFmts) {
+        for (const f of Object.values(rawFmts)) {
+          if (!f?.eps) continue;
+          for (const epLangs of Object.values(f.eps)) {
+            for (const l of epLangs) allLangs.add(l);
+          }
         }
       }
 
@@ -158,6 +208,10 @@ async function main() {
           existing.eps = mergedEps;
         }
       }
+
+      if (rawFmts) {
+        existing.fmts = rawFmts;
+      }
     }
   };
 
@@ -166,6 +220,7 @@ async function main() {
 
   for (const [imdbId, record] of unifiedByImdb.entries()) {
     if (record.eps) episodesMapCount++;
+    if (record.fmts) multiFormatCount++;
     for (const lang of record.mf || []) {
       let set = streamLangLists.get(lang);
       if (!set) {
@@ -216,7 +271,7 @@ async function main() {
   );
 
   const manifest = {
-    schemaVersion: 2,
+    schemaVersion: 3,
     updatedAt: new Date().toISOString(),
     sharding: {
       tmdbShardSize,
@@ -229,6 +284,7 @@ async function main() {
       mediafusionEntries: mfEntries.length,
       aiostreamsEntries: aioEntries.length,
       aiostreamsWithSeasons: episodesMapCount,
+      aiostreamsMultiFormat: multiFormatCount,
     },
     originalLanguages: sortedOrigCounts,
     mediafusionLanguages: mfLangCounts,
@@ -236,7 +292,7 @@ async function main() {
 
   await writeJsonPretty(path.join(ROOT_DIR, "data", "manifest.json"), manifest);
   console.log(
-    `[BUILD] imdbEntries=${unifiedByImdb.size} imdbShards=${shards.size} mfEntries=${mfEntries.length} aioEntries=${aioEntries.length} withEpisodes=${episodesMapCount} langs=${Object.keys(mfLangCounts).length}`
+    `[BUILD] imdbEntries=${unifiedByImdb.size} imdbShards=${shards.size} mfEntries=${mfEntries.length} aioEntries=${aioEntries.length} withEpisodes=${episodesMapCount} multiFormat=${multiFormatCount} langs=${Object.keys(mfLangCounts).length}`
   );
 }
 
