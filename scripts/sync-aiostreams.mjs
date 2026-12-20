@@ -348,6 +348,12 @@ function groupExplicitProbes(probes) {
     .map(([season, eps]) => ({ season, eps }));
 }
 
+function pickFirstAndLatest(list) {
+  if (!Array.isArray(list) || list.length === 0) return [];
+  if (list.length === 1) return [list[0]];
+  return [list[0], list[list.length - 1]];
+}
+
 // --- Format 1: IMDb / Cinemeta ---
 
 async function fetchSeriesMetaAndProbes(
@@ -361,7 +367,7 @@ async function fetchSeriesMetaAndProbes(
   const fallback = {
     skip: false,
     noAiredEpisodes: false,
-    latestOnly: false,
+    sampledFirstLatest: false,
     totalSeasons: 1,
     counts: {},
     seasonGroups: [{ season: 1, eps: ["1:1"] }],
@@ -435,7 +441,7 @@ async function fetchSeriesMetaAndProbes(
       return {
         skip: false,
         noAiredEpisodes: true,
-        latestOnly: false,
+        sampledFirstLatest: false,
         totalSeasons: 0,
         counts: {},
         seasonGroups: [],
@@ -464,15 +470,18 @@ async function fetchSeriesMetaAndProbes(
       });
 
     if (seasonCap > 0 && seasons.length > seasonCap) {
-      const latestSeason = seasons[seasons.length - 1];
-      const counts = { [String(latestSeason)]: seasonLastEp.get(latestSeason) };
+      const targetSeasons = pickFirstAndLatest(seasons);
+      const counts = {};
+      for (const s of targetSeasons) {
+        counts[String(s)] = seasonLastEp.get(s);
+      }
       return {
         skip: false,
         noAiredEpisodes: false,
-        latestOnly: true,
+        sampledFirstLatest: true,
         totalSeasons: seasons.length,
         counts,
-        seasonGroups: buildGroups([latestSeason]),
+        seasonGroups: buildGroups(targetSeasons),
       };
     }
 
@@ -484,7 +493,7 @@ async function fetchSeriesMetaAndProbes(
     return {
       skip: false,
       noAiredEpisodes: false,
-      latestOnly: false,
+      sampledFirstLatest: false,
       totalSeasons: seasons.length,
       counts,
       seasonGroups: buildGroups(seasons),
@@ -538,7 +547,7 @@ async function fetchTmdbSeriesMeta(tmdbId, seasonCap = 20) {
 
     const targetSeasons =
       seasonCap > 0 && seasons.length > seasonCap
-        ? [seasons[seasons.length - 1]]
+        ? pickFirstAndLatest(seasons)
         : seasons;
 
     const finalCounts = {};
@@ -558,7 +567,11 @@ async function fetchTmdbSeriesMeta(tmdbId, seasonCap = 20) {
       }
     }
 
-    return { counts: finalCounts, probes };
+    return {
+      counts: finalCounts,
+      totalSeasons: seasons.length,
+      probes,
+    };
   } catch {
     return null;
   }
@@ -794,7 +807,7 @@ async function fetchAnimeFribbStructures(
 
     const targetBuckets =
       seasonCap > 0 && buckets.length > seasonCap
-        ? [buckets[buckets.length - 1]]
+        ? pickFirstAndLatest(buckets)
         : buckets;
 
     const tvdbCounts = {};
@@ -812,26 +825,26 @@ async function fetchAnimeFribbStructures(
         });
       }
     }
-    tvdbStruct = { counts: tvdbCounts, probes: tvdbProbes };
+    tvdbStruct = {
+      counts: tvdbCounts,
+      totalSeasons: buckets.length,
+      probes: tvdbProbes,
+    };
   }
 
   // 2) Build Kitsu cour-level structure
   let kitsuStruct = null;
   const kitsuEntries = airedEntries.filter((e) => e.kitsuId);
   if (kitsuEntries.length === airedEntries.length && kitsuEntries.length > 0) {
+    const indexedCours = kitsuEntries.map((ent, i) => ({ idx: i + 1, ent }));
     const targetCours =
-      seasonCap > 0 && kitsuEntries.length > seasonCap
-        ? [kitsuEntries[kitsuEntries.length - 1]]
-        : kitsuEntries;
-    const startIdx =
-      seasonCap > 0 && kitsuEntries.length > seasonCap
-        ? kitsuEntries.length
-        : 1;
+      seasonCap > 0 && indexedCours.length > seasonCap
+        ? pickFirstAndLatest(indexedCours)
+        : indexedCours;
 
     const kitsuCounts = {};
     const kitsuProbes = [];
-    targetCours.forEach((ent, offset) => {
-      const idx = startIdx + offset;
+    for (const { idx, ent } of targetCours) {
       kitsuCounts[String(idx)] = ent.airedEps;
       kitsuProbes.push({
         storeKey: `${idx}:1`,
@@ -843,7 +856,7 @@ async function fetchAnimeFribbStructures(
           streamId: `kitsu:${ent.kitsuId}:${ent.airedEps}`,
         });
       }
-    });
+    }
     kitsuStruct = { counts: kitsuCounts, probes: kitsuProbes };
   }
 
@@ -1150,6 +1163,7 @@ async function probeAllFormatsForSeries({
   verbose = false,
 }) {
   let imdbCounts = {};
+  let imdbTotalSeasons = 0;
   let seasonGroups = explicitGroups;
   let noAiredEpisodes = false;
 
@@ -1163,11 +1177,12 @@ async function probeAllFormatsForSeries({
       return { skip: true, reason: meta.reason };
     }
     imdbCounts = sortCountsObject(meta.counts);
+    imdbTotalSeasons = meta.totalSeasons || Object.keys(imdbCounts).length;
     seasonGroups = meta.seasonGroups;
     noAiredEpisodes = Boolean(meta.noAiredEpisodes);
-    if (verbose && meta.latestOnly) {
+    if (verbose && meta.sampledFirstLatest) {
       console.log(
-        `[AIO] series ${item.imdbId} has ${meta.totalSeasons} seasons (> ${seasonCap}) -> checking latest season first+last`
+        `[AIO] series ${item.imdbId} has ${meta.totalSeasons} seasons (> ${seasonCap}) -> checking first + latest season`
       );
     }
   }
@@ -1281,12 +1296,27 @@ async function probeAllFormatsForSeries({
     // 2) TVDB format (for anime via Fribb + AniList)
     if (animeStructs?.tvdb && Object.keys(animeStructs.tvdb.counts).length > 0) {
       const tvdbCounts = sortCountsObject(animeStructs.tvdb.counts);
-      if (countsEqual(tvdbCounts, imdbCounts)) {
+      const tvdbTotalSeasons =
+        animeStructs.tvdb.totalSeasons || Object.keys(tvdbCounts).length;
+      const maxTvdbBucketEps = Math.max(0, ...Object.values(tvdbCounts));
+      const tmdbTotalSeasons = tmdbMeta?.totalSeasons || 0;
+
+      // Skip collapsed continuous anime (e.g. One Piece, Naruto, HxH, Bleach, Black Clover)
+      // where Fribb merges arc-based TVDB seasons into a single 60+ episode bucket
+      const isCollapsedContinuousTvdb =
+        maxTvdbBucketEps > 60 &&
+        (imdbTotalSeasons > tvdbTotalSeasons ||
+          tmdbTotalSeasons > tvdbTotalSeasons);
+
+      if (isCollapsedContinuousTvdb) {
+        if (verbose) {
+          console.log(
+            `[AIO] skipping collapsed Fribb TVDB for ${item.imdbId} (tvdbSeasons=${tvdbTotalSeasons}, maxEps=${maxTvdbBucketEps}, imdbSeasons=${imdbTotalSeasons}, tmdbSeasons=${tmdbTotalSeasons})`
+          );
+        }
+      } else if (countsEqual(tvdbCounts, imdbCounts)) {
         fmts.tvdb = { same: "imdb" };
-      } else if (
-        fmts.tmdb?.n &&
-        countsEqual(tvdbCounts, fmts.tmdb.n)
-      ) {
+      } else if (fmts.tmdb?.n && countsEqual(tvdbCounts, fmts.tmdb.n)) {
         fmts.tvdb = { same: "tmdb" };
       } else {
         fmts.tvdb = { n: tvdbCounts };
@@ -1310,7 +1340,7 @@ async function probeAllFormatsForSeries({
       }
     }
 
-    // 3) Kitsu format (cour-level checkpoints for anime)
+    // 3) Kitsu format (cour-level / absolute-episode checkpoints for anime)
     if (
       animeStructs?.kitsu &&
       Object.keys(animeStructs.kitsu.counts).length > 0
@@ -1636,7 +1666,7 @@ async function main() {
   const targetSlice = queue.slice(0, batchLimit);
   const probeLabel = useAllSeasons
     ? seasonCap > 0
-      ? `multi-format(<= ${seasonCap}, >${seasonCap}=latest)`
+      ? `multi-format(<= ${seasonCap}, >${seasonCap}=first+latest)`
       : "multi-format(unlimited)"
     : explicitGroups.flatMap((g) => g.eps).join(",");
   console.log(
