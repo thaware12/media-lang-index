@@ -758,7 +758,7 @@
   "tt1920083": {"tmdb":40146,"type":"tv","orig":"en","spoken":[],"mf":[]},
   "tt1920093": {"tmdb":209283,"type":"tv","orig":"ja","spoken":["ja"],"mf":[]},
   "tt1920199": {"tmdb":209316,"type":"tv","orig":"ja","spoken":["ja"],"mf":[]},
-  "tt1920365": {"tmdb":43871,"type":"tv","orig":"pt","spoken":["pt"],"mf":[]},
+  "tt1920365": {"tmdb":43871,"type":"tv","orig":"pt","spoken":["pt"],"mf":[],"eps":{"1:1":[],"1:410":[]},"fmts":{"imdb":{"n":{"1":410}},"tmdb":{"n":{"1":408},"eps":{"1:1":[],"1:408":[]}}}},
   "tt1920474": {"tmdb":48358,"type":"tv","orig":"en","spoken":[],"mf":[]},
   "tt1920505": {"tmdb":30501,"type":"tv","orig":"ja","spoken":["ja"],"mf":[]},
   "tt1920691": {"tmdb":125531,"type":"tv","orig":"en","spoken":[],"mf":[]},
