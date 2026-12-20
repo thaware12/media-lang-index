@@ -1533,10 +1533,21 @@ async function main() {
     5000,
     Number(args.timeout || aioCfg.requestTimeoutMs || 40000)
   );
-  const hotRefreshDays = Math.max(
-    1,
-    Number(args["hot-days"] || aioCfg.hotRefreshDays || 14)
-  );
+
+  const rawHotDays =
+    args["hot-days"] !== undefined && args["hot-days"] !== ""
+      ? Number(args["hot-days"])
+      : Number(aioCfg.hotRefreshDays ?? 14);
+  const hotRefreshDays = Number.isFinite(rawHotDays)
+    ? Math.max(0, rawHotDays)
+    : 14;
+
+  const rawHotTop =
+    args["hot-top"] !== undefined && args["hot-top"] !== ""
+      ? Number(args["hot-top"])
+      : Number(aioCfg.hotTopTitles ?? 3000);
+  const hotTopCap = Number.isFinite(rawHotTop) ? Math.max(0, rawHotTop) : 3000;
+
   const topCap = Number(args.top ?? aioCfg.maxTopTitles ?? 50000);
   const minPop = Number(args["min-pop"] ?? aioCfg.minPopularity ?? 0);
   const recentMinPop = Number(
@@ -1587,23 +1598,39 @@ async function main() {
 
   let queue = [];
   let initialUnchecked = 0;
+  let hotStaleCount = 0;
 
   if (mode === "seed") {
     queue = scoped.filter((it) => it.lastDay === 0);
     initialUnchecked = queue.length;
   } else {
     const unchecked = [];
-    const stale = [];
-    for (const it of scoped) {
+    const hotStale = [];
+    const coldStale = [];
+
+    for (let idx = 0; idx < scoped.length; idx++) {
+      const it = scoped[idx];
       if (it.lastDay === 0) {
         unchecked.push(it);
       } else if (todayEpochDay - it.lastDay >= hotRefreshDays) {
-        stale.push(it);
+        if (hotRefreshDays === 0 || (hotTopCap > 0 && idx < hotTopCap)) {
+          hotStale.push(it);
+        } else {
+          coldStale.push(it);
+        }
       }
     }
-    stale.sort((a, b) => a.lastDay - b.lastDay || b.pop - a.pop);
+
+    if (hotRefreshDays === 0) {
+      hotStale.sort((a, b) => b.pop - a.pop || a.lastDay - b.lastDay);
+    } else {
+      hotStale.sort((a, b) => a.lastDay - b.lastDay || b.pop - a.pop);
+    }
+    coldStale.sort((a, b) => a.lastDay - b.lastDay || b.pop - a.pop);
+
+    hotStaleCount = hotStale.length;
     initialUnchecked = unchecked.length;
-    queue = [...unchecked, ...stale];
+    queue = [...hotStale, ...unchecked, ...coldStale];
   }
 
   const targetSlice = queue.slice(0, batchLimit);
@@ -1613,7 +1640,7 @@ async function main() {
       : "multi-format(unlimited)"
     : explicitGroups.flatMap((g) => g.eps).join(",");
   console.log(
-    `[AIO] host=${safeOrigin(baseUrl)} mode=${mode} scoped=${scoped.length} unchecked=${initialUnchecked} queued=${targetSlice.length} probes=${probeLabel} skipSerials=${skipSerials} concurrency=${concurrency} delayMs=${delayMs}`
+    `[AIO] host=${safeOrigin(baseUrl)} mode=${mode} scoped=${scoped.length} hotStale=${hotStaleCount} unchecked=${initialUnchecked} queued=${targetSlice.length} hotDays=${hotRefreshDays} hotTop=${hotTopCap} probes=${probeLabel} skipSerials=${skipSerials} concurrency=${concurrency} delayMs=${delayMs}`
   );
 
   if (targetSlice.length === 0) {
