@@ -76,6 +76,22 @@ function normalizeCountsObj(rawN) {
   return Object.keys(out).length > 0 ? out : null;
 }
 
+function normalizeCutObj(rawCut) {
+  if (!rawCut || typeof rawCut !== "object") return null;
+  const out = {};
+  for (const [k, v] of Object.entries(rawCut).sort(([a], [b]) =>
+    a.localeCompare(b)
+  )) {
+    const lang = String(k || "").trim().toLowerCase();
+    const num = Number(v);
+    if (!/^[a-z]{2,3}$/.test(lang)) continue;
+    if (Number.isInteger(num) && num >= 0) {
+      out[lang] = num;
+    }
+  }
+  return Object.keys(out).length > 0 ? out : null;
+}
+
 function normalizeRawFormats(fmtsObj) {
   if (!fmtsObj || typeof fmtsObj !== "object") return null;
   const out = {};
@@ -91,11 +107,13 @@ function normalizeRawFormats(fmtsObj) {
 
     const cleanN = normalizeCountsObj(raw.n);
     const cleanEps = normalizeRawEpisodes(raw.eps);
-    if (!cleanN && !cleanEps) continue;
+    const cleanCut = normalizeCutObj(raw.cut);
+    if (!cleanN && !cleanEps && !cleanCut) continue;
 
     const entry = {};
     if (cleanN) entry.n = cleanN;
     if (cleanEps) entry.eps = cleanEps;
+    if (cleanCut) entry.cut = cleanCut;
     out[fmt] = entry;
   }
 
@@ -180,9 +198,15 @@ async function main() {
       }
       if (rawFmts) {
         for (const f of Object.values(rawFmts)) {
-          if (!f?.eps) continue;
-          for (const epLangs of Object.values(f.eps)) {
-            for (const l of epLangs) allLangs.add(l);
+          if (f?.eps) {
+            for (const epLangs of Object.values(f.eps)) {
+              for (const l of epLangs) allLangs.add(l);
+            }
+          }
+          if (f?.cut) {
+            for (const [lang, cutoff] of Object.entries(f.cut)) {
+              if (Number(cutoff) >= 1) allLangs.add(lang);
+            }
           }
         }
       }
