@@ -2101,7 +2101,7 @@
   "tt3871806": {"tmdb":695611,"type":"movie","orig":"id","spoken":["id"],"mf":[]},
   "tt3871810": {"tmdb":1145508,"type":"movie","orig":"de","spoken":["de"],"mf":[]},
   "tt3871814": {"tmdb":330309,"type":"tv","orig":"ja","spoken":["ja"],"mf":[]},
-  "tt3871822": {"tmdb":66585,"type":"tv","orig":"fi","spoken":["fi"],"mf":["en","ru"]},
+  "tt3871822": {"tmdb":66585,"type":"tv","orig":"fi","spoken":["fi"],"mf":["en","ru"],"eps":{"24:1":[],"24:24":[]},"fmts":{"imdb":{"n":{"24":24}}}},
   "tt3871876": {"tmdb":648327,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt3871888": {"tmdb":528396,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt3871938": {"tmdb":509503,"type":"movie","orig":"hr","spoken":["hr"],"mf":[]},

@@ -937,7 +937,7 @@
   "tt1312156": {"tmdb":41544,"type":"movie","orig":"cn","spoken":["cn","en","zh"],"mf":[]},
   "tt1312160": {"tmdb":725327,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt1312162": {"tmdb":964286,"type":"movie","orig":"id","spoken":["en","id"],"mf":[]},
-  "tt1312171": {"tmdb":75006,"type":"tv","orig":"en","spoken":["en"],"mf":["cs","da","en","es","fi","fr","he","hi","hu","it","nl","pl","pt","ru","sv","uk","zh"],"eps":{"1:1":["cs","da","en","es","fi","fr","hi","hu","it","nl","pl","pt","ru","sv","uk","zh"],"2:1":["cs","en","es","fr","hi","hu","it","pl","pt","ru","uk","zh"],"3:1":["cs","en","es","fr","hi","hu","it","pl","pt","ru","uk","zh"],"4:1":["cs","en","es","fr","he","hi","hu","it","pl","pt","ru","uk"]}},
+  "tt1312171": {"tmdb":75006,"type":"tv","orig":"en","spoken":["en"],"mf":["cs","da","en","es","fi","fr","he","hi","hu","it","nl","pl","pt","ru","sv","uk","zh"],"eps":{"1:1":["cs","da","en","es","fi","fr","hi","hu","it","nl","pl","pt","ru","sv","uk","zh"],"1:10":["cs","en","es","fr","hi","hu","it","pl","pt","ru","uk","zh"],"2:1":["cs","en","es","fr","hi","hu","it","pl","pt","ru","uk","zh"],"2:10":["cs","en","es","fr","hi","hu","it","pl","pt","ru","uk","zh"],"3:1":["cs","en","es","fr","hi","hu","it","pl","pt","ru","uk","zh"],"3:10":["cs","en","es","fr","hi","hu","it","pl","pt","ru","uk","zh"],"4:1":["cs","en","es","fr","he","hi","hu","it","pl","pt","ru","uk"],"4:6":["cs","en","es","fr","he","hi","hu","it","pl","pt","ru","uk"]},"fmts":{"imdb":{"n":{"1":10,"2":10,"3":10,"4":6}}}},
   "tt1312180": {"tmdb":425248,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt1312184": {"tmdb":571238,"type":"movie","orig":"tr","spoken":[],"mf":[]},
   "tt1312187": {"tmdb":411369,"type":"movie","orig":"es","spoken":["es"],"mf":[]},
