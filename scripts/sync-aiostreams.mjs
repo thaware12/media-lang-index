@@ -1172,7 +1172,6 @@ function buildProviderStructureFromAnime(
       continue;
     }
 
-    // Fallback to Fribb season number when not covered by AniBridge
     const rawS = provKey === "tmdb" ? ent.seasonTmdb : ent.seasonTvdb;
     let bucketKey;
     if (rawS != null && rawS > 0) {
@@ -1251,7 +1250,6 @@ async function fetchAnimeStructures(
 
   for (const r of seedPool) addEntry(r);
 
-  // Expand siblings via AniBridge TVDB/TMDB showId so newly-mapped sequels are included
   if (anibridgeIndex) {
     const extraAlIds = new Set();
     for (const r of [...entries]) {
@@ -1305,7 +1303,6 @@ async function fetchAnimeStructures(
     } else if (al?.episodes > 0) {
       airedEps = al.episodes;
     } else if (al?.status === "RELEASING") {
-      // Hiatus safety net (e.g. long-running anime between arcs with null nextAiringEpisode)
       const ab = getAnibridgeEntry(ent, anibridgeIndex);
       const tuples = ab?.tvdb?.tuples || ab?.tmdb?.tuples || [];
       let maxTupleEp = 0;
@@ -1338,7 +1335,6 @@ async function fetchAnimeStructures(
     tmdbId ? String(tmdbId) : null
   );
 
-  // Kitsu cour-level / absolute-episode checkpoints
   let kitsuStruct = null;
   const kitsuEntries = airedEntries.filter((e) => e.kitsuId);
   if (kitsuEntries.length === airedEntries.length && kitsuEntries.length > 0) {
@@ -1620,9 +1616,9 @@ function collectAllLangsFromRecord(epsObj, fmtsObj) {
 /**
  * Unified season prober supporting:
  * - Full per-season crawl when seasonSpecs.length <= seasonCap (or seasonCap === 0)
- * - Binary search across Seasons 1..N when seasonSpecs.length > seasonCap:
- *     Probes Season 1 + Latest Season, then binary-searches target languages (e.g. hi, en)
- *     that pass Season 1 and fail Latest Season to find the exact last consecutive dubbed season.
+ * - Binary search across Seasons 1..N when seasonSpecs.length > seasonCap
+ * - 1 automatic retry on transient timeouts so a dropped request never zeroes out cutoffs
+ * - Suppresses empty auxiliary cut objects when 0 languages were detected across the prefix
  */
 async function probeFormatSeasons({
   formatLabel,
@@ -1642,6 +1638,7 @@ async function probeFormatSeasons({
   let reqCount = 0;
   let lastRes = null;
   let hadEmptySeason = false;
+  let anyDetectedLangs = false;
 
   const probeSpecAt = async (idx) => {
     if (probedCache.has(idx)) return probedCache.get(idx);
@@ -1654,7 +1651,7 @@ async function probeFormatSeasons({
 
     const epLangSets = [];
     let seasonStreams = 0;
-    let allEpsHaveStreams = true;
+    let hadZeroStreamEp = false;
 
     for (const epNum of epNums) {
       if (shouldStop && shouldStop()) {
@@ -1668,7 +1665,28 @@ async function probeFormatSeasons({
       const storeKey = `${spec.season}:${epNum}`;
       lastRes = await fetchSingleStream(baseUrl, "tv", streamId, timeoutMs);
 
+      // Retry once on transient timeout / 5xx before giving up on this episode
+      if (!lastRes.ok && !lastRes.rateLimit && !(shouldStop && shouldStop())) {
+        if (verbose) {
+          console.log(
+            `[AIO] ${formatLabel} ${streamId} -> transient error (status=${lastRes.status}), retrying once...`
+          );
+        }
+        await sleep(Math.max(2500, delayMs));
+        if (shouldStop && shouldStop()) {
+          return { ok: false, aborted: true, lastRes };
+        }
+        reqCount++;
+        if (onRequest) onRequest();
+        lastRes = await fetchSingleStream(baseUrl, "tv", streamId, timeoutMs);
+      }
+
       if (!lastRes.ok) {
+        if (verbose) {
+          console.log(
+            `[AIO] ${formatLabel} ${streamId} -> FAILED (status=${lastRes.status})`
+          );
+        }
         if (isPrimary || lastRes.rateLimit) {
           return {
             ok: false,
@@ -1676,21 +1694,23 @@ async function probeFormatSeasons({
             lastRes,
           };
         }
-        allEpsHaveStreams = false;
-        epLangSets.push(new Set());
+        // Auxiliary endpoint timed out after retry: skip intersecting it against a healthy sibling endpoint
         continue;
       }
 
       if (isPrimary || lastRes.streamCount > 0) {
         epsOut[storeKey] = lastRes.langs;
       }
+      if (lastRes.langs.length > 0) {
+        anyDetectedLangs = true;
+      }
       if (lastRes.streamCount > 0) {
         seasonStreams += lastRes.streamCount;
+        epLangSets.push(new Set(lastRes.langs));
       } else {
-        allEpsHaveStreams = false;
+        hadZeroStreamEp = true;
+        epLangSets.push(new Set());
       }
-
-      epLangSets.push(new Set(lastRes.langs));
 
       if (verbose) {
         console.log(
@@ -1699,9 +1719,9 @@ async function probeFormatSeasons({
       }
     }
 
-    // Strict per-season intersection across all probed endpoints of this season
+    // Strict per-season intersection across all responding endpoints of this season
     let common = new Set();
-    if (epLangSets.length > 0 && (isPrimary || allEpsHaveStreams)) {
+    if (epLangSets.length > 0 && (isPrimary || !hadZeroStreamEp)) {
       common = new Set(epLangSets[0]);
       for (let i = 1; i < epLangSets.length && common.size > 0; i++) {
         for (const l of [...common]) {
@@ -1721,7 +1741,14 @@ async function probeFormatSeasons({
   };
 
   if (!Array.isArray(seasonSpecs) || seasonSpecs.length === 0) {
-    return { ok: true, eps: {}, cut: null, hadEmptySeason: false, lastRes };
+    return {
+      ok: true,
+      eps: {},
+      cut: null,
+      anyDetectedLangs: false,
+      hadEmptySeason: false,
+      lastRes,
+    };
   }
 
   const useBinarySearch = seasonCap > 0 && seasonSpecs.length > seasonCap;
@@ -1736,6 +1763,7 @@ async function probeFormatSeasons({
           rateLimited: Boolean(r.rateLimited),
           eps: sortEpisodeMap(epsOut),
           cut: null,
+          anyDetectedLangs,
           hadEmptySeason,
           lastRes: r.lastRes || lastRes,
         };
@@ -1753,6 +1781,7 @@ async function probeFormatSeasons({
       ok: true,
       eps: sortEpisodeMap(epsOut),
       cut: null,
+      anyDetectedLangs,
       hadEmptySeason,
       lastRes,
     };
@@ -1773,17 +1802,18 @@ async function probeFormatSeasons({
       rateLimited: Boolean(firstRes.rateLimited),
       eps: sortEpisodeMap(epsOut),
       cut: null,
+      anyDetectedLangs,
       hadEmptySeason,
       lastRes: firstRes.lastRes || lastRes,
     };
   }
 
-  // If auxiliary prefix returned 0 streams on Season 1, don't waste probes
   if (!isPrimary && firstRes.streamCount === 0) {
     return {
       ok: true,
       eps: sortEpisodeMap(epsOut),
       cut: null,
+      anyDetectedLangs,
       hadEmptySeason: true,
       lastRes,
     };
@@ -1796,8 +1826,26 @@ async function probeFormatSeasons({
       rateLimited: Boolean(lastSeasonRes.rateLimited),
       eps: sortEpisodeMap(epsOut),
       cut: null,
+      anyDetectedLangs,
       hadEmptySeason,
       lastRes: lastSeasonRes.lastRes || lastRes,
+    };
+  }
+
+  // Skip saving bogus all-zero cut when an auxiliary prefix returned zero tagged languages
+  if (!isPrimary && !anyDetectedLangs) {
+    if (verbose) {
+      console.log(
+        `[AIO] ${formatLabel} returned 0 tagged languages -> skipping empty cut`
+      );
+    }
+    return {
+      ok: true,
+      eps: sortEpisodeMap(epsOut),
+      cut: null,
+      anyDetectedLangs: false,
+      hadEmptySeason,
+      lastRes,
     };
   }
 
@@ -1826,6 +1874,7 @@ async function probeFormatSeasons({
           rateLimited: Boolean(midRes.rateLimited),
           eps: sortEpisodeMap(epsOut),
           cut: null,
+          anyDetectedLangs,
           hadEmptySeason,
           lastRes: midRes.lastRes || lastRes,
         };
@@ -1839,7 +1888,6 @@ async function probeFormatSeasons({
     cut[lang] = seasonSpecs[lo].season;
   }
 
-  // Verify tentative full languages against any middle seasons probed above
   for (const lang of tentativeFull) {
     let earliestFailIdx = -1;
     for (const [idx, resObj] of probedCache.entries()) {
@@ -1861,6 +1909,7 @@ async function probeFormatSeasons({
             rateLimited: Boolean(midRes.rateLimited),
             eps: sortEpisodeMap(epsOut),
             cut: null,
+            anyDetectedLangs,
             hadEmptySeason,
             lastRes: midRes.lastRes || lastRes,
           };
@@ -1880,6 +1929,7 @@ async function probeFormatSeasons({
     ok: true,
     eps: sortEpisodeMap(epsOut),
     cut,
+    anyDetectedLangs,
     hadEmptySeason,
     lastRes,
   };
@@ -1950,7 +2000,6 @@ async function probeAllFormatsForSeries({
     lastRes = primaryRes.lastRes;
   }
 
-  // Build multi-format structures (only in all-seasons mode)
   const fmts = {};
   if (useAllSeasons) {
     if (Object.keys(imdbCounts).length > 0 || imdbCut) {
@@ -1961,7 +2010,6 @@ async function probeAllFormatsForSeries({
 
     const fallbackTotalEps = sumCountsObject(imdbCounts);
 
-    // Fetch TMDB API + Anime (AniBridge + Fribb + AniList) in parallel
     const [tmdbMeta, animeStructs] = await Promise.all([
       fetchTmdbSeriesMeta(item.tmdb),
       fetchAnimeStructures(
@@ -1973,7 +2021,7 @@ async function probeAllFormatsForSeries({
       ),
     ]);
 
-    // 1) TMDB format (prefer live TMDB API; fall back to AniBridge TMDB for anime if TMDB key absent)
+    // 1) TMDB format
     const effectiveTmdb = tmdbMeta || animeStructs?.tmdb || null;
     if (effectiveTmdb && Object.keys(effectiveTmdb.counts).length > 0) {
       const tmdbCounts = sortCountsObject(effectiveTmdb.counts);
@@ -1998,13 +2046,17 @@ async function probeAllFormatsForSeries({
           if (!aux.ok && aux.rateLimited) {
             return { skip: false, itemOk: false, lastRes: aux.lastRes };
           }
-          if (Object.keys(aux.eps).length > 0) fmts.tmdb.eps = aux.eps;
-          if (aux.cut && Object.keys(aux.cut).length > 0) fmts.tmdb.cut = aux.cut;
+          if (aux.anyDetectedLangs && Object.keys(aux.eps).length > 0) {
+            fmts.tmdb.eps = aux.eps;
+          }
+          if (aux.cut && Object.keys(aux.cut).length > 0) {
+            fmts.tmdb.cut = aux.cut;
+          }
         }
       }
     }
 
-    // 2) TVDB format (Anime via AniBridge+Fribb; non-anime via optional TVDB v4 API if TVDB_API_KEY set)
+    // 2) TVDB format
     let effectiveTvdb = animeStructs?.tvdb || null;
     if (!effectiveTvdb && tmdbMeta?.tvdbId) {
       effectiveTvdb = await fetchTvdbV4SeriesMeta(tmdbMeta.tvdbId);
@@ -2019,7 +2071,6 @@ async function probeAllFormatsForSeries({
         ? Object.keys(effectiveTmdb.counts).length
         : 0;
 
-      // Guard ONLY legacy Fribb-fallback continuous collapses (never blocks AniBridge or TVDB v4)
       const isCollapsedFribbFallback =
         !effectiveTvdb.usedAnibridge &&
         effectiveTvdb.source !== "tvdb-v4" &&
@@ -2055,13 +2106,17 @@ async function probeAllFormatsForSeries({
           if (!aux.ok && aux.rateLimited) {
             return { skip: false, itemOk: false, lastRes: aux.lastRes };
           }
-          if (Object.keys(aux.eps).length > 0) fmts.tvdb.eps = aux.eps;
-          if (aux.cut && Object.keys(aux.cut).length > 0) fmts.tvdb.cut = aux.cut;
+          if (aux.anyDetectedLangs && Object.keys(aux.eps).length > 0) {
+            fmts.tvdb.eps = aux.eps;
+          }
+          if (aux.cut && Object.keys(aux.cut).length > 0) {
+            fmts.tvdb.cut = aux.cut;
+          }
         }
       }
     }
 
-    // 3) Kitsu format (cour-level / absolute-episode checkpoints for anime)
+    // 3) Kitsu format
     if (
       animeStructs?.kitsu &&
       Object.keys(animeStructs.kitsu.counts).length > 0
@@ -2091,7 +2146,9 @@ async function probeAllFormatsForSeries({
           return { skip: false, itemOk: false, lastRes: aux.lastRes };
         }
         const kObj = { n: kitsuCounts };
-        if (Object.keys(aux.eps).length > 0) kObj.eps = aux.eps;
+        if (aux.anyDetectedLangs && Object.keys(aux.eps).length > 0) {
+          kObj.eps = aux.eps;
+        }
         if (aux.cut && Object.keys(aux.cut).length > 0) kObj.cut = aux.cut;
         if (kObj.eps || kObj.cut || differsFromImdb) {
           fmts.kitsu = kObj;
