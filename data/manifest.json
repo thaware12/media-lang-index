@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-20T17:13:10.497Z",
+  "updatedAt": "2026-12-20T19:07:17.096Z",
   "sharding": {
     "tmdbShardSize": 10000,
     "imdbShardSize": 100000
@@ -197,7 +197,7 @@
   "mediafusionLanguages": {
     "ar": 2424,
     "as": 1,
-    "bg": 1382,
+    "bg": 1383,
     "bn": 1822,
     "ca": 8,
     "cs": 4623,
