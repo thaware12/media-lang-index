@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       imdb_id:
-        description: "Test 1 IMDb ID e.g. tt0903747 (leave blank for batch)"
+        description: "Test 1 IMDb ID e.g. tt0388629 (leave blank for batch)"
         type: string
         default: ""
       media_type:
@@ -15,11 +15,11 @@ on:
           - tv
           - movie
       all_seasons:
-        description: "Probe E1 of every aired season (over season_cap -> latest season only)"
+        description: "Probe first+last of every aired season (over season_cap -> binary search)"
         type: boolean
         default: true
       season_cap:
-        description: "Check all seasons up to N; over N checks latest season only (0 = unlimited)"
+        description: "Check all seasons up to N; over N binary-searches exact dub cutoff (0 = unlimited)"
         type: string
         default: "20"
       skip_serials:
@@ -93,6 +93,9 @@ jobs:
       - name: Run AIOStreams language crawler
         env:
           AIOSTREAMS_MANIFEST_URL: ${{ secrets.AIOSTREAMS_MANIFEST_URL }}
+          TMDB_ACCESS_TOKEN: ${{ secrets.TMDB_ACCESS_TOKEN }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          TVDB_API_KEY: ${{ secrets.TVDB_API_KEY }}
           IMDB_ID: ${{ inputs.imdb_id }}
           MEDIA_TYPE: ${{ inputs.media_type }}
           ALL_SEASONS: ${{ inputs.all_seasons }}
