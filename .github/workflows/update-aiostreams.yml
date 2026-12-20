@@ -131,6 +131,8 @@ jobs:
         if: steps.decide.outputs.should_run == 'true'
         env:
           AIOSTREAMS_MANIFEST_URL: ${{ secrets.AIOSTREAMS_MANIFEST_URL }}
+          TMDB_ACCESS_TOKEN: ${{ secrets.TMDB_ACCESS_TOKEN }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: >
           node scripts/sync-aiostreams.mjs
           --mode=update
