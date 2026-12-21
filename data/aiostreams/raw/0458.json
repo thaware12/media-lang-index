@@ -1,4 +1,4 @@
 {
-  "tt45831796": {"type":"tv","langs":["en","ja"],"eps":{"1:1":["en","ja"]}},
+  "tt45831796": {"type":"tv","langs":["en","fi","ja","zh"],"eps":{"1:1":["en","fi","ja","zh"],"1:8":["en","fi","ja","zh"]},"fmts":{"imdb":{"n":{"1":8}},"tmdb":{"same":"imdb"}}},
   "tt45862036": {"type":"movie","langs":["en","fr","pl","pt","ru"]}
 }
