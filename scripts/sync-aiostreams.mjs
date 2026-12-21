@@ -123,8 +123,8 @@ const SKIP_SERIES_GENRES = new Set([
 
 const VALID_ISO_CODES = new Set(Object.values(LANG_TOKEN_TO_ISO));
 const anilistEpCache = new Map();
-let tvdbBearerToken = null;
-let tvdbAuthAttempted = false;
+const tvdbRemoteIdCache = new Map();
+let tvdbTokenState = { token: null, attempted: false, pending: null };
 
 function parseBool(val, fallback = false) {
   if (val === undefined || val === null || val === "") return fallback;
@@ -368,6 +368,8 @@ function groupExplicitProbes(probes) {
     .map(([season, eps]) => ({
       season,
       rawSeason: season,
+      firstEp: eps[0],
+      lastEp: eps[eps.length - 1],
       explicitEps: eps.sort((a, b) => a - b),
     }));
 }
@@ -387,6 +389,32 @@ function parseBinarySearchLangs(args, cfg) {
     )
   );
   return clean.length > 0 ? clean : DEFAULT_BINARY_SEARCH_LANGS;
+}
+
+// --- Absolute Episode Index Helpers (Cross-Format Episode Translation) ---
+
+function attachAbsOffsets(seasonSpecs) {
+  let cursor = 0;
+  return (seasonSpecs || []).map((spec) => {
+    const count = Math.max(1, Number(spec.lastEp || 1));
+    const absStart = cursor + 1;
+    const absEnd = cursor + count;
+    cursor += count;
+    return { ...spec, absStart, absEnd };
+  });
+}
+
+function mapAbsToStreamId(specsWithAbs, absEp) {
+  if (!Array.isArray(specsWithAbs) || !Number.isInteger(absEp) || absEp < 1) {
+    return null;
+  }
+  for (const spec of specsWithAbs) {
+    if (absEp >= spec.absStart && absEp <= spec.absEnd) {
+      const localEp = absEp - spec.absStart + 1;
+      return spec.makeStreamId ? spec.makeStreamId(localEp) : null;
+    }
+  }
+  return null;
 }
 
 // --- AniBridge Exact TVDB + TMDB Anime Mappings ($0, No API Key) ---
@@ -697,7 +725,15 @@ async function fetchSeriesMetaAndProbes(imdbId, skipSerials = true) {
     skip: false,
     noAiredEpisodes: false,
     counts: {},
-    seasonSpecs: [{ season: 1, rawSeason: 1, firstEp: 1, lastEp: 1 }],
+    seasonSpecs: [
+      {
+        season: 1,
+        rawSeason: 1,
+        firstEp: 1,
+        lastEp: 1,
+        makeStreamId: (e) => `${imdbId}:1:${e}`,
+      },
+    ],
   };
 
   try {
@@ -787,13 +823,19 @@ async function fetchSeriesMetaAndProbes(imdbId, skipSerials = true) {
       const firstEp = seasonFirstEp.get(s);
       const lastEp = seasonLastEp.get(s);
       counts[String(s)] = lastEp;
-      seasonSpecs.push({ season: s, rawSeason: s, firstEp, lastEp });
+      seasonSpecs.push({
+        season: s,
+        rawSeason: s,
+        firstEp,
+        lastEp,
+        makeStreamId: (e) => `${imdbId}:${s}:${e}`,
+      });
     }
 
     return {
       skip: false,
       noAiredEpisodes: false,
-      counts,
+      counts: sortCountsObject(counts),
       seasonSpecs,
     };
   } catch {
@@ -867,31 +909,83 @@ async function fetchTmdbSeriesMeta(tmdbId) {
   }
 }
 
-// --- Optional Free TheTVDB v4 API Support (only active if TVDB_API_KEY secret is set) ---
+// --- Format 3: Official TheTVDB v4 API (activates automatically when TVDB_API_KEY is set) ---
 
 async function getTvdbV4Token() {
-  if (tvdbBearerToken) return tvdbBearerToken;
-  if (tvdbAuthAttempted) return null;
-  tvdbAuthAttempted = true;
+  if (tvdbTokenState.token) return tvdbTokenState.token;
+  if (tvdbTokenState.attempted && !tvdbTokenState.pending) return null;
 
   const apiKey = (process.env.TVDB_API_KEY || "").trim();
-  if (!apiKey) return null;
+  if (!apiKey) {
+    tvdbTokenState.attempted = true;
+    return null;
+  }
+
+  if (!tvdbTokenState.pending) {
+    tvdbTokenState.pending = (async () => {
+      try {
+        const body = { apikey: apiKey };
+        const pin = (process.env.TVDB_PIN || "").trim();
+        if (pin) body.pin = pin;
+
+        const res = await fetch("https://api4.thetvdb.com/v4/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(body),
+          signal: AbortSignal.timeout(10000),
+        });
+        if (!res.ok) {
+          console.warn(`[AIO] TVDB v4 login failed: HTTP ${res.status}`);
+          return null;
+        }
+        const json = await res.json();
+        const tok = json?.data?.token || null;
+        if (tok) tvdbTokenState.token = tok;
+        return tok;
+      } catch (err) {
+        console.warn(`[AIO] TVDB v4 login warning: ${err.message}`);
+        return null;
+      } finally {
+        tvdbTokenState.attempted = true;
+        tvdbTokenState.pending = null;
+      }
+    })();
+  }
+
+  return tvdbTokenState.pending;
+}
+
+async function findTvdbIdByImdb(imdbId) {
+  if (!imdbId) return null;
+  if (tvdbRemoteIdCache.has(imdbId)) return tvdbRemoteIdCache.get(imdbId);
+
+  const token = await getTvdbV4Token();
+  if (!token) return null;
 
   try {
-    const body = { apikey: apiKey };
-    const pin = (process.env.TVDB_PIN || "").trim();
-    if (pin) body.pin = pin;
-
-    const res = await fetch("https://api4.thetvdb.com/v4/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!res.ok) return null;
+    const res = await fetch(
+      `https://api4.thetvdb.com/v4/search/remoteid/${encodeURIComponent(imdbId)}`,
+      {
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        signal: AbortSignal.timeout(8000),
+      }
+    );
+    if (!res.ok) {
+      tvdbRemoteIdCache.set(imdbId, null);
+      return null;
+    }
     const json = await res.json();
-    tvdbBearerToken = json?.data?.token || null;
-    return tvdbBearerToken;
+    const list = Array.isArray(json?.data) ? json.data : [];
+    const hit = list.find((item) => item?.series?.id);
+    const id = hit?.series?.id ? String(hit.series.id) : null;
+    tvdbRemoteIdCache.set(imdbId, id);
+    return id;
   } catch {
     return null;
   }
@@ -902,11 +996,9 @@ async function fetchTvdbV4SeriesMeta(tvdbId) {
   const token = await getTvdbV4Token();
   if (!token) return null;
 
-  const nowMs = Date.now();
-  const seasonMaxEp = new Map();
-
+  const allEpisodes = [];
   try {
-    for (let page = 0; page < 10; page++) {
+    for (let page = 0; page < 15; page++) {
       const res = await fetch(
         `https://api4.thetvdb.com/v4/series/${encodeURIComponent(
           tvdbId
@@ -925,34 +1017,51 @@ async function fetchTvdbV4SeriesMeta(tvdbId) {
         ? json.data.episodes
         : [];
       if (episodes.length === 0) break;
-
-      for (const ep of episodes) {
-        const s = Number(ep?.seasonNumber);
-        const e = Number(ep?.number);
-        if (!Number.isInteger(s) || s < 1 || !Number.isInteger(e) || e < 1) {
-          continue;
-        }
-        if (ep.aired) {
-          const ms = Date.parse(ep.aired);
-          if (Number.isFinite(ms) && ms > nowMs) continue;
-        }
-        const prev = seasonMaxEp.get(s) || 0;
-        if (e > prev) seasonMaxEp.set(s, e);
-      }
-
+      allEpisodes.push(...episodes);
       if (!json?.links?.next) break;
     }
 
-    if (seasonMaxEp.size === 0) return null;
+    if (allEpisodes.length === 0) return null;
 
-    const rawSeasons = [...seasonMaxEp.keys()].sort((a, b) => a - b);
+    const nowMs = Date.now();
+    let hasAnyValidDate = false;
+    for (const ep of allEpisodes) {
+      if (ep?.aired && Number.isFinite(Date.parse(ep.aired))) {
+        hasAnyValidDate = true;
+        break;
+      }
+    }
+
+    const seasonFirstEp = new Map();
+    const seasonLastEp = new Map();
+
+    for (const ep of allEpisodes) {
+      const s = Number(ep?.seasonNumber);
+      const e = Number(ep?.number);
+      if (!Number.isInteger(s) || s < 1 || !Number.isInteger(e) || e < 1) {
+        continue;
+      }
+      if (hasAnyValidDate) {
+        const ms = ep?.aired ? Date.parse(ep.aired) : NaN;
+        if (!Number.isFinite(ms) || ms > nowMs) continue;
+      }
+      const prevFirst = seasonFirstEp.get(s);
+      if (prevFirst == null || e < prevFirst) seasonFirstEp.set(s, e);
+      const prevLast = seasonLastEp.get(s);
+      if (prevLast == null || e > prevLast) seasonLastEp.set(s, e);
+    }
+
+    if (seasonFirstEp.size === 0) return null;
+
+    const rawSeasons = [...seasonFirstEp.keys()].sort((a, b) => a - b);
     const hasYearSeasons = rawSeasons.some((s) => s >= 1900);
     let seq = 1;
 
     const counts = {};
     const seasonSpecs = [];
     for (const rawS of rawSeasons) {
-      const lastEp = seasonMaxEp.get(rawS);
+      const firstEp = seasonFirstEp.get(rawS);
+      const lastEp = seasonLastEp.get(rawS);
       let normS = rawS;
       if (hasYearSeasons) {
         if (rawS < 1900) {
@@ -966,13 +1075,14 @@ async function fetchTvdbV4SeriesMeta(tvdbId) {
       seasonSpecs.push({
         season: normS,
         rawSeason: rawS,
-        firstEp: 1,
+        firstEp,
         lastEp,
         makeStreamId: (e) => `tvdb:${tvdbId}:${rawS}:${e}`,
       });
     }
 
     return {
+      showId: String(tvdbId),
       counts: sortCountsObject(counts),
       seasonSpecs,
       source: "tvdb-v4",
@@ -982,7 +1092,7 @@ async function fetchTvdbV4SeriesMeta(tvdbId) {
   }
 }
 
-// --- Format 3 & 4: Exact TVDB + TMDB + Kitsu for Anime (AniBridge + Fribb + AniList, $0) ---
+// --- Anime Mapping Structures (AniBridge + Fribb + AniList) ---
 
 async function loadFribbAnimeIndex() {
   const byImdb = new Map();
@@ -1220,6 +1330,7 @@ function buildProviderStructureFromAnime(
     counts: sortCountsObject(counts),
     seasonSpecs,
     usedAnibridge,
+    source: usedAnibridge ? "anibridge" : "fribb",
   };
 }
 
@@ -1337,7 +1448,7 @@ async function fetchAnimeStructures(
 
   let kitsuStruct = null;
   const kitsuEntries = airedEntries.filter((e) => e.kitsuId);
-  if (kitsuEntries.length === airedEntries.length && kitsuEntries.length > 0) {
+  if (kitsuEntries.length > 0) {
     const counts = {};
     const seasonSpecs = [];
     for (let i = 0; i < kitsuEntries.length; i++) {
@@ -1355,10 +1466,17 @@ async function fetchAnimeStructures(
     kitsuStruct = {
       counts: sortCountsObject(counts),
       seasonSpecs,
+      fullCoverage: kitsuEntries.length === airedEntries.length,
     };
   }
 
-  return { tvdb: tvdbStruct, tmdb: tmdbStruct, kitsu: kitsuStruct };
+  return {
+    isAnime: true,
+    tvdbId: tvdbStruct?.showId || fallbackTvdbId || null,
+    tvdb: tvdbStruct,
+    tmdb: tmdbStruct,
+    kitsu: kitsuStruct,
+  };
 }
 
 async function loadTmdbPopularityMap(type) {
@@ -1537,6 +1655,119 @@ async function fetchSingleStream(baseUrl, mediaType, streamId, timeoutMs) {
   }
 }
 
+/**
+ * Queries ordered stream ID candidates with 1 transient retry per candidate.
+ * Stops immediately as soon as a candidate returns streams with detected audio languages;
+ * falls back to the next allowed ID only when 0 streams or 0 language tags are found.
+ */
+async function probeStreamCandidates({
+  candidates,
+  mediaType,
+  baseUrl,
+  timeoutMs,
+  delayMs,
+  shouldStop,
+  onRequest,
+  hasPriorRequest,
+  logContext = "",
+  verbose = false,
+}) {
+  let bestOk = null;
+  let lastRes = null;
+  let reqCount = 0;
+
+  for (let i = 0; i < candidates.length; i++) {
+    const cand = candidates[i];
+    if (!cand?.streamId) continue;
+
+    if (shouldStop && shouldStop()) {
+      return { ok: false, aborted: true, reqCount, lastRes };
+    }
+    if ((hasPriorRequest || reqCount > 0) && delayMs > 0) {
+      await sleep(delayMs);
+    }
+    reqCount++;
+    if (onRequest) onRequest();
+
+    let res = await fetchSingleStream(baseUrl, mediaType, cand.streamId, timeoutMs);
+
+    // Retry once on transient timeout / 5xx before falling back
+    if (!res.ok && !res.rateLimit && !(shouldStop && shouldStop())) {
+      if (verbose) {
+        console.log(
+          `[AIO] ${logContext}${cand.label} ${cand.streamId} -> transient error (status=${res.status}), retrying once...`
+        );
+      }
+      await sleep(Math.max(2500, delayMs));
+      if (shouldStop && shouldStop()) {
+        return { ok: false, aborted: true, reqCount, lastRes: res };
+      }
+      reqCount++;
+      if (onRequest) onRequest();
+      res = await fetchSingleStream(baseUrl, mediaType, cand.streamId, timeoutMs);
+    }
+
+    lastRes = res;
+
+    if (res.rateLimit) {
+      return { ok: false, rateLimited: true, reqCount, lastRes: res };
+    }
+
+    if (!res.ok) {
+      if (verbose) {
+        console.log(
+          `[AIO] ${logContext}${cand.label} ${cand.streamId} -> FAILED (status=${res.status})${
+            i + 1 < candidates.length ? ", trying fallback..." : ""
+          }`
+        );
+      }
+      continue;
+    }
+
+    const isFallback = i > 0;
+    if (verbose) {
+      console.log(
+        `[AIO] ${logContext}${isFallback ? "fallback:" : ""}${cand.label} ${
+          cand.streamId
+        } -> (streams=${res.streamCount}) [${res.langs.join(", ")}]`
+      );
+    }
+
+    if (res.streamCount > 0 && res.langs.length > 0) {
+      return {
+        ok: true,
+        langs: res.langs,
+        streamCount: res.streamCount,
+        usedPrefix: cand.label,
+        reqCount,
+        lastRes: res,
+      };
+    }
+
+    if (!bestOk || res.streamCount > bestOk.streamCount) {
+      bestOk = {
+        ok: true,
+        langs: res.langs,
+        streamCount: res.streamCount,
+        usedPrefix: cand.label,
+        reqCount,
+        lastRes: res,
+      };
+    }
+  }
+
+  if (bestOk) {
+    return { ...bestOk, reqCount, lastRes };
+  }
+
+  return {
+    ok: false,
+    rateLimited: Boolean(lastRes?.rateLimit),
+    reqCount,
+    lastRes,
+  };
+}
+
 function parseExplicitEpisodeSpecs(args, cfg) {
   if (args.episodes) {
     return String(args.episodes)
@@ -1614,16 +1845,14 @@ function collectAllLangsFromRecord(epsObj, fmtsObj) {
 }
 
 /**
- * Unified season prober supporting:
+ * Unified season prober with true per-episode fallback & binary search:
  * - Full per-season crawl when seasonSpecs.length <= seasonCap (or seasonCap === 0)
  * - Binary search across Seasons 1..N when seasonSpecs.length > seasonCap
- * - 1 automatic retry on transient timeouts so a dropped request never zeroes out cutoffs
- * - Suppresses empty auxiliary cut objects when 0 languages were detected across the prefix
  */
-async function probeFormatSeasons({
+async function probeSeasonSpecsWithFallback({
   formatLabel,
   seasonSpecs,
-  isPrimary,
+  getCandidatesForEp,
   seasonCap,
   binarySearchLangs,
   baseUrl,
@@ -1635,9 +1864,8 @@ async function probeFormatSeasons({
 }) {
   const epsOut = {};
   const probedCache = new Map();
-  let reqCount = 0;
+  let totalReqs = 0;
   let lastRes = null;
-  let hadEmptySeason = false;
   let anyDetectedLangs = false;
 
   const probeSpecAt = async (idx) => {
@@ -1651,77 +1879,47 @@ async function probeFormatSeasons({
 
     const epLangSets = [];
     let seasonStreams = 0;
-    let hadZeroStreamEp = false;
 
     for (const epNum of epNums) {
-      if (shouldStop && shouldStop()) {
-        return { ok: false, aborted: true, lastRes };
-      }
-      if ((reqCount > 0 || !isPrimary) && delayMs > 0) await sleep(delayMs);
-      reqCount++;
-      if (onRequest) onRequest();
-
-      const streamId = spec.makeStreamId(epNum);
-      const storeKey = `${spec.season}:${epNum}`;
-      lastRes = await fetchSingleStream(baseUrl, "tv", streamId, timeoutMs);
-
-      // Retry once on transient timeout / 5xx before giving up on this episode
-      if (!lastRes.ok && !lastRes.rateLimit && !(shouldStop && shouldStop())) {
-        if (verbose) {
-          console.log(
-            `[AIO] ${formatLabel} ${streamId} -> transient error (status=${lastRes.status}), retrying once...`
-          );
-        }
-        await sleep(Math.max(2500, delayMs));
-        if (shouldStop && shouldStop()) {
-          return { ok: false, aborted: true, lastRes };
-        }
-        reqCount++;
-        if (onRequest) onRequest();
-        lastRes = await fetchSingleStream(baseUrl, "tv", streamId, timeoutMs);
-      }
-
-      if (!lastRes.ok) {
-        if (verbose) {
-          console.log(
-            `[AIO] ${formatLabel} ${streamId} -> FAILED (status=${lastRes.status})`
-          );
-        }
-        if (isPrimary || lastRes.rateLimit) {
-          return {
-            ok: false,
-            rateLimited: Boolean(lastRes.rateLimit),
-            lastRes,
-          };
-        }
-        // Auxiliary endpoint timed out after retry: skip intersecting it against a healthy sibling endpoint
+      const candidates = getCandidatesForEp(spec, epNum);
+      if (!candidates || candidates.length === 0) {
+        epLangSets.push(new Set());
         continue;
       }
 
-      if (isPrimary || lastRes.streamCount > 0) {
-        epsOut[storeKey] = lastRes.langs;
-      }
-      if (lastRes.langs.length > 0) {
-        anyDetectedLangs = true;
-      }
-      if (lastRes.streamCount > 0) {
-        seasonStreams += lastRes.streamCount;
-        epLangSets.push(new Set(lastRes.langs));
-      } else {
-        hadZeroStreamEp = true;
-        epLangSets.push(new Set());
+      const storeKey = `${spec.season}:${epNum}`;
+      const epRes = await probeStreamCandidates({
+        candidates,
+        mediaType: "tv",
+        baseUrl,
+        timeoutMs,
+        delayMs,
+        shouldStop,
+        onRequest,
+        hasPriorRequest: totalReqs > 0,
+        logContext: `${formatLabel} key=${storeKey} `,
+        verbose,
+      });
+
+      totalReqs += epRes.reqCount || 0;
+      if (epRes.lastRes) lastRes = epRes.lastRes;
+
+      if (!epRes.ok) {
+        return {
+          ok: false,
+          rateLimited: Boolean(epRes.rateLimited),
+          lastRes: epRes.lastRes || lastRes,
+        };
       }
 
-      if (verbose) {
-        console.log(
-          `[AIO] ${formatLabel} ${streamId} -> key=${storeKey} (streams=${lastRes.streamCount}) [${lastRes.langs.join(", ")}]`
-        );
-      }
+      epsOut[storeKey] = epRes.langs;
+      if (epRes.langs.length > 0) anyDetectedLangs = true;
+      seasonStreams += epRes.streamCount;
+      epLangSets.push(new Set(epRes.langs));
     }
 
-    // Strict per-season intersection across all responding endpoints of this season
     let common = new Set();
-    if (epLangSets.length > 0 && (isPrimary || !hadZeroStreamEp)) {
+    if (epLangSets.length > 0) {
       common = new Set(epLangSets[0]);
       for (let i = 1; i < epLangSets.length && common.size > 0; i++) {
         for (const l of [...common]) {
@@ -1746,7 +1944,6 @@ async function probeFormatSeasons({
       eps: {},
       cut: null,
       anyDetectedLangs: false,
-      hadEmptySeason: false,
       lastRes,
     };
   }
@@ -1764,15 +1961,12 @@ async function probeFormatSeasons({
           eps: sortEpisodeMap(epsOut),
           cut: null,
           anyDetectedLangs,
-          hadEmptySeason,
           lastRes: r.lastRes || lastRes,
         };
       }
       if (r.streamCount === 0) {
-        hadEmptySeason = true;
         consecutiveEmpty++;
-        if (!isPrimary && i === 0) break;
-        if (isPrimary && consecutiveEmpty >= 2) break;
+        if (consecutiveEmpty >= 2) break;
       } else {
         consecutiveEmpty = 0;
       }
@@ -1782,7 +1976,6 @@ async function probeFormatSeasons({
       eps: sortEpisodeMap(epsOut),
       cut: null,
       anyDetectedLangs,
-      hadEmptySeason,
       lastRes,
     };
   }
@@ -1803,19 +1996,7 @@ async function probeFormatSeasons({
       eps: sortEpisodeMap(epsOut),
       cut: null,
       anyDetectedLangs,
-      hadEmptySeason,
       lastRes: firstRes.lastRes || lastRes,
-    };
-  }
-
-  if (!isPrimary && firstRes.streamCount === 0) {
-    return {
-      ok: true,
-      eps: sortEpisodeMap(epsOut),
-      cut: null,
-      anyDetectedLangs,
-      hadEmptySeason: true,
-      lastRes,
     };
   }
 
@@ -1827,13 +2008,11 @@ async function probeFormatSeasons({
       eps: sortEpisodeMap(epsOut),
       cut: null,
       anyDetectedLangs,
-      hadEmptySeason,
       lastRes: lastSeasonRes.lastRes || lastRes,
     };
   }
 
-  // Skip saving bogus all-zero cut when an auxiliary prefix returned zero tagged languages
-  if (!isPrimary && !anyDetectedLangs) {
+  if (!anyDetectedLangs) {
     if (verbose) {
       console.log(
         `[AIO] ${formatLabel} returned 0 tagged languages -> skipping empty cut`
@@ -1844,7 +2023,6 @@ async function probeFormatSeasons({
       eps: sortEpisodeMap(epsOut),
       cut: null,
       anyDetectedLangs: false,
-      hadEmptySeason,
       lastRes,
     };
   }
@@ -1875,7 +2053,6 @@ async function probeFormatSeasons({
           eps: sortEpisodeMap(epsOut),
           cut: null,
           anyDetectedLangs,
-          hadEmptySeason,
           lastRes: midRes.lastRes || lastRes,
         };
       }
@@ -1910,7 +2087,6 @@ async function probeFormatSeasons({
             eps: sortEpisodeMap(epsOut),
             cut: null,
             anyDetectedLangs,
-            hadEmptySeason,
             lastRes: midRes.lastRes || lastRes,
           };
         }
@@ -1930,12 +2106,17 @@ async function probeFormatSeasons({
     eps: sortEpisodeMap(epsOut),
     cut,
     anyDetectedLangs,
-    hadEmptySeason,
     lastRes,
   };
 }
 
-async function probeAllFormatsForSeries({
+/**
+ * Per-Type Clean Probe Orchestrator:
+ * - Anime:  TVDB primary -> Kitsu fallback (IMDb excluded when TVDB/Kitsu exist)
+ * - Series: TVDB primary -> IMDb fallback -> TMDB fallback (Kitsu excluded)
+ * Saves official counts (`n`) across all available orderings without re-probing 4x.
+ */
+async function probeSeriesSmart({
   item,
   baseUrl,
   supportedPrefixes,
@@ -1952,222 +2133,324 @@ async function probeAllFormatsForSeries({
   onRequest,
   verbose = false,
 }) {
-  let imdbCounts = {};
-  let imdbSpecs = explicitGroups.map((g) => ({
-    ...g,
-    makeStreamId: (e) => `${item.imdbId}:${g.season}:${e}`,
-  }));
-  let noAiredEpisodes = false;
+  // 1. Gather official metadata structures in parallel
+  const [imdbMeta, tmdbMeta] = await Promise.all([
+    useAllSeasons
+      ? fetchSeriesMetaAndProbes(item.imdbId, skipSerials)
+      : Promise.resolve({
+          skip: false,
+          noAiredEpisodes: false,
+          counts: {},
+          seasonSpecs: explicitGroups.map((g) => ({
+            ...g,
+            makeStreamId: (e) => `${item.imdbId}:${g.season}:${e}`,
+          })),
+        }),
+    useAllSeasons ? fetchTmdbSeriesMeta(item.tmdb) : Promise.resolve(null),
+  ]);
+
+  if (imdbMeta.skip) {
+    return { skip: true, reason: imdbMeta.reason };
+  }
+
+  const fallbackTotalEps = sumCountsObject(imdbMeta.counts);
+  const animeStructs = await fetchAnimeStructures(
+    item.imdbId,
+    item.tmdb,
+    fribbIndex,
+    anibridgeIndex,
+    fallbackTotalEps
+  );
+  const isAnime = Boolean(animeStructs?.isAnime);
+
+  // Resolve official TVDB ID (Anime mapping -> TMDB external_ids -> TVDB v4 remoteid search)
+  let tvdbId = animeStructs?.tvdbId || tmdbMeta?.tvdbId || null;
+  if (!tvdbId && (process.env.TVDB_API_KEY || "").trim()) {
+    tvdbId = await findTvdbIdByImdb(item.imdbId);
+  }
+
+  // Prefer official TVDB v4 API season/episode list whenever TVDB_API_KEY is available
+  let officialTvdb = null;
+  if (useAllSeasons && tvdbId && (process.env.TVDB_API_KEY || "").trim()) {
+    officialTvdb = await fetchTvdbV4SeriesMeta(tvdbId);
+  }
+
+  const effectiveTvdb = officialTvdb || animeStructs?.tvdb || null;
+  const effectiveTmdb = tmdbMeta || animeStructs?.tmdb || null;
+  const effectiveKitsu = isAnime ? animeStructs?.kitsu || null : null;
+
+  // Guard legacy Fribb-only collapse if neither TVDB v4 nor AniBridge mapped this anime
+  let usableTvdb = effectiveTvdb;
+  if (usableTvdb && usableTvdb.source === "fribb") {
+    const tvdbSeasonCount = Object.keys(usableTvdb.counts || {}).length;
+    const maxTvdbEps = Math.max(0, ...Object.values(usableTvdb.counts || {}));
+    const imdbSeasonCount = Object.keys(imdbMeta.counts || {}).length;
+    const tmdbSeasonCount = Object.keys(effectiveTmdb?.counts || {}).length;
+    if (
+      maxTvdbEps > 60 &&
+      (imdbSeasonCount > tvdbSeasonCount || tmdbSeasonCount > tvdbSeasonCount)
+    ) {
+      usableTvdb = null;
+    }
+  }
+
+  const tvdbSpecsAbs = usableTvdb ? attachAbsOffsets(usableTvdb.seasonSpecs) : null;
+  const imdbSpecsAbs =
+    imdbMeta.seasonSpecs?.length > 0
+      ? attachAbsOffsets(imdbMeta.seasonSpecs)
+      : null;
+  const tmdbSpecsAbs = effectiveTmdb
+    ? attachAbsOffsets(effectiveTmdb.seasonSpecs)
+    : null;
+  const kitsuSpecsAbs = effectiveKitsu
+    ? attachAbsOffsets(effectiveKitsu.seasonSpecs)
+    : null;
+
+  if (useAllSeasons && imdbMeta.noAiredEpisodes && !tvdbSpecsAbs && !tmdbSpecsAbs) {
+    return {
+      skip: false,
+      itemOk: true,
+      primaryFormat: "imdb",
+      epsFound: {},
+      replaceAllEps: true,
+      replacedSeasons: new Set(),
+      fmts: null,
+      lastRes: null,
+    };
+  }
+
+  // 2. Choose primary structure & per-episode fallback candidate builder by media type
+  let primaryFormat = "imdb";
+  let primarySpecsAbs = imdbSpecsAbs || [];
 
   if (useAllSeasons) {
-    const meta = await fetchSeriesMetaAndProbes(item.imdbId, skipSerials);
-    if (meta.skip) {
-      return { skip: true, reason: meta.reason };
+    if (isAnime) {
+      if (tvdbSpecsAbs && tvdbSpecsAbs.length > 0 && supportedPrefixes.has("tvdb")) {
+        primaryFormat = "tvdb";
+        primarySpecsAbs = tvdbSpecsAbs;
+      } else if (
+        kitsuSpecsAbs &&
+        kitsuSpecsAbs.length > 0 &&
+        supportedPrefixes.has("kitsu")
+      ) {
+        primaryFormat = "kitsu";
+        primarySpecsAbs = kitsuSpecsAbs;
+      } else if (tvdbSpecsAbs && tvdbSpecsAbs.length > 0) {
+        primaryFormat = "tvdb";
+        primarySpecsAbs = tvdbSpecsAbs;
+      } else {
+        primaryFormat = "imdb";
+        primarySpecsAbs = imdbSpecsAbs || [];
+      }
+    } else {
+      // Non-Anime Series: TVDB primary when official TVDB structure is available, else IMDb
+      if (tvdbSpecsAbs && tvdbSpecsAbs.length > 0 && supportedPrefixes.has("tvdb")) {
+        primaryFormat = "tvdb";
+        primarySpecsAbs = tvdbSpecsAbs;
+      } else {
+        primaryFormat = "imdb";
+        primarySpecsAbs = imdbSpecsAbs || [];
+      }
     }
-    imdbCounts = sortCountsObject(meta.counts);
-    imdbSpecs = meta.seasonSpecs.map((s) => ({
-      ...s,
-      makeStreamId: (e) => `${item.imdbId}:${s.season}:${e}`,
-    }));
-    noAiredEpisodes = Boolean(meta.noAiredEpisodes);
   }
 
-  let epsFound = {};
-  let imdbCut = null;
-  let imdbHadEmptySeason = false;
-  let lastRes = null;
-
-  if (!noAiredEpisodes) {
-    const primaryRes = await probeFormatSeasons({
-      formatLabel: "imdb",
-      seasonSpecs: imdbSpecs,
-      isPrimary: true,
-      seasonCap: useAllSeasons ? seasonCap : 0,
-      binarySearchLangs,
-      baseUrl,
-      timeoutMs,
-      delayMs,
-      shouldStop,
-      onRequest,
-      verbose,
-    });
-    if (!primaryRes.ok) {
-      return { skip: false, itemOk: false, lastRes: primaryRes.lastRes };
-    }
-    epsFound = primaryRes.eps;
-    imdbCut = primaryRes.cut;
-    imdbHadEmptySeason = primaryRes.hadEmptySeason;
-    lastRes = primaryRes.lastRes;
+  if (verbose) {
+    console.log(
+      `[AIO] ${item.imdbId} kind=${isAnime ? "anime" : "series"} primaryFormat=${primaryFormat} tvdbId=${
+        tvdbId || "none"
+      }(${usableTvdb?.source || "none"}) seasons=${primarySpecsAbs.length}`
+    );
   }
+
+  const getCandidatesForEp = (spec, epNum) => {
+    const absEp = spec.absStart + (epNum - 1);
+    const candidates = [];
+    const seenIds = new Set();
+    const push = (label, streamId) => {
+      if (!streamId || seenIds.has(streamId)) return;
+      seenIds.add(streamId);
+      candidates.push({ label, streamId });
+    };
+
+    if (isAnime) {
+      // ANIME: TVDB primary -> Kitsu fallback (IMDb excluded whenever TVDB or Kitsu exists)
+      if (supportedPrefixes.has("tvdb")) {
+        const tvdbStream =
+          primaryFormat === "tvdb"
+            ? spec.makeStreamId(epNum)
+            : mapAbsToStreamId(tvdbSpecsAbs, absEp);
+        if (tvdbStream) push("tvdb", tvdbStream);
+      }
+      if (supportedPrefixes.has("kitsu")) {
+        const kitsuStream =
+          primaryFormat === "kitsu"
+            ? spec.makeStreamId(epNum)
+            : mapAbsToStreamId(kitsuSpecsAbs, absEp);
+        if (kitsuStream) push("kitsu", kitsuStream);
+      }
+      // Last-resort safety net ONLY if an obscure anime has neither TVDB nor Kitsu mapping
+      if (candidates.length === 0 && supportedPrefixes.has("tt")) {
+        const imdbStream =
+          primaryFormat === "imdb"
+            ? spec.makeStreamId(epNum)
+            : mapAbsToStreamId(imdbSpecsAbs, absEp) ||
+              `${item.imdbId}:${spec.season}:${epNum}`;
+        push("imdb", imdbStream);
+      }
+      return candidates;
+    }
+
+    // NON-ANIME TV SERIES: TVDB primary -> IMDb fallback -> TMDB fallback (Kitsu excluded)
+    if (supportedPrefixes.has("tvdb")) {
+      const tvdbStream =
+        primaryFormat === "tvdb"
+          ? spec.makeStreamId(epNum)
+          : tvdbSpecsAbs
+          ? mapAbsToStreamId(tvdbSpecsAbs, absEp)
+          : tvdbId
+          ? `tvdb:${tvdbId}:${spec.rawSeason}:${epNum}`
+          : null;
+      if (tvdbStream) push("tvdb", tvdbStream);
+    }
+    if (supportedPrefixes.has("tt")) {
+      const imdbStream =
+        primaryFormat === "imdb"
+          ? spec.makeStreamId(epNum)
+          : mapAbsToStreamId(imdbSpecsAbs, absEp) ||
+            `${item.imdbId}:${spec.season}:${epNum}`;
+      if (imdbStream) push("imdb", imdbStream);
+    }
+    if (supportedPrefixes.has("tmdb")) {
+      const tmdbStream =
+        mapAbsToStreamId(tmdbSpecsAbs, absEp) ||
+        (item.tmdb ? `tmdb:${item.tmdb}:${spec.season}:${epNum}` : null);
+      if (tmdbStream) push("tmdb", tmdbStream);
+    }
+    return candidates;
+  };
+
+  // 3. Execute single clean crawl with per-episode fallback
+  const probeRes = await probeSeasonSpecsWithFallback({
+    formatLabel: primaryFormat,
+    seasonSpecs: primarySpecsAbs,
+    getCandidatesForEp,
+    seasonCap: useAllSeasons ? seasonCap : 0,
+    binarySearchLangs,
+    baseUrl,
+    timeoutMs,
+    delayMs,
+    shouldStop,
+    onRequest,
+    verbose,
+  });
+
+  if (!probeRes.ok) {
+    return { skip: false, itemOk: false, lastRes: probeRes.lastRes };
+  }
+
+  // 4. Pack official counts + verified probe results cleanly into `fmts`
+  if (!useAllSeasons) {
+    return {
+      skip: false,
+      itemOk: true,
+      primaryFormat: "imdb",
+      epsFound: probeRes.eps,
+      replaceAllEps: false,
+      replacedSeasons: new Set(primarySpecsAbs.map((s) => s.season)),
+      fmts: null,
+      lastRes: probeRes.lastRes,
+    };
+  }
+
+  const countsByFmt = {
+    tvdb: usableTvdb?.counts || null,
+    imdb: Object.keys(imdbMeta.counts || {}).length > 0 ? imdbMeta.counts : null,
+    tmdb: effectiveTmdb?.counts || null,
+    kitsu: effectiveKitsu?.counts || null,
+  };
 
   const fmts = {};
-  if (useAllSeasons) {
-    if (Object.keys(imdbCounts).length > 0 || imdbCut) {
-      fmts.imdb = {};
-      if (Object.keys(imdbCounts).length > 0) fmts.imdb.n = imdbCounts;
-      if (imdbCut && Object.keys(imdbCut).length > 0) fmts.imdb.cut = imdbCut;
-    }
+  const primaryCounts = countsByFmt[primaryFormat];
 
-    const fallbackTotalEps = sumCountsObject(imdbCounts);
+  // Primary format holds the verified probe data (`eps` and/or binary-search `cut`)
+  const primaryEntry = {};
+  if (primaryCounts && Object.keys(primaryCounts).length > 0) {
+    primaryEntry.n = primaryCounts;
+  }
+  if (primaryFormat !== "imdb" && Object.keys(probeRes.eps || {}).length > 0) {
+    primaryEntry.eps = probeRes.eps;
+  }
+  if (probeRes.cut && Object.keys(probeRes.cut).length > 0) {
+    primaryEntry.cut = probeRes.cut;
+  }
+  if (Object.keys(primaryEntry).length > 0) {
+    fmts[primaryFormat] = primaryEntry;
+  }
 
-    const [tmdbMeta, animeStructs] = await Promise.all([
-      fetchTmdbSeriesMeta(item.tmdb),
-      fetchAnimeStructures(
-        item.imdbId,
-        item.tmdb,
-        fribbIndex,
-        anibridgeIndex,
-        fallbackTotalEps
-      ),
-    ]);
+  // Record other formats' official season/episode counts (referencing primary when identical)
+  const secondaryOrder = isAnime
+    ? ["tvdb", "tmdb", "kitsu", "imdb"]
+    : ["tvdb", "imdb", "tmdb"];
 
-    // 1) TMDB format
-    const effectiveTmdb = tmdbMeta || animeStructs?.tmdb || null;
-    if (effectiveTmdb && Object.keys(effectiveTmdb.counts).length > 0) {
-      const tmdbCounts = sortCountsObject(effectiveTmdb.counts);
-      if (countsEqual(tmdbCounts, imdbCounts)) {
-        fmts.tmdb = { same: "imdb" };
-      } else {
-        fmts.tmdb = { n: tmdbCounts };
-        if (supportedPrefixes.has("tmdb") && effectiveTmdb.seasonSpecs.length > 0) {
-          const aux = await probeFormatSeasons({
-            formatLabel: "tmdb",
-            seasonSpecs: effectiveTmdb.seasonSpecs,
-            isPrimary: false,
-            seasonCap,
-            binarySearchLangs,
-            baseUrl,
-            timeoutMs,
-            delayMs,
-            shouldStop,
-            onRequest,
-            verbose,
-          });
-          if (!aux.ok && aux.rateLimited) {
-            return { skip: false, itemOk: false, lastRes: aux.lastRes };
-          }
-          if (aux.anyDetectedLangs && Object.keys(aux.eps).length > 0) {
-            fmts.tmdb.eps = aux.eps;
-          }
-          if (aux.cut && Object.keys(aux.cut).length > 0) {
-            fmts.tmdb.cut = aux.cut;
-          }
-        }
-      }
-    }
+  for (const fmt of secondaryOrder) {
+    if (fmt === primaryFormat) continue;
+    const c = countsByFmt[fmt];
+    if (!c || Object.keys(c).length === 0) continue;
 
-    // 2) TVDB format
-    let effectiveTvdb = animeStructs?.tvdb || null;
-    if (!effectiveTvdb && tmdbMeta?.tvdbId) {
-      effectiveTvdb = await fetchTvdbV4SeriesMeta(tmdbMeta.tvdbId);
-    }
-
-    if (effectiveTvdb && Object.keys(effectiveTvdb.counts).length > 0) {
-      const tvdbCounts = sortCountsObject(effectiveTvdb.counts);
-      const tvdbSeasonCount = Object.keys(tvdbCounts).length;
-      const maxTvdbBucketEps = Math.max(0, ...Object.values(tvdbCounts));
-      const imdbSeasonCount = Object.keys(imdbCounts).length;
-      const tmdbSeasonCount = effectiveTmdb
-        ? Object.keys(effectiveTmdb.counts).length
-        : 0;
-
-      const isCollapsedFribbFallback =
-        !effectiveTvdb.usedAnibridge &&
-        effectiveTvdb.source !== "tvdb-v4" &&
-        maxTvdbBucketEps > 60 &&
-        (imdbSeasonCount > tvdbSeasonCount || tmdbSeasonCount > tvdbSeasonCount);
-
-      if (isCollapsedFribbFallback) {
-        if (verbose) {
-          console.log(
-            `[AIO] skipping collapsed Fribb TVDB fallback for ${item.imdbId}`
-          );
-        }
-      } else if (countsEqual(tvdbCounts, imdbCounts)) {
-        fmts.tvdb = { same: "imdb" };
-      } else if (fmts.tmdb?.n && countsEqual(tvdbCounts, fmts.tmdb.n)) {
-        fmts.tvdb = { same: "tmdb" };
-      } else {
-        fmts.tvdb = { n: tvdbCounts };
-        if (supportedPrefixes.has("tvdb") && effectiveTvdb.seasonSpecs.length > 0) {
-          const aux = await probeFormatSeasons({
-            formatLabel: "tvdb",
-            seasonSpecs: effectiveTvdb.seasonSpecs,
-            isPrimary: false,
-            seasonCap,
-            binarySearchLangs,
-            baseUrl,
-            timeoutMs,
-            delayMs,
-            shouldStop,
-            onRequest,
-            verbose,
-          });
-          if (!aux.ok && aux.rateLimited) {
-            return { skip: false, itemOk: false, lastRes: aux.lastRes };
-          }
-          if (aux.anyDetectedLangs && Object.keys(aux.eps).length > 0) {
-            fmts.tvdb.eps = aux.eps;
-          }
-          if (aux.cut && Object.keys(aux.cut).length > 0) {
-            fmts.tvdb.cut = aux.cut;
-          }
-        }
-      }
-    }
-
-    // 3) Kitsu format
-    if (
-      animeStructs?.kitsu &&
-      Object.keys(animeStructs.kitsu.counts).length > 0
-    ) {
-      const kitsuCounts = sortCountsObject(animeStructs.kitsu.counts);
-      const differsFromImdb = !countsEqual(kitsuCounts, imdbCounts);
-      const shouldProbeKitsu =
-        supportedPrefixes.has("kitsu") &&
-        animeStructs.kitsu.seasonSpecs.length > 0 &&
-        (differsFromImdb || imdbHadEmptySeason);
-
-      if (shouldProbeKitsu) {
-        const aux = await probeFormatSeasons({
-          formatLabel: "kitsu",
-          seasonSpecs: animeStructs.kitsu.seasonSpecs,
-          isPrimary: false,
-          seasonCap,
-          binarySearchLangs,
-          baseUrl,
-          timeoutMs,
-          delayMs,
-          shouldStop,
-          onRequest,
-          verbose,
-        });
-        if (!aux.ok && aux.rateLimited) {
-          return { skip: false, itemOk: false, lastRes: aux.lastRes };
-        }
-        const kObj = { n: kitsuCounts };
-        if (aux.anyDetectedLangs && Object.keys(aux.eps).length > 0) {
-          kObj.eps = aux.eps;
-        }
-        if (aux.cut && Object.keys(aux.cut).length > 0) kObj.cut = aux.cut;
-        if (kObj.eps || kObj.cut || differsFromImdb) {
-          fmts.kitsu = kObj;
-        }
-      } else if (differsFromImdb) {
-        fmts.kitsu = { n: kitsuCounts };
-      }
+    if (primaryCounts && countsEqual(c, primaryCounts)) {
+      fmts[fmt] = { same: primaryFormat };
+    } else {
+      fmts[fmt] = { n: c };
     }
   }
 
   return {
     skip: false,
     itemOk: true,
-    epsFound,
-    replaceAllEps: useAllSeasons,
-    replacedSeasons: new Set(imdbSpecs.map((s) => s.season)),
+    primaryFormat,
+    // Keep top-level `eps` ONLY when IMDb is primary; wipes legacy polluted IMDb eps on anime
+    epsFound: primaryFormat === "imdb" ? probeRes.eps : {},
+    replaceAllEps: true,
+    replacedSeasons: new Set(primarySpecsAbs.map((s) => s.season)),
     fmts: Object.keys(fmts).length > 0 ? fmts : null,
-    lastRes,
+    lastRes: probeRes.lastRes,
   };
+}
+
+async function probeMovieSmart({
+  item,
+  baseUrl,
+  supportedPrefixes,
+  timeoutMs,
+  delayMs,
+  shouldStop,
+  onRequest,
+  verbose = false,
+}) {
+  // MOVIES: IMDb primary -> TMDB fallback (excludes TVDB and Kitsu)
+  const candidates = [];
+  if (supportedPrefixes.has("tt") && item.imdbId) {
+    candidates.push({ label: "imdb", streamId: item.imdbId });
+  }
+  if (supportedPrefixes.has("tmdb") && item.tmdb) {
+    candidates.push({ label: "tmdb", streamId: `tmdb:${item.tmdb}` });
+  }
+  if (candidates.length === 0 && item.imdbId) {
+    candidates.push({ label: "imdb", streamId: item.imdbId });
+  }
+
+  return probeStreamCandidates({
+    candidates,
+    mediaType: "movie",
+    baseUrl,
+    timeoutMs,
+    delayMs,
+    shouldStop,
+    onRequest,
+    hasPriorRequest: false,
+    logContext: `movie ${item.imdbId} `,
+    verbose,
+  });
 }
 
 async function runSingleTitleMode(
@@ -2219,14 +2502,16 @@ async function runSingleTitleMode(
   const existing = await aioStore.getByImdbId(imdbId);
 
   if (type === "movie") {
-    const movieLangs = new Set(existing?.langs || []);
-    const res = await fetchSingleStream(baseUrl, "movie", imdbId, timeoutMs);
-    if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${imdbId}`);
-    for (const l of res.langs) movieLangs.add(l);
-    console.log(
-      `[AIO] movie ${imdbId} (streams=${res.streamCount}) -> [${res.langs.join(", ")}]`
-    );
-    const record = { type: "movie", langs: [...movieLangs].sort() };
+    const res = await probeMovieSmart({
+      item: { imdbId, tmdb: tmdbId, type: "movie" },
+      baseUrl,
+      supportedPrefixes,
+      timeoutMs,
+      delayMs,
+      verbose: true,
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.lastRes?.status || 0} fetching ${imdbId}`);
+    const record = { type: "movie", langs: [...new Set(res.langs)].sort() };
     checkedStore.setDay(imdbId, todayEpochDay);
     await aioStore.setByImdbId(imdbId, record);
     await aioStore.flush();
@@ -2235,7 +2520,7 @@ async function runSingleTitleMode(
     return;
   }
 
-  const probeRes = await probeAllFormatsForSeries({
+  const probeRes = await probeSeriesSmart({
     item: { imdbId, tmdb: tmdbId, type: "tv" },
     baseUrl,
     supportedPrefixes,
@@ -2300,16 +2585,18 @@ async function main() {
     imdbShardSize
   );
 
-  const [supportedPrefixes, fribbIndex, anibridgeIndex] = await Promise.all([
-    detectAioSupportedPrefixes(baseUrl),
-    loadFribbAnimeIndex(),
-    loadAnibridgeIndex(),
-  ]);
+  const [supportedPrefixes, fribbIndex, anibridgeIndex, tvdbTok] =
+    await Promise.all([
+      detectAioSupportedPrefixes(baseUrl),
+      loadFribbAnimeIndex(),
+      loadAnibridgeIndex(),
+      getTvdbV4Token(),
+    ]);
 
   console.log(
     `[AIO] manifest prefixes=[${[...supportedPrefixes].join(", ")}] tmdbAuth=${Boolean(
       getTmdbAuth()
-    )} tvdbKey=${Boolean((process.env.TVDB_API_KEY || "").trim())} fribbAnimeImdb=${
+    )} tvdbAuth=${Boolean(tvdbTok)} fribbAnimeImdb=${
       fribbIndex.byImdb.size
     } anibridgeAnilist=${anibridgeIndex.byAnilist.size} bsLangs=[${binarySearchLangs.join(
       ","
@@ -2463,8 +2750,8 @@ async function main() {
   const targetSlice = queue.slice(0, batchLimit);
   const probeLabel = useAllSeasons
     ? seasonCap > 0
-      ? `multi-format(<= ${seasonCap}, >${seasonCap}=binary-search)`
-      : "multi-format(unlimited)"
+      ? `per-type-fallback(<= ${seasonCap}, >${seasonCap}=binary-search)`
+      : "per-type-fallback(unlimited)"
     : explicitGroups
         .flatMap((g) => g.explicitEps.map((e) => `${g.season}:${e}`))
         .join(",");
@@ -2640,19 +2927,27 @@ async function main() {
       let fmts = null;
 
       if (item.type === "movie") {
-        lastRes = await fetchSingleStream(
+        const movRes = await probeMovieSmart({
+          item,
           baseUrl,
-          "movie",
-          item.imdbId,
-          timeoutMs
-        );
-        if (lastRes.ok) {
-          movieLangs = lastRes.langs;
+          supportedPrefixes,
+          timeoutMs,
+          delayMs,
+          shouldStop: () =>
+            stopRequested || rateLimited || Date.now() >= deadlineMs,
+          onRequest: () => {
+            seasonRequests++;
+          },
+          verbose: false,
+        });
+        lastRes = movRes.lastRes;
+        if (movRes.ok) {
+          movieLangs = movRes.langs;
         } else {
           itemOk = false;
         }
       } else {
-        const probeRes = await probeAllFormatsForSeries({
+        const probeRes = await probeSeriesSmart({
           item,
           baseUrl,
           supportedPrefixes,
