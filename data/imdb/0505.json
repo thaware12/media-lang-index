@@ -120,5 +120,5 @@
   "tt50592666": {"tmdb":342391,"type":"tv","orig":"fi","spoken":[],"mf":[]},
   "tt50593576": {"tmdb":1822485,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt50595001": {"tmdb":341423,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
-  "tt50596623": {"tmdb":338938,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]}
+  "tt50596623": {"tmdb":338938,"type":"tv","orig":"zh","spoken":["zh"],"mf":[],"fmts":{"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":18},"eps":{"1:1":[],"1:18":[]}}}}
 }

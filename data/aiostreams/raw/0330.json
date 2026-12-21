@@ -1,10 +1,11 @@
 {
   "tt33014583": {"type":"movie","langs":["ar","en","es","fr","hi","pt","ru","ta","te","zh"]},
+  "tt33021990": {"type":"tv","langs":["en","fr","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","fr","ja","ru","zh"],"1:12":["en","fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt33028568": {"type":"tv","langs":["de","en","es","fr","hi","id","it","ja","pt","ru","th","zh"],"eps":{"1:1":["de","en","es","fr","hi","id","it","ja","pt","ru","th","zh"],"2:1":["en","hi"]}},
   "tt33035373": {"type":"tv","langs":["cs","en","es","fr","hi","it","pl","pt","ru","ta","te","th","uk","zh"],"eps":{"1:1":["cs","en","es","fr","hi","it","pl","pt","ru","ta","te","th","uk","zh"]}},
   "tt33038878": {"type":"tv","langs":["en","ja","zh"],"eps":{"1:1":["en","ja","zh"]}},
   "tt33043892": {"type":"tv","langs":["cs","de","en","es","fr","hu","it","pl","pt","ro","ru","tr","uk","zh"],"fmts":{"tvdb":{"n":{"1":10,"2":8},"eps":{"1:1":["de","en","es","fr","hu","it","pl","pt","ro","ru","uk","zh"],"1:10":["de","en","es","fr","hu","it","pl","pt","ro","ru","uk","zh"],"2:1":["cs","de","en","es","fr","it","pl","pt","ru","tr","uk"],"2:8":["cs","de","en","es","fr","it","pl","pt","ru"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
-  "tt33044444": {"type":"tv","langs":["fr","ja","ru","zh"],"eps":{"1:1":["fr","ja","ru","zh"]}},
+  "tt33044444": {"type":"tv","langs":["en","fr","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":25},"eps":{"1:1":["ja","ru","zh"],"1:25":["en","fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt33045752": {"type":"tv","langs":["en","ru","th","vi","zh"],"eps":{"1:1":["en","ru","th","vi","zh"]}},
   "tt33045989": {"type":"tv","langs":["bg","en","hu","it","pl","ru","uk"],"eps":{"1:1":["bg","en","hu","it","pl","ru","uk"],"2:1":["ru"]}},
   "tt33046197": {"type":"movie","langs":["ar","cs","da","de","en","es","fi","fr","he","hi","hu","id","it","ja","kn","ko","lt","ml","ms","nl","no","pl","pt","ro","ru","sv","ta","te","th","tr","uk","zh"]},
