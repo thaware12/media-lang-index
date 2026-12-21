@@ -1999,7 +1999,7 @@
   "tt6074542": {"tmdb":437518,"type":"movie","orig":"en","spoken":["en","es"],"mf":[]},
   "tt6074566": {"tmdb":471525,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt6074704": {"tmdb":515739,"type":"movie","orig":"ar","spoken":["ar"],"mf":[]},
-  "tt6074794": {"tmdb":65336,"type":"tv","orig":"ja","spoken":["ja"],"mf":["en","es","fi","fr","ja","pt","ru","zh"],"eps":{"1:1":["en","es","fi","fr","ja","pt","ru","zh"],"1:22":["en","es","fi","fr","ja","ru","zh"],"2:1":["en","es","fi","fr","ja","pt","ru","zh"],"2:22":["en","es","fi","fr","ja","pt","ru","zh"]},"fmts":{"imdb":{"n":{"1":22,"2":22}},"tmdb":{"same":"imdb"},"tvdb":{"same":"imdb"}}},
+  "tt6074794": {"tmdb":65336,"type":"tv","orig":"ja","spoken":["ja"],"mf":["en","es","fi","fr","ja","ru","zh"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":22,"2":22},"eps":{"1:1":["en","fi","fr","ja","ru","zh"],"1:22":["en","fi","fr","ja","ru","zh"],"2:1":["en","es","fi","fr","ja","ru","zh"],"2:22":["en","es","fi","fr","ja","ru","zh"]}},"kitsu":{"same":"tvdb"}}},
   "tt6074820": {"tmdb":515597,"type":"movie","orig":"en","spoken":[],"mf":["en","it","ja","ko","pt","zh"]},
   "tt6074834": {"tmdb":569637,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt6074938": {"tmdb":432482,"type":"movie","orig":"ru","spoken":["ru"],"mf":["ml"]},

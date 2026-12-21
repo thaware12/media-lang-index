@@ -1,3 +1,3 @@
 {
-  "tt19902148": {"type":"tv","langs":["en","fi","ru","zh"],"eps":{"1:1":["en","fi","ru","zh"],"1:208":["zh"]},"fmts":{"imdb":{"n":{"1":208}},"tmdb":{"same":"imdb"}}}
+  "tt19902148": {"type":"tv","langs":["en","fi","ru","zh"],"fmts":{"tvdb":{"n":{"1":208},"eps":{"1:1":["en","fi","ru","zh"],"1:208":["fi","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
 }
