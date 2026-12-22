@@ -406,7 +406,7 @@
   "tt19761454": {"tmdb":975754,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt19762630": {"tmdb":1005688,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt19763032": {"tmdb":961203,"type":"movie","orig":"en","spoken":["en","zu"],"mf":[]},
-  "tt19763392": {"tmdb":197995,"type":"tv","orig":"lt","spoken":["lt","ru"],"mf":[]},
+  "tt19763392": {"tmdb":197995,"type":"tv","orig":"lt","spoken":["lt","ru"],"mf":[],"eps":{"1:1":[],"1:5":[]},"fmts":{"imdb":{"n":{"1":5}},"tmdb":{"same":"imdb"}}},
   "tt19763598": {"tmdb":940827,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt19766334": {"tmdb":1016246,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt19766364": {"tmdb":1206319,"type":"movie","orig":"de","spoken":["de"],"mf":[]},
