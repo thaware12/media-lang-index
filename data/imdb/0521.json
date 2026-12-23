@@ -1,6 +1,6 @@
 {
   "tt52101981": {"tmdb":1852016,"type":"movie","orig":"en","spoken":[],"mf":[]},
-  "tt52101992": {"tmdb":343253,"type":"tv","orig":"en","spoken":["en"],"mf":["en","ru"],"eps":{"1:1":["en","ru"]}},
+  "tt52101992": {"tmdb":343253,"type":"tv","orig":"en","spoken":["en"],"mf":["en","ru"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"n":{"1":3}},"tvdb":{"n":{"1":4},"eps":{"1:1":["en","ru"],"1:4":[]}}}},
   "tt52102696": {"tmdb":1858085,"type":"movie","orig":"da","spoken":["da"],"mf":[]},
   "tt52102698": {"tmdb":1841274,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt52102734": {"tmdb":1833026,"type":"movie","orig":"fr","spoken":["fr"],"mf":[]},

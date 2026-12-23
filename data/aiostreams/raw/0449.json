@@ -1,3 +1,3 @@
 {
-  "tt44914967": {"type":"tv","langs":["hi","kn","ml","ta","te"],"eps":{"1:1":["hi","kn","ml","ta","te"]}}
+  "tt44914967": {"type":"tv","langs":["hi","kn","ml","ta","te"],"fmts":{"tvdb":{"n":{"1":64},"eps":{"1:1":["hi","kn","ml","ta","te"],"1:64":["hi","ml","ta","te"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
 }
