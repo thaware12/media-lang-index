@@ -1,5 +1,5 @@
 {
-  "tt13400006": {"tmdb":108261,"type":"tv","orig":"ko","spoken":["ko"],"mf":["ar","en","fr","hi","ko","pl","ru","ta","te","zh"],"eps":{"1:1":["en","fr","hi","ko","pl","ru","zh"]}},
+  "tt13400006": {"tmdb":108261,"type":"tv","orig":"ko","spoken":["ko"],"mf":["ar","fr","hi","ko","pl","ru","ta","te","zh"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":20},"eps":{"1:1":["hi","ko","pl","ru","ta","te","zh"],"1:20":["hi","ko","pl","ru","ta","te","zh"]}}}},
   "tt13400008": {"tmdb":843911,"type":"movie","orig":"no","spoken":["no"],"mf":[]},
   "tt13400030": {"tmdb":711240,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt13400034": {"tmdb":113416,"type":"tv","orig":"ko","spoken":["ko"],"mf":[]},

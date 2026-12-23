@@ -3,5 +3,5 @@
   "tt36210894": {"type":"tv","langs":["cs","en","es","fr","it","pl","pt","ru","zh"],"eps":{"1:1":["cs","en","es","fr","it","pl","pt","ru","zh"]}},
   "tt36269978": {"type":"tv","langs":["fr","ja","ru","zh"],"eps":{"1:1":["fr","ja","ru","zh"]}},
   "tt36270045": {"type":"tv","langs":["en","id","ja","ru","zh"],"eps":{"1:1":["en","id","ja","ru","zh"]}},
-  "tt36271866": {"type":"tv","langs":["fr","ja","ru","uk","zh"],"eps":{"1:1":["fr","ja","ru","uk","zh"]}}
+  "tt36271866": {"type":"tv","langs":["fr","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":24},"eps":{"1:1":["fr","ja","ru","zh"],"1:24":["fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}}
 }
