@@ -382,7 +382,7 @@
   "tt32981987": {"tmdb":229480,"type":"tv","orig":"ko","spoken":["ko"],"mf":["ko"]},
   "tt32982024": {"tmdb":261378,"type":"tv","orig":"en","spoken":[],"mf":[]},
   "tt32982068": {"tmdb":1320295,"type":"movie","orig":"tl","spoken":["tl"],"mf":[]},
-  "tt32982075": {"tmdb":259353,"type":"tv","orig":"de","spoken":["de"],"mf":[]},
+  "tt32982075": {"tmdb":259353,"type":"tv","orig":"de","spoken":["de"],"mf":[],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":2},"eps":{"1:1":[],"1:2":[]}}}},
   "tt32982077": {"tmdb":1375140,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt32982109": {"tmdb":1729320,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt32982133": {"tmdb":1151208,"type":"movie","orig":"ja","spoken":["ja"],"mf":[]},

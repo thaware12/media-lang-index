@@ -1,5 +1,6 @@
 {
   "tt43714202": {"type":"movie","langs":["da","en","es","nl","no","pt","ta"]},
   "tt43717420": {"type":"tv","langs":["en"],"eps":{"1:1":["en"]}},
+  "tt43732092": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":40},"eps":{"1:1":[],"1:40":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt43738410": {"type":"movie","langs":["en","hi","kn","ml","ta","te"]}
 }
