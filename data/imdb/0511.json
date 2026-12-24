@@ -35,5 +35,5 @@
   "tt51193311": {"tmdb":1827188,"type":"movie","orig":"es","spoken":["es"],"mf":[]},
   "tt51199154": {"tmdb":1827195,"type":"movie","orig":"es","spoken":["es"],"mf":[]},
   "tt51199779": {"tmdb":1827196,"type":"movie","orig":"es","spoken":["es"],"mf":[]},
-  "tt51199819": {"tmdb":325519,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]}
+  "tt51199819": {"tmdb":325519,"type":"tv","orig":"zh","spoken":["zh"],"mf":["en"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":6},"eps":{"1:1":["en"],"1:6":[]}}}}
 }
