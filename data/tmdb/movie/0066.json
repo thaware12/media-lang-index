@@ -1,7 +1,7 @@
 {
   "660000": {"imdb":"tt10505316","orig":"fr","spoken":["fr"]},
   "660001": {"imdb":"tt10639214","orig":"en","spoken":["en","zh"]},
-  "660002": {"imdb":"tt10415576","orig":"zh","spoken":[]},
+  "660002": {"imdb":"tt10415576","orig":"zh","spoken":["zh"]},
   "660004": {"imdb":"tt10307922","orig":"fr","spoken":["fr"]},
   "660005": {"imdb":"tt11530778","orig":"fr","spoken":["fr"]},
   "660006": {"imdb":"tt10307724","orig":"fr","spoken":["fr"]},
@@ -6421,6 +6421,7 @@
   "669626": {"orig":"zh","spoken":["zh"]},
   "669627": {"orig":"en","spoken":[]},
   "669628": {"imdb":"tt2486950","orig":"en","spoken":[]},
+  "669630": {"orig":"en","spoken":[]},
   "669632": {"imdb":"tt11457198","orig":"en","spoken":["en"]},
   "669633": {"orig":"en","spoken":[]},
   "669634": {"imdb":"tt9695112","orig":"en","spoken":[]},
