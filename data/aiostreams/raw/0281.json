@@ -1,6 +1,6 @@
 {
-  "tt28100731": {"type":"tv","langs":["ar","de","en","es","fi","fr","hi","id","it","ja","pt","ru","th","zh"],"eps":{"1:1":["ar","de","en","es","fi","fr","hi","it","ja","pt","ru","zh"],"2:1":["en","fr","ja","ru","zh"],"3:1":["de","en","es","fr","hi","id","ja","pt","ru","th","zh"]}},
-  "tt28100780": {"type":"tv","langs":["en","es","fi","fr","ja","ru","zh"],"eps":{"1:1":["en","es","fi","fr","ja","ru","zh"]}},
+  "tt28100731": {"type":"tv","langs":["ar","de","en","es","fi","fr","hi","id","it","ja","pt","ru","th","zh"],"fmts":{"tvdb":{"n":{"1":12,"2":12,"3":12},"eps":{"1:1":["ar","de","en","es","fi","fr","it","ja","pt","ru","zh"],"1:12":["ar","de","en","es","fi","fr","it","ja","pt","ru","zh"],"2:1":["en","fr","ja","ru","zh"],"2:12":["en","fr","ja","ru","zh"],"3:1":["de","en","es","fr","hi","id","ja","pt","ru","th","zh"],"3:12":["de","en","es","fr","hi","id","ja","pt","ru","th","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
+  "tt28100780": {"type":"tv","langs":["fi","fr","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":13},"eps":{"1:1":["fi","fr","ja","ru","zh"],"1:13":["fi","fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt28100864": {"type":"tv","langs":["ru","th","zh"],"eps":{"1:1":["ru","th","zh"]}},
   "tt28102247": {"type":"tv","langs":["en","es","fi","fr","ja","ru","zh"],"eps":{"1:1":["en","es","fi","fr","ja","ru","zh"]}},
   "tt28106730": {"type":"tv","langs":["en","es","hi","it","ko","pl","ru","th","zh"],"fmts":{"tvdb":{"n":{"1":8},"eps":{"1:1":["en","es","hi","it","ko","pl","ru","th","zh"],"1:8":["en","es","hi","it","ko","pl","ru","th","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
@@ -17,6 +17,7 @@
   "tt28143640": {"type":"tv","langs":["en","ru","zh"],"eps":{"1:1":["en","ru","zh"]}},
   "tt28143667": {"type":"tv","langs":["en","ru","zh"],"fmts":{"tvdb":{"n":{"1":27},"eps":{"1:1":["en","ru","zh"],"1:27":["en","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt28151918": {"type":"tv","langs":["ru","zh"],"eps":{"1:1":["ru","zh"]}},
+  "tt28171846": {"type":"tv","langs":[],"eps":{"1:1":[]},"fmts":{"imdb":{"n":{"1":1}},"tmdb":{"same":"imdb"}}},
   "tt28182389": {"type":"tv","langs":["ru","th","vi","zh"],"eps":{"1:1":["ru","th","vi","zh"]}},
   "tt28183145": {"type":"tv","langs":["hi","ru","th","zh"],"eps":{"1:1":["hi","ru","th","zh"]}}
 }

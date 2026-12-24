@@ -2,9 +2,9 @@
   "tt21844490": {"type":"tv","langs":["en","fi","fr","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":25},"eps":{"1:1":["en","fi","fr","ja","ru","zh"],"1:25":["en","fi","fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt21844614": {"type":"tv","langs":["en","es","fi","fr","ja","pt","ru","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","es","fi","fr","ja","pt","ru","zh"],"1:12":["en","es","fi","fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt21844644": {"type":"tv","langs":["en","es","fi","fr","ja","ru","uk","zh"],"eps":{"1:1":["en","es","fi","fr","ja","ru","uk","zh"]}},
-  "tt21844706": {"type":"tv","langs":["ar","de","en","es","fi","fr","it","ja","pt","ru","zh"],"eps":{"1:1":["ar","de","en","es","fi","fr","it","ja","pt","ru","zh"]}},
+  "tt21844706": {"type":"tv","langs":["en","es","fi","fr","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","es","fi","fr","ja","ru","zh"],"1:12":["en","fi","fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt21856734": {"type":"tv","langs":["ar","da","de","en","es","fi","fr","he","hr","hu","id","it","ja","ko","nl","no","pl","pt","ro","ru","sv","th","tr","uk","vi","zh"],"eps":{"1:1":["ar","da","de","en","es","fi","fr","he","hr","hu","id","it","ja","ko","nl","no","pl","pt","ro","ru","sv","th","tr","uk","vi","zh"]}},
-  "tt21856856": {"type":"tv","langs":["en","fr","ru"],"eps":{"1:1":["en","ru"],"2:1":["fr","ru"]}},
+  "tt21856856": {"type":"tv","langs":["fr","ru"],"fmts":{"tvdb":{"n":{"1":28,"2":30},"eps":{"1:1":["ru"],"1:28":["ru"],"2:1":["fr","ru"],"2:30":["ru"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt21874046": {"type":"tv","langs":["es","it","pt","ru","tr"],"eps":{"1:1":["es","it","pt","ru","tr"],"2:1":["es","it","ru","tr"]}},
   "tt21874900": {"type":"tv","langs":["de","en","es","fr","it","pl","pt","ru","uk"],"eps":{"1:1":["de","en","es","fr","it","pl","pt","ru","uk"],"2:1":["en","es","fr","it","pl","pt","ru","uk"]}}
 }

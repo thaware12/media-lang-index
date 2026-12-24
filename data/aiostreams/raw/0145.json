@@ -1,9 +1,11 @@
 {
   "tt14500082": {"type":"tv","langs":["bg","en","es","fr","it","pl","ru","te","uk","zh"],"fmts":{"tvdb":{"n":{"1":10,"2":20},"eps":{"1:1":["bg","en","es","fr","it","pl","ru","te","uk","zh"],"1:10":["bg","en","es","fr","it","pl","ru","zh"],"2:1":["bg","en","es","fr","it","pl","ru","zh"],"2:20":["bg","en","es","fr","it","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt14502728": {"type":"tv","langs":["de","en","es","fr","hi","hu","it","pl","ru","sv"],"eps":{"1:1":["de","en","es","fr","hi","hu","it","pl","ru","sv"]}},
+  "tt14509386": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":10},"eps":{"1:1":[],"1:10":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt14509642": {"type":"tv","langs":["zh"],"eps":{"1:1":["zh"]}},
   "tt14513804": {"type":"movie","langs":["cs","da","de","en","es","fi","fr","hi","hr","hu","it","ko","lt","no","pl","pt","ro","ru","sk","sv","ta","te","th","tr","uk","zh"]},
   "tt14518756": {"type":"tv","langs":["en","es","it","ja","ko","pl","pt","ru","th","zh"],"fmts":{"tvdb":{"n":{"1":16},"eps":{"1:1":["en","es","it","ja","ko","pl","pt","ru","th","zh"],"1:16":["es","it","ko","pl","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt14521544": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":1,"2":52},"eps":{"1:1":[],"2:1":[],"2:52":[]}},"imdb":{"n":{"1":52,"2":52,"3":52,"4":46,"5":46,"6":46}},"tmdb":{"n":{"1":52,"2":52,"3":52,"4":46,"5":46,"6":8}}}},
   "tt14527610": {"type":"tv","langs":["bg","en","es","fr","hu","it","pl","ru","sv","uk","zh"],"eps":{"1:1":["bg","en","es","fr","hu","it","pl","ru","sv","uk","zh"],"2:1":["bg","en","es","fr","hu","it","pl","ru","zh"],"3:1":["en","es","fr","it","pl","ru","zh"],"4:1":["en","es","fr","it","pl","ru"],"5:1":["en","fr","it","ru","zh"]}},
   "tt14539740": {"type":"movie","langs":["cs","da","de","en","es","fi","fr","hi","hu","it","ko","lt","no","pl","pt","ro","ru","sk","sv","ta","te","th","tr","uk","zh"]},
   "tt14556544": {"type":"tv","langs":["en"],"fmts":{"tvdb":{"n":{"1":52,"2":52,"3":26,"4":26},"eps":{"1:1":["en"],"1:52":[],"2:1":[],"2:52":[],"3:1":[],"3:26":[],"4:1":[],"4:26":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
