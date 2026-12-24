@@ -1,7 +1,7 @@
 {
   "tt34374553": {"type":"movie","langs":["cs","en","es","fr","pl","ru","uk"]},
   "tt34375721": {"type":"movie","langs":["en","fr","hi","hu","it","pl","ru","ta","te"]},
-  "tt34379051": {"type":"movie","langs":["cs","da","en","es","fi","fr","no","pl","pt","ru","sv","uk"]},
+  "tt34379051": {"type":"movie","langs":["cs","da","en","es","fi","fr","no","pl","pt","ru","sv","uk","zh"]},
   "tt34382036": {"type":"tv","langs":["fr","ja","zh"],"fmts":{"tvdb":{"n":{"1":49},"eps":{"1:1":["fr","ja","zh"],"1:49":["ja","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt34382912": {"type":"movie","langs":["ar","cs","da","de","en","es","fi","fr","he","hi","hr","hu","id","it","ja","ko","ms","nl","no","pl","pt","ru","sv","th","tr","uk","zh"]},
   "tt34384661": {"type":"movie","langs":["ja","uk"]},

@@ -1,8 +1,9 @@
 {
   "tt10101380": {"type":"tv","langs":["ko"],"fmts":{"tvdb":{"n":{"1":48},"eps":{"1:1":["ko"],"1:48":["ko"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
-  "tt10101720": {"type":"tv","langs":["en","ru","zh"],"eps":{"1:1":["en","ru","zh"]}},
+  "tt10101720": {"type":"tv","langs":["en","ru","zh"],"fmts":{"tvdb":{"n":{"1":56},"eps":{"1:1":["zh"],"1:56":["en","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt10133388": {"type":"tv","langs":["es"],"eps":{"1:1":["es"]}},
   "tt10140028": {"type":"tv","langs":["cs","en","es","fr","hi","pl","ru"],"fmts":{"tvdb":{"n":{"1":10},"eps":{"1:1":["cs","en","es","fr","hi","pl","ru"],"1:10":["cs","en","es","fr","hi","pl","ru"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt10147644": {"type":"tv","langs":["de","en","es","fr","hi","it","pl","pt","ru","uk","zh"],"fmts":{"tvdb":{"n":{"1":8},"eps":{"1:1":["de","en","es","fr","hi","it","pl","pt","ru","uk","zh"],"1:8":["en","es","fr","hi","it","pl","pt","ru","uk","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt10147790": {"type":"tv","langs":["ar","de","en","es","fr","it","ja","pt","ru","zh"],"fmts":{"tvdb":{"n":{"1":24,"2":24},"eps":{"1:1":["en","it","ja","ru","zh"],"1:24":["en","it","ja","ru","zh"],"2:1":["ar","de","en","es","fr","ja","pt","ru","zh"],"2:24":["en","fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt10148174": {"type":"tv","langs":["en","es","fr","hi","it","pl","pt","ru","sv","uk","zh"],"fmts":{"tvdb":{"n":{"1":10,"2":10},"eps":{"1:1":["en","es","fr","hi","it","pl","pt","ru","sv","uk","zh"],"1:10":["en","es","fr","hi","it","pl","pt","ru","sv","uk","zh"],"2:1":["en","es","fr","it","pl","pt","ru","zh"],"2:10":["en","es","fr","it","pl","ru","uk","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt10155688": {"type":"tv","langs":["cs","en","es","fr","hi","hu","it","pl","pt","ru","sk","uk","zh"],"fmts":{"tvdb":{"n":{"1":7},"eps":{"1:1":["cs","en","es","fr","hi","hu","it","pl","pt","ru","uk","zh"],"1:7":["cs","en","es","fr","hi","hu","it","pl","pt","ru","sk","uk","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
