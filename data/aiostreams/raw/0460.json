@@ -1,3 +1,5 @@
 {
-  "tt46080257": {"type":"tv","langs":["zh"],"eps":{"1:1":["zh"]}}
+  "tt46076921": {"type":"movie","langs":["en"]},
+  "tt46076940": {"type":"movie","langs":["en"]},
+  "tt46080257": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["zh"],"1:12":["zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
 }

@@ -12,7 +12,7 @@
   "tt19800240": {"tmdb":967738,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt19800244": {"tmdb":1881002,"type":"movie","orig":"de","spoken":["de"],"mf":[]},
   "tt19800322": {"tmdb":1100184,"type":"movie","orig":"en","spoken":[],"mf":[]},
-  "tt19800324": {"tmdb":136732,"type":"tv","orig":"ko","spoken":["ko"],"mf":["en","hi","ko","ru","ta","te","zh"],"eps":{"1:1":["en","hi","ko","ru","ta","te","zh"]}},
+  "tt19800324": {"tmdb":136732,"type":"tv","orig":"ko","spoken":["ko"],"mf":["en","hi","ko","ru","ta","te","zh"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":16},"eps":{"1:1":["hi","ko","ru","ta","te","zh"],"1:16":["en","hi","ko","ru","ta","te","zh"]}}}},
   "tt19800348": {"tmdb":1002450,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt19800436": {"tmdb":1022733,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt19800552": {"tmdb":1262905,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
