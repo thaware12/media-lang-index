@@ -1,5 +1,6 @@
 {
   "tt32307386": {"type":"tv","langs":["en","es","fr","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","es","fr","ja","ru","zh"],"1:12":["fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
+  "tt32314710": {"type":"tv","langs":["ja"],"fmts":{"tvdb":{"n":{"1":11},"eps":{"1:1":[],"1:11":["ja"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt32324552": {"type":"movie","langs":["en","hi","kn","ml","ta","te"]},
   "tt32328599": {"type":"tv","langs":["cs","da","en","es","fi","fr","no","ru","sk","sv"],"fmts":{"tvdb":{"n":{"1":18,"2":10},"eps":{"1:1":["cs","en","es","fr","ru","sk"],"1:18":["en","ru"],"2:1":["da","en","fi","no","sv"],"2:10":["da","en","fi","no","sv"]}},"imdb":{"n":{"1":18}},"tmdb":{"n":{"1":18}}}},
   "tt32330809": {"type":"tv","langs":["ru","zh"],"fmts":{"tvdb":{"n":{"1":40},"eps":{"1:1":["ru","zh"],"1:40":["zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
@@ -10,6 +11,7 @@
   "tt32332915": {"type":"movie","langs":["cs","da","en","es","fi","fr","lt","no","pl","pt","ru","sv","uk","zh"]},
   "tt32332939": {"type":"tv","langs":["ar","en","es","fr","it","ja","pt","ru","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["ar","en","es","fr","it","ja","pt","ru","zh"],"1:12":["ar","en","es","fr","it","ja","pt","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt32332970": {"type":"tv","langs":["en","es","fi","fr","it","ja","pt","ru","uk","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","es","fi","fr","it","ja","pt","ru","uk","zh"],"1:12":["en","es","fi","fr","it","ja","pt","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
+  "tt32332992": {"type":"tv","langs":["en","fi","fr","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","fi","fr","ja","ru","zh"],"1:12":["en","fi","fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt32333001": {"type":"tv","langs":["fi","fr","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":50},"eps":{"1:1":["fr","ja","ru","zh"],"1:50":["fi","ja","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt32333026": {"type":"tv","langs":["en","es","fi","fr","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","es","fi","fr","ja","ru","zh"],"1:12":["es","fi","fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt32333055": {"type":"tv","langs":["fi","fr","ja","uk","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["fr","ja","uk","zh"],"1:12":["fi","fr","ja","uk","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
@@ -22,6 +24,7 @@
   "tt32344704": {"type":"tv","langs":["de","en","es","fa","fr","it","ja","pt","ru","uk","zh"],"fmts":{"tvdb":{"n":{"1":24,"2":12},"eps":{"1:1":["de","en","es","fr","it","ja","pt","ru","uk","zh"],"1:24":["de","en","es","fa","fr","it","ja","pt","ru","zh"],"2:1":["en","es","fr","it","ja","pt","ru","zh"],"2:12":["fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt32350812": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":60},"eps":{"1:1":[],"1:60":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt32357218": {"type":"movie","langs":["bn","cs","en","es","fr","hi","hu","it","ja","lt","pl","pt","ru","sk","ta","te","th","tr","uk","zh"]},
+  "tt32358390": {"type":"movie","langs":["en","fr","pl","ru"]},
   "tt32361549": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":30},"eps":{"1:1":[],"1:30":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt32361930": {"type":"tv","langs":["en","es","fr","hi","it","ko","pl","ru","tr","uk","zh"],"fmts":{"tvdb":{"n":{"1":16},"eps":{"1:1":["en","es","fr","hi","it","ko","pl","ru","tr","uk","zh"],"1:16":["en","es","fr","hi","it","ko","pl","ru","tr","uk","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt32365655": {"type":"tv","langs":["ru","th","zh"],"fmts":{"tvdb":{"n":{"1":38},"eps":{"1:1":["ru","th","zh"],"1:38":["ru","th","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},

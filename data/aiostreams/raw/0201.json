@@ -1,4 +1,6 @@
 {
   "tt20120304": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":40},"eps":{"1:1":[],"1:40":[]}},"imdb":{"n":{"1":48}},"tmdb":{"n":{"1":48}}}},
+  "tt20192096": {"type":"tv","langs":["ko","ru"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["ko","ru"],"1:12":["ko","ru"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt20192566": {"type":"tv","langs":["ko","ru","zh"],"fmts":{"tvdb":{"n":{"1":8},"eps":{"1:1":["ko","ru","zh"],"1:8":["ko","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt20196356": {"type":"tv","langs":[],"eps":{"1:1":[],"1:83":[]},"fmts":{"imdb":{"n":{"1":83}},"tmdb":{"same":"imdb"}}}
 }
