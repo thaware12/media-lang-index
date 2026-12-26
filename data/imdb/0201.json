@@ -125,7 +125,7 @@
   "tt20119656": {"tmdb":78013,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
   "tt20119722": {"tmdb":435485,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt20120156": {"tmdb":973904,"type":"movie","orig":"fa","spoken":["fa"],"mf":[]},
-  "tt20120304": {"tmdb":93511,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
+  "tt20120304": {"tmdb":93511,"type":"tv","orig":"zh","spoken":["zh"],"mf":[],"fmts":{"imdb":{"n":{"1":48}},"tmdb":{"n":{"1":48}},"tvdb":{"n":{"1":40},"eps":{"1:1":[],"1:40":[]}}}},
   "tt20120362": {"tmdb":1103257,"type":"movie","orig":"tr","spoken":["tr"],"mf":[]},
   "tt20120792": {"tmdb":203258,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
   "tt20121484": {"tmdb":224053,"type":"tv","orig":"en","spoken":[],"mf":[]},
