@@ -1,3 +1,4 @@
 {
-  "tt42006709": {"type":"movie","langs":["tr"]}
+  "tt42006709": {"type":"movie","langs":["tr"]},
+  "tt42022518": {"type":"tv","langs":["ja","zh"],"fmts":{"tvdb":{"n":{"1":11},"eps":{"1:1":["ja","zh"],"1:11":["ja","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
 }

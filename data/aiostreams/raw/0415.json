@@ -1,3 +1,4 @@
 {
+  "tt41559886": {"type":"tv","langs":["cs","en","es","fr","it","pl","pt","ru","zh"],"fmts":{"tvdb":{"n":{"1":7},"eps":{"1:1":["cs","en","es","fr","it","pl","pt","ru","zh"],"1:7":["cs","en","es","fr","it","pl","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt41564444": {"type":"tv","langs":["ja"],"fmts":{"tvdb":{"n":{"1":9},"eps":{"1:1":["ja"],"1:9":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
 }
