@@ -1,3 +1,4 @@
 {
-  "tt44914967": {"type":"tv","langs":["hi","kn","ml","ta","te"],"fmts":{"tvdb":{"n":{"1":64},"eps":{"1:1":["hi","kn","ml","ta","te"],"1:64":["hi","ml","ta","te"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
+  "tt44914967": {"type":"tv","langs":["hi","kn","ml","ta","te"],"fmts":{"tvdb":{"n":{"1":64},"eps":{"1:1":["hi","kn","ml","ta","te"],"1:64":["hi","ml","ta","te"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt44981510": {"type":"tv","langs":["ko","zh"],"fmts":{"tvdb":{"n":{"1":2},"eps":{"1:1":["ko","zh"],"1:2":[]}},"imdb":{"same":"tvdb"},"tmdb":{"n":{"1":1}}}}
 }
