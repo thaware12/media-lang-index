@@ -1213,7 +1213,7 @@
   "801933": {"orig":"cs","spoken":["cs"]},
   "801935": {"orig":"fr","spoken":[]},
   "801936": {"imdb":"tt2149488","orig":"en","spoken":[]},
-  "801937": {"imdb":"tt34508974","orig":"en","spoken":["en"]},
+  "801937": {"imdb":"tt34508974","orig":"en","spoken":["en","fr"]},
   "801938": {"imdb":"tt12562368","orig":"en","spoken":["en"]},
   "801939": {"imdb":"tt14087490","orig":"en","spoken":["en"]},
   "801940": {"imdb":"tt14473852","orig":"ja","spoken":["ja"]},
@@ -2765,6 +2765,7 @@
   "804306": {"orig":"zh","spoken":[]},
   "804309": {"imdb":"tt14002046","orig":"ml","spoken":["hi","ml"]},
   "804312": {"imdb":"tt0114337","orig":"hi","spoken":["hi"]},
+  "804314": {"imdb":"tt3317242","orig":"en","spoken":["en","te"]},
   "804315": {"imdb":"tt1587405","orig":"en","spoken":[]},
   "804317": {"imdb":"tt10130568","orig":"ja","spoken":["ja"]},
   "804318": {"imdb":"tt10126402","orig":"ja","spoken":["ja"]},
@@ -6898,5 +6899,5 @@
   "809993": {"orig":"ru","spoken":["ru"]},
   "809994": {"imdb":"tt6942102","orig":"en","spoken":[]},
   "809995": {"imdb":"tt14303490","orig":"en","spoken":[]},
-  "809999": {"imdb":"tt3444910","orig":"en","spoken":["ro"]}
+  "809999": {"imdb":"tt3444910","orig":"ro","spoken":["ro"]}
 }
