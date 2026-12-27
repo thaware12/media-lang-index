@@ -1,7 +1,9 @@
 {
+  "tt19001296": {"type":"tv","langs":["bg","es","fr","hu","it","ru"],"fmts":{"tvdb":{"n":{"1":6},"eps":{"1:1":["bg","es","fr","hu","it","ru"],"1:6":["bg","fr","hu","ru"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt19035928": {"type":"movie","langs":["cs","de","en","es","fr","hu","pl","ru","uk","zh"]},
   "tt19037400": {"type":"tv","langs":["en","ja","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","ja","zh"],"1:12":["en","ja","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt19045292": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":63},"eps":{"1:1":[],"1:63":[]}},"imdb":{"n":{"1":54}},"tmdb":{"n":{"1":54}}}},
   "tt19047780": {"type":"tv","langs":["en","hi","ru"],"fmts":{"tvdb":{"n":{"1":20,"2":20},"eps":{"1:1":["en","hi","ru"],"1:20":[],"2:1":["en","ru"],"2:20":["en","ru"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
-  "tt19064770": {"type":"tv","langs":["ar","de","en","es","fi","fr","hi","id","it","ja","pl","pt","ru","th","zh"],"fmts":{"tvdb":{"n":{"1":12,"2":12},"eps":{"1:1":["de","en","es","fi","fr","it","ja","pl","pt","ru","zh"],"1:12":["ar","de","en","es","fi","fr","it","ja","pl","pt","ru","zh"],"2:1":["en","fi","fr","hi","id","ja","pt","ru","th","zh"],"2:12":["en","fi","fr","ja","pt","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}}
+  "tt19064770": {"type":"tv","langs":["ar","de","en","es","fi","fr","hi","id","it","ja","pl","pt","ru","th","zh"],"fmts":{"tvdb":{"n":{"1":12,"2":12},"eps":{"1:1":["de","en","es","fi","fr","it","ja","pl","pt","ru","zh"],"1:12":["ar","de","en","es","fi","fr","it","ja","pl","pt","ru","zh"],"2:1":["en","fi","fr","hi","id","ja","pt","ru","th","zh"],"2:12":["en","fi","fr","ja","pt","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
+  "tt19079130": {"type":"tv","langs":["en","es","it","ru","tr"],"fmts":{"tvdb":{"n":{"1":6},"eps":{"1:1":["en","es","it","ru","tr"],"1:6":["en","es","it","ru","tr"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
 }

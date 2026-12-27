@@ -9,6 +9,8 @@
   "tt39026840": {"type":"tv","langs":["en","fr","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":24},"eps":{"1:1":["en","fr","ja","ru","zh"],"1:24":["en","fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt39028251": {"type":"tv","langs":["en","ko","ru","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","ko","ru"],"1:12":["en","ko","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt39029322": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":2},"eps":{"1:1":[],"1:2":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt39029703": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":2},"eps":{"1:1":[],"1:2":[]}},"imdb":{"same":"tvdb"},"tmdb":{"n":{"1":1}}}},
+  "tt39035969": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":10},"eps":{"1:1":[],"1:10":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt39039439": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":10},"eps":{"1:1":[],"1:10":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt39044698": {"type":"tv","langs":["en","th"],"fmts":{"tvdb":{"n":{"1":10},"eps":{"1:1":["en","th"],"1:10":["en","th"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt39044730": {"type":"tv","langs":["th"],"fmts":{"tvdb":{"n":{"1":8},"eps":{"1:1":["th"],"1:8":["th"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
@@ -18,5 +20,6 @@
   "tt39065086": {"type":"tv","langs":[],"eps":{"1:1":[],"1:12":[]},"fmts":{"imdb":{"n":{"1":12}},"tmdb":{"same":"imdb"}}},
   "tt39068271": {"type":"tv","langs":["ko","ru","zh"],"fmts":{"tvdb":{"n":{"1":8},"eps":{"1:1":["ko","ru","zh"],"1:8":["ko","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt39068875": {"type":"tv","langs":["ko","ru","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["ko","ru","zh"],"1:12":["ko","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt39087958": {"type":"tv","langs":["en","es","ko","pt","ru","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","es","ko","pt","ru","zh"],"1:12":["ko","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt39094466": {"type":"movie","langs":["en","hi","it","ja","uk","zh"]}
 }

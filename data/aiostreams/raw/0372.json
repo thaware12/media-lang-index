@@ -7,6 +7,7 @@
   "tt37214564": {"type":"tv","langs":["cs","en","es","fr","it","pl","ru"],"fmts":{"tvdb":{"n":{"1":8},"eps":{"1:1":["cs","en","es","fr","it","pl","ru"],"1:8":["cs","en","es","it","pl","ru"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt37218592": {"type":"tv","langs":["en","fr","hi","ko","pl","ru","th","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","fr","hi","ko","pl","ru","th","zh"],"1:12":["en","fr","hi","ko","pl","ru","th","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt37231342": {"type":"tv","langs":["ru","zh"],"fmts":{"tvdb":{"n":{"1":30},"eps":{"1:1":["ru","zh"],"1:30":["ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt37232950": {"type":"movie","langs":["da","en","es","fi","fr","hu","it","no","pl","pt","ro","sv","tr","zh"]},
   "tt37246098": {"type":"tv","langs":["en","fr","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","fr","ja","ru","zh"],"1:12":["en","fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt37253311": {"type":"tv","langs":["de","en","es","fr","it","ja","ko","pt","th","zh"],"fmts":{"tvdb":{"n":{"1":10},"eps":{"1:1":["de","en","es","fr","it","ja","ko","pt","zh"],"1:10":["de","en","es","fr","it","ja","ko","pt","th","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt37260466": {"type":"tv","langs":["ko","ru","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["ko","ru","zh"],"1:12":["ko","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
@@ -18,5 +19,6 @@
   "tt37273208": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":[],"1:12":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt37281055": {"type":"movie","langs":["en","es","fr","hi","it","pl","ru"]},
   "tt37284198": {"type":"movie","langs":["en","es","fr","ja","ru","th","zh"]},
+  "tt37284855": {"type":"movie","langs":["de","es","fr","hi","ru"]},
   "tt37287335": {"type":"movie","langs":["cs","da","de","en","es","fi","fr","hi","hu","it","ja","kn","lt","ml","nl","no","pl","pt","ru","sk","sv","ta","te","tr","uk","zh"]}
 }

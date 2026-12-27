@@ -8,9 +8,12 @@
   "tt23734948": {"type":"tv","langs":["cs","en","es","fr","ru"],"fmts":{"tvdb":{"n":{"1":7},"eps":{"1:1":["cs","en","fr","ru"],"1:7":["cs","en","es","fr","ru"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt23736044": {"type":"movie","langs":["de","en","es","fr","hi","id","it","ja","ko","ml","pl","pt","ru","ta","te","zh"]},
   "tt23743680": {"type":"tv","langs":["en","hi","ko","ru"],"fmts":{"tvdb":{"n":{"1":4},"eps":{"1:1":["en","hi","ko","ru"],"1:4":["en","hi","ko","ru"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt23747876": {"type":"tv","langs":["ru"],"fmts":{"tvdb":{"n":{"1":8},"eps":{"1:1":["ru"],"1:8":["ru"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt23749170": {"type":"tv","langs":["ja","ru"],"fmts":{"tvdb":{"n":{"1":29},"eps":{"1:1":["ja","ru"],"1:29":["ja"]}},"imdb":{"n":{"1":30}},"tmdb":{"n":{"1":30}}}},
+  "tt23752334": {"type":"tv","langs":["pl","uk"],"fmts":{"tvdb":{"n":{"1":13,"2":13},"eps":{"1:1":["pl","uk"],"1:13":["pl"],"2:1":["pl"],"2:13":["pl"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt23753172": {"type":"tv","langs":[],"eps":{"1:1":[],"1:67":[]},"fmts":{"imdb":{"n":{"1":67}},"tmdb":{"same":"imdb"}}},
   "tt23777466": {"type":"tv","langs":["ru"],"fmts":{"tvdb":{"n":{"1":8,"2":8,"3":8},"eps":{"1:1":["ru"],"1:8":["ru"],"2:1":["ru"],"2:8":["ru"],"3:1":["ru"],"3:8":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt23788642": {"type":"tv","langs":["en","hi","ko","ru","ta","te"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","hi","ko","ru","ta","te"],"1:12":["en","hi","ko","ru","ta","te"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
-  "tt23788802": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":36},"eps":{"1:1":["zh"],"1:36":["zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
+  "tt23788802": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":36},"eps":{"1:1":["zh"],"1:36":["zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt23790936": {"type":"tv","langs":["ru"],"fmts":{"tvdb":{"n":{"1":1,"2":1},"eps":{"1:1":["ru"],"2:1":["ru"]}},"imdb":{"n":{"1":16,"2":20}},"tmdb":{"n":{"1":16,"2":20}}}}
 }
