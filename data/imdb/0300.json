@@ -300,7 +300,7 @@
   "tt30037034": {"tmdb":1419167,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt30037078": {"tmdb":1711330,"type":"movie","orig":"ja","spoken":["ja"],"mf":[]},
   "tt30037114": {"tmdb":883329,"type":"movie","orig":"es","spoken":["es"],"mf":[]},
-  "tt30037118": {"tmdb":239729,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
+  "tt30037118": {"tmdb":239729,"type":"tv","orig":"zh","spoken":["zh"],"mf":[],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":30},"eps":{"1:1":[],"1:30":[]}}}},
   "tt30037158": {"tmdb":1198953,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt30037175": {"tmdb":1351641,"type":"movie","orig":"zh","spoken":["zh"],"mf":[]},
   "tt30037228": {"tmdb":1550319,"type":"movie","orig":"en","spoken":[],"mf":[]},

@@ -1,6 +1,6 @@
 {
   "tt39104949": {"type":"tv","langs":["fr","ja","zh"],"fmts":{"tvdb":{"n":{"1":16},"eps":{"1:1":["fr","ja","zh"],"1:16":["ja","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
-  "tt39107065": {"type":"movie","langs":["cs","en","es","fr","hi","it","ja","pl","pt","zh"]},
+  "tt39107065": {"type":"movie","langs":["cs","en","es","fr","hi","it","ja","ko","pl","pt","zh"]},
   "tt39110207": {"type":"movie","langs":["en","es","fr","ja","pl","zh"]},
   "tt39112381": {"type":"movie","langs":["en","es","ja","zh"]},
   "tt39113208": {"type":"tv","langs":["fi","fr","ja","ru","uk","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["fr","ja","ru","zh"],"1:12":["fi","fr","ja","ru","uk","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
@@ -19,8 +19,10 @@
   "tt39139918": {"type":"movie","langs":["en","hi","kn","ml","ms","ta","te","zh"]},
   "tt39139925": {"type":"movie","langs":["en","fr","hi","kn","ml","pt","ru","ta","te"]},
   "tt39143902": {"type":"movie","langs":["en","es","fr","it","lt","pl","ru","uk","zh"]},
+  "tt39149998": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":10},"eps":{"1:1":[],"1:10":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt39150288": {"type":"movie","langs":["en"]},
   "tt39151086": {"type":"tv","langs":["hi","kn","ml","ta","te"],"fmts":{"tvdb":{"n":{"1":10},"eps":{"1:1":["hi","kn","ml","ta","te"],"1:10":["hi","kn","ml","ta","te"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt39163379": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":30},"eps":{"1:1":[],"1:30":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt39164674": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":15},"eps":{"1:1":["zh"],"1:15":["zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt39165989": {"type":"tv","langs":["en"],"fmts":{"tvdb":{"n":{"1":7},"eps":{"1:1":["en"],"1:7":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt39169218": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":177},"eps":{"1:1":[],"1:177":[]}},"tmdb":{"same":"tvdb"}}},
