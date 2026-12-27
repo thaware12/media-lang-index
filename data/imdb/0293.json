@@ -563,7 +563,7 @@
   "tt29363617": {"tmdb":241206,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
   "tt29363625": {"tmdb":229036,"type":"tv","orig":"zh","spoken":["zh"],"mf":["ru","zh"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":40},"eps":{"1:1":["ru","zh"],"1:40":["ru","zh"]}}}},
   "tt29363632": {"tmdb":237882,"type":"tv","orig":"zh","spoken":["zh"],"mf":["ru","zh"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":40},"eps":{"1:1":["ru","zh"],"1:40":["ru","zh"]}}}},
-  "tt29363640": {"tmdb":249188,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]},
+  "tt29363640": {"tmdb":249188,"type":"tv","orig":"zh","spoken":["zh"],"mf":["en","hi","kn","ru","zh"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":16},"eps":{"1:1":["en","hi","kn","ru","zh"],"1:16":["en","kn","ru","zh"]}}}},
   "tt29363690": {"tmdb":248818,"type":"tv","orig":"zh","spoken":["zh"],"mf":["ru","zh"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":38},"eps":{"1:1":["ru","zh"],"1:38":["zh"]}}}},
   "tt29363736": {"tmdb":240437,"type":"tv","orig":"zh","spoken":["zh"],"mf":["hi","ru","zh"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":36},"eps":{"1:1":["ru","zh"],"1:36":["hi","ru","zh"]}}}},
   "tt29363748": {"tmdb":235349,"type":"tv","orig":"zh","spoken":["zh"],"mf":["ru","th","zh"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":32},"eps":{"1:1":["ru","th","zh"],"1:32":["th","zh"]}}}},
