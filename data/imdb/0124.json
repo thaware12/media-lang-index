@@ -809,7 +809,7 @@
   "tt12453336": {"tmdb":493833,"type":"movie","orig":"fr","spoken":[],"mf":[]},
   "tt12453436": {"tmdb":1503292,"type":"movie","orig":"fr","spoken":[],"mf":[]},
   "tt12453440": {"tmdb":714418,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
-  "tt12453442": {"tmdb":105052,"type":"tv","orig":"tr","spoken":["tr"],"mf":[]},
+  "tt12453442": {"tmdb":105052,"type":"tv","orig":"tr","spoken":["tr"],"mf":["it","ru"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":14},"eps":{"1:1":["it","ru"],"1:14":["ru"]}}}},
   "tt12453444": {"tmdb":90957,"type":"tv","orig":"hi","spoken":["hi"],"mf":[]},
   "tt12453456": {"tmdb":120134,"type":"tv","orig":"en","spoken":[],"mf":[]},
   "tt12453494": {"tmdb":88906,"type":"tv","orig":"hi","spoken":["hi"],"mf":[]},

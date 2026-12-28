@@ -264,5 +264,5 @@
   "tt40298635": {"tmdb":1614718,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt40298832": {"tmdb":1649385,"type":"movie","orig":"ro","spoken":["ro"],"mf":[]},
   "tt40299225": {"tmdb":1752296,"type":"movie","orig":"en","spoken":[],"mf":[]},
-  "tt40299229": {"tmdb":280095,"type":"tv","orig":"zh","spoken":["zh"],"mf":[]}
+  "tt40299229": {"tmdb":280095,"type":"tv","orig":"zh","spoken":["zh"],"mf":["fr","ja","ru","zh"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":18},"eps":{"1:1":["ja","ru","zh"],"1:18":["fr","ja","ru","zh"]}}}}
 }
