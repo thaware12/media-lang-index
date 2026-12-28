@@ -501,7 +501,7 @@
   "tt29089740": {"tmdb":241085,"type":"tv","orig":"bn","spoken":["bn"],"mf":[]},
   "tt29089767": {"tmdb":233564,"type":"tv","orig":"es","spoken":["es"],"mf":[]},
   "tt29089792": {"tmdb":1107719,"type":"movie","orig":"hr","spoken":["hr"],"mf":[]},
-  "tt29089831": {"tmdb":249724,"type":"tv","orig":"ru","spoken":["ru"],"mf":[]},
+  "tt29089831": {"tmdb":249724,"type":"tv","orig":"ru","spoken":["ru"],"mf":["ru"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":8},"eps":{"1:1":["ru"],"1:8":["ru"]}}}},
   "tt29089987": {"tmdb":1177354,"type":"movie","orig":"pt","spoken":["pt"],"mf":[]},
   "tt29090103": {"tmdb":250208,"type":"tv","orig":"ru","spoken":["ru"],"mf":[]},
   "tt29090210": {"tmdb":713345,"type":"movie","orig":"it","spoken":[],"mf":[]},
