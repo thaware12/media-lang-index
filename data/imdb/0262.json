@@ -117,7 +117,7 @@
   "tt26227564": {"tmdb":1006635,"type":"movie","orig":"zh","spoken":["zh"],"mf":[]},
   "tt26227588": {"tmdb":1233466,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt26227722": {"tmdb":1233472,"type":"movie","orig":"en","spoken":[],"mf":[]},
-  "tt26227818": {"tmdb":245926,"type":"tv","orig":"en","spoken":["en","ja","ru","uk"],"mf":["en","it"]},
+  "tt26227818": {"tmdb":245926,"type":"tv","orig":"en","spoken":["en","ja","ru","uk"],"mf":["en","hu","it","pl"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":9},"eps":{"1:1":["en","hu","it","pl"],"1:9":["en","hu","it","pl"]}}}},
   "tt26228078": {"tmdb":1134806,"type":"movie","orig":"lb","spoken":["fr","lb","pt"],"mf":[]},
   "tt26228176": {"tmdb":894754,"type":"movie","orig":"ko","spoken":["ko"],"mf":[]},
   "tt26228190": {"tmdb":206693,"type":"tv","orig":"ko","spoken":["ko"],"mf":["fr","ko","ru","zh"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":21},"eps":{"1:1":["ko","ru","zh"],"1:21":["ko","ru","zh"]}}}},
