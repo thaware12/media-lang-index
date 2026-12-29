@@ -34,6 +34,6 @@
   "tt20090310": {"tmdb":966633,"type":"movie","orig":"fr","spoken":["fr"],"mf":[]},
   "tt20092466": {"tmdb":968013,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt20093246": {"tmdb":972931,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
-  "tt20096840": {"tmdb":201420,"type":"tv","orig":"es","spoken":["es"],"mf":["es"]},
+  "tt20096840": {"tmdb":201420,"type":"tv","orig":"es","spoken":["es"],"mf":["es"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":7},"eps":{"1:1":["es"],"1:7":["es"]}}}},
   "tt20097988": {"tmdb":1038439,"type":"movie","orig":"en","spoken":["en"],"mf":[]}
 }

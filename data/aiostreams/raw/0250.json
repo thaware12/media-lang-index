@@ -1,3 +1,4 @@
 {
-  "tt25049224": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":6},"eps":{"1:1":[],"1:6":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
+  "tt25049224": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":6},"eps":{"1:1":[],"1:6":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt25051276": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":17},"eps":{"1:1":["zh"],"1:17":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
 }

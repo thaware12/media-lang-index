@@ -2021,7 +2021,7 @@
   "tt6075168": {"tmdb":1264872,"type":"movie","orig":"ru","spoken":["ru"],"mf":[]},
   "tt6075366": {"tmdb":454917,"type":"movie","orig":"ar","spoken":["ar"],"mf":[]},
   "tt6075370": {"tmdb":463765,"type":"movie","orig":"hu","spoken":["hu"],"mf":[]},
-  "tt6075386": {"tmdb":68698,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
+  "tt6075386": {"tmdb":68698,"type":"tv","orig":"en","spoken":["en"],"mf":["es"],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":14},"eps":{"1:1":["es"],"1:14":[]}}}},
   "tt6075400": {"tmdb":667419,"type":"movie","orig":"cs","spoken":["cs"],"mf":[]},
   "tt6075476": {"tmdb":708203,"type":"movie","orig":"da","spoken":["da"],"mf":[]},
   "tt6075486": {"tmdb":509579,"type":"movie","orig":"en","spoken":["en"],"mf":["hi"]},

@@ -1,9 +1,11 @@
 {
   "tt31701210": {"type":"tv","langs":["zh"],"eps":{"1:1":["zh"],"1:28":["zh"]},"fmts":{"imdb":{"n":{"1":28}},"tmdb":{"same":"imdb"}}},
   "tt31702041": {"type":"tv","langs":["hi"],"fmts":{"tvdb":{"n":{"1":8},"eps":{"1:1":["hi"],"1:8":["hi"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt31703294": {"type":"tv","langs":["fr"],"fmts":{"tvdb":{"n":{"1":32},"eps":{"1:1":["fr"],"1:32":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt31709373": {"type":"tv","langs":["en","es","fr","it","pl","ru","zh"],"fmts":{"tvdb":{"n":{"1":8},"eps":{"1:1":["en","es","fr","it","pl","ru","zh"],"1:8":["en","es","fr","it","pl","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt31710249": {"type":"tv","langs":["de","en","es","fr","it","pl","pt","ru","tr","uk","zh"],"fmts":{"tvdb":{"n":{"1":10,"2":8},"eps":{"1:1":["en","es","fr","it","pl","ru","uk","zh"],"1:10":["en","es","fr","it","pl","ru","uk","zh"],"2:1":["de","en","es","fr","it","pt","ru","tr","uk"],"2:8":["de","en","es","fr","it","pt","ru","tr","uk"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt31710822": {"type":"tv","langs":["de","en","es","fr","hi","hu","it","pl","ru","ta","te","uk","zh"],"fmts":{"tvdb":{"n":{"1":6},"eps":{"1:1":["de","en","es","fr","hi","hu","it","pl","ru","ta","te","uk","zh"],"1:6":["de","en","es","fr","hi","hu","it","pl","ru","ta","te","uk","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt31710910": {"type":"tv","langs":[],"eps":{"1:1":[],"1:15":[],"2:1":[],"2:19":[]},"fmts":{"imdb":{"n":{"1":15,"2":19}},"tmdb":{"same":"imdb"}}},
   "tt31711040": {"type":"movie","langs":["ar","da","de","en","es","fi","fr","he","hi","hu","id","it","ja","ko","nl","no","pl","pt","ro","sv","th","tr","uk","zh"]},
   "tt31712029": {"type":"tv","langs":["en","fr","hi"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","fr","hi"],"1:12":["en","fr","hi"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt31713273": {"type":"tv","langs":["es"],"fmts":{"tvdb":{"n":{"1":6,"2":6,"3":6,"4":6},"eps":{"1:1":["es"],"1:6":["es"],"2:1":["es"],"2:6":["es"],"3:1":["es"],"3:6":["es"],"4:1":["es"],"4:6":["es"]}},"imdb":{"n":{"1":6,"2":6,"3":6,"4":6,"5":1}},"tmdb":{"same":"tvdb"}}},
@@ -15,9 +17,13 @@
   "tt31726941": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":30},"eps":{"1:1":[],"1:30":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt31728330": {"type":"movie","langs":["cs","da","de","en","es","fi","fr","hu","it","lt","no","pl","pt","ru","sv","th","tr","zh"]},
   "tt31728984": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":32},"eps":{"1:1":["zh"],"1:32":["zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt31777847": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":20},"eps":{"1:1":["zh"],"1:20":["zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt31778224": {"type":"tv","langs":["ja","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["ja","zh"],"1:12":["ja","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt31778876": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":10},"eps":{"1:1":["zh"],"1:10":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt31779279": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":30},"eps":{"1:1":[],"1:30":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt31790441": {"type":"tv","langs":["es","ru","sv"],"fmts":{"tvdb":{"n":{"1":4},"eps":{"1:1":["es","ru","sv"],"1:4":["es","ru","sv"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt31790849": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":16},"eps":{"1:1":[],"1:16":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt31795430": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":30},"eps":{"1:1":[],"1:30":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt31796922": {"type":"tv","langs":[],"eps":{"1:1":[],"1:30":[]},"fmts":{"imdb":{"n":{"1":30}},"tmdb":{"same":"imdb"}}},
   "tt31797774": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":24},"eps":{"1:1":["zh"],"1:24":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
 }
