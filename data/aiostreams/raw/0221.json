@@ -14,5 +14,6 @@
   "tt22187798": {"type":"tv","langs":["es","ja","ko","ru","zh"],"fmts":{"tvdb":{"n":{"1":7,"2":8},"eps":{"1:1":["es","ja","ko","ru","zh"],"1:7":["es","ja","ru","zh"],"2:1":["es","ja","ru","zh"],"2:8":["ja","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt22188304": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":90},"eps":{"1:1":[],"1:90":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt22188654": {"type":"tv","langs":["en","es","fr","it","pl","zh"],"fmts":{"tvdb":{"n":{"1":8},"eps":{"1:1":["en","es","fr","it","pl","zh"],"1:8":["en","es","fr","it","pl","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
-  "tt22189294": {"type":"tv","langs":["en","hi","ko","ru","ta","te","zh"],"fmts":{"tvdb":{"n":{"1":16},"eps":{"1:1":["en","hi","ko","ru","ta","te","zh"],"1:16":["en","hi","ko","ru","ta","te","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
+  "tt22189294": {"type":"tv","langs":["en","hi","ko","ru","ta","te","zh"],"fmts":{"tvdb":{"n":{"1":16},"eps":{"1:1":["en","hi","ko","ru","ta","te","zh"],"1:16":["en","hi","ko","ru","ta","te","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt22199742": {"type":"tv","langs":["no","ru"],"fmts":{"tvdb":{"n":{"1":15,"2":15,"3":15,"4":15},"eps":{"1:1":["no"],"1:15":["no"],"2:1":[],"2:15":["ru"],"3:1":["ru"],"3:15":["ru"],"4:1":[],"4:15":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
 }

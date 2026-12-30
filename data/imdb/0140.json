@@ -9,7 +9,7 @@
   "tt14002134": {"tmdb":233619,"type":"tv","orig":"fr","spoken":["fr"],"mf":[]},
   "tt14002228": {"tmdb":945999,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt14002404": {"tmdb":1230540,"type":"movie","orig":"fi","spoken":[],"mf":[]},
-  "tt14002612": {"tmdb":136220,"type":"tv","orig":"es","spoken":["es"],"mf":[]},
+  "tt14002612": {"tmdb":136220,"type":"tv","orig":"es","spoken":["es"],"mf":[],"eps":{"1:1":[],"1:76":[]},"fmts":{"imdb":{"n":{"1":76}},"tmdb":{"same":"imdb"}}},
   "tt14002714": {"tmdb":856685,"type":"movie","orig":"en","spoken":["ro"],"mf":[]},
   "tt14003470": {"tmdb":945191,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt14003664": {"tmdb":222165,"type":"tv","orig":"en","spoken":["en"],"mf":[]},

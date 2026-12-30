@@ -1,4 +1,5 @@
 {
+  "tt9203694": {"type":"movie","langs":["bn","cs","en","es","fi","fr","hi","hu","it","ko","nl","pl","pt","ro","ru","th","uk","zh"]},
   "tt9203780": {"type":"tv","langs":["en","fi","fr","it","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":10},"eps":{"1:1":["en","fi","fr","it","ja","ru","zh"],"1:10":["en","fi","fr","it","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt9204128": {"type":"tv","langs":["bg","en","es","fr","pl","ru","sv","zh"],"fmts":{"tvdb":{"n":{"1":10,"2":6,"3":8},"eps":{"1:1":["bg","en","es","fr","pl","ru","sv","zh"],"1:10":["bg","en","es","pl","ru","sv","zh"],"2:1":["bg","en","es","ru","zh"],"2:6":["bg","en","es","pl","ru","zh"],"3:1":["en","pl","ru","zh"],"3:8":["en","pl","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt9204142": {"type":"tv","langs":["es","fr"],"fmts":{"tvdb":{"n":{"1":13},"eps":{"1:1":["es","fr"],"1:13":["es","fr"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
@@ -49,6 +50,7 @@
   "tt9271162": {"type":"tv","langs":["hi"],"fmts":{"tvdb":{"n":{"1":11,"2":12},"eps":{"1:1":["hi"],"1:11":["hi"],"2:1":[],"2:12":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt9271566": {"type":"tv","langs":["en","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":11},"eps":{"1:1":["en","ja","ru","zh"],"1:11":["en","ja","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt9272514": {"type":"tv","langs":["en","ru"],"fmts":{"tvdb":{"n":{"1":10,"2":10,"3":8},"eps":{"1:1":["en"],"1:10":["en","ru"],"2:1":["en"],"2:10":["en"],"3:1":["en"],"3:8":["en"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt9278304": {"type":"tv","langs":["en"],"fmts":{"tvdb":{"n":{"1":5},"eps":{"1:1":["en"],"1:5":["en"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt9278396": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":32},"eps":{"1:1":[],"1:32":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt9278408": {"type":"tv","langs":["ru","tr"],"fmts":{"tvdb":{"n":{"1":10,"2":8},"eps":{"1:1":["ru","tr"],"1:10":["ru","tr"],"2:1":[],"2:8":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt9278430": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":[],"1:12":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
