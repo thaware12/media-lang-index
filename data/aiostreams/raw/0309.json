@@ -1,5 +1,6 @@
 {
   "tt30923123": {"type":"tv","langs":["en","es","ru"],"fmts":{"tvdb":{"n":{"1":8},"eps":{"1:1":["en","es","ru"],"1:8":["en","es","ru"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt30944786": {"type":"tv","langs":["en","ru"],"fmts":{"tvdb":{"n":{"1":6},"eps":{"1:1":["en","ru"],"1:6":["en","ru"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt30948025": {"type":"tv","langs":["ru","zh"],"fmts":{"tvdb":{"n":{"1":36},"eps":{"1:1":["ru","zh"],"1:36":["zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt30949068": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":36},"eps":{"1:1":["zh"],"1:36":["zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt30955489": {"type":"movie","langs":["cs","da","de","en","es","fi","fr","hi","hu","id","it","ko","lt","nl","no","pl","pt","ro","ru","sv","ta","te","th","tr","uk","zh"]},
@@ -11,6 +12,7 @@
   "tt30972827": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":30},"eps":{"1:1":["zh"],"1:30":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt30972832": {"type":"tv","langs":["ru","zh"],"fmts":{"tvdb":{"n":{"1":36},"eps":{"1:1":["ru","zh"],"1:36":["ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt30975941": {"type":"tv","langs":["en","fi","fr","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","fr","ja","ru","zh"],"1:12":["fi","fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
+  "tt30984300": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":10},"eps":{"1:1":[],"1:10":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt30984628": {"type":"tv","langs":[],"fmts":{"tmdb":{"n":{"1":600},"eps":{"1:1":[],"1:600":[]}}}},
   "tt30985014": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":14,"2":14},"eps":{"1:1":[],"1:14":[],"2:1":[],"2:14":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt30988739": {"type":"movie","langs":["da","de","en","es","fi","fr","hi","hu","it","ko","lt","no","pl","pt","ro","ru","sv","th","tr","uk","zh"]},

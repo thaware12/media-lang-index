@@ -1,4 +1,5 @@
 {
   "tt49855692": {"type":"movie","langs":["en","fr","hi","kn","ml","ta","te"]},
+  "tt49856079": {"type":"tv","langs":["ko"],"fmts":{"tvdb":{"n":{"1":10},"eps":{"1:1":["ko"],"1:10":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt49892305": {"type":"movie","langs":["tr"]}
 }
