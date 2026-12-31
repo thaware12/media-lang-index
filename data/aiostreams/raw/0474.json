@@ -1,3 +1,4 @@
 {
-  "tt47492588": {"type":"tv","langs":["ru"],"fmts":{"tvdb":{"n":{"1":2},"eps":{"1:1":["ru"],"1:2":["ru"]}},"tmdb":{"same":"tvdb"}}}
+  "tt47492588": {"type":"tv","langs":["ru"],"fmts":{"tvdb":{"n":{"1":2},"eps":{"1:1":["ru"],"1:2":["ru"]}},"tmdb":{"same":"tvdb"}}},
+  "tt47498592": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":2},"eps":{"1:1":[],"1:2":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
 }

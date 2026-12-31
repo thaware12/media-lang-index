@@ -1,4 +1,5 @@
 {
+  "tt20201212": {"type":"movie","langs":["cs","de","en","es","fr","hi","hu","it","ko","pl","pt","ro","ru","th","zh"]},
   "tt20202136": {"type":"movie","langs":["cs","da","en","es","fi","fr","hu","it","no","pl","pt","ro","ru","sk","sv","uk","zh"]},
   "tt20204508": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":30},"eps":{"1:1":["zh"],"1:30":["zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt20205276": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":8,"2":8,"3":8},"eps":{"1:1":[],"1:8":[],"2:1":[],"2:8":[],"3:1":[],"3:8":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},

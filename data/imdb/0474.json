@@ -9,5 +9,5 @@
   "tt47473028": {"tmdb":1783278,"type":"movie","orig":"pl","spoken":["pl"],"mf":[]},
   "tt47486837": {"tmdb":1414342,"type":"movie","orig":"zh","spoken":["zh"],"mf":[]},
   "tt47492588": {"tmdb":340693,"type":"tv","orig":"tr","spoken":["tr"],"mf":["ru"],"fmts":{"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":2},"eps":{"1:1":["ru"],"1:2":["ru"]}}}},
-  "tt47498592": {"tmdb":292647,"type":"tv","orig":"ko","spoken":["ko"],"mf":[]}
+  "tt47498592": {"tmdb":292647,"type":"tv","orig":"ko","spoken":["ko"],"mf":[],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":2},"eps":{"1:1":[],"1:2":[]}}}}
 }

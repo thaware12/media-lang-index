@@ -516,7 +516,7 @@
   "tt32059200": {"tmdb":253098,"type":"tv","orig":"ru","spoken":["ru"],"mf":[]},
   "tt32059220": {"tmdb":1264968,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
   "tt32059233": {"tmdb":1285879,"type":"movie","orig":"it","spoken":["en","fr","it"],"mf":[]},
-  "tt32059267": {"tmdb":246501,"type":"tv","orig":"ar","spoken":["ar"],"mf":[]},
+  "tt32059267": {"tmdb":246501,"type":"tv","orig":"ar","spoken":["ar"],"mf":[],"fmts":{"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"},"tvdb":{"n":{"1":15},"eps":{"1:1":[],"1:15":[]}}}},
   "tt32059409": {"tmdb":244081,"type":"tv","orig":"en","spoken":["en"],"mf":[]},
   "tt32059440": {"tmdb":1273062,"type":"movie","orig":"es","spoken":["es"],"mf":[]},
   "tt32059533": {"tmdb":1450965,"type":"movie","orig":"de","spoken":[],"mf":[]},
