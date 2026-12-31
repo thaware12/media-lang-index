@@ -1,7 +1,7 @@
 {
   "1050000": {"orig":"es","spoken":["es"]},
   "1050001": {"imdb":"tt22074082","orig":"es","spoken":["es"]},
-  "1050003": {"imdb":"tt1136830","orig":"id","spoken":[]},
+  "1050003": {"imdb":"tt1136830","orig":"id","spoken":["id"]},
   "1050004": {"imdb":"tt28373937","orig":"ja","spoken":["ja"]},
   "1050005": {"imdb":"tt14872052","orig":"es","spoken":["es"]},
   "1050006": {"imdb":"tt28373942","orig":"ja","spoken":["ja"]},
@@ -896,7 +896,7 @@
   "1051467": {"imdb":"tt4059554","orig":"es","spoken":["es"]},
   "1051468": {"imdb":"tt23772738","orig":"ar","spoken":["ar"]},
   "1051471": {"imdb":"tt23768238","orig":"en","spoken":["en","fr"]},
-  "1051481": {"imdb":"tt19399290","orig":"en","spoken":["en"]},
+  "1051481": {"imdb":"tt23559256","orig":"en","spoken":["en"]},
   "1051483": {"imdb":"tt20233442","orig":"en","spoken":["en"]},
   "1051486": {"imdb":"tt18163814","orig":"en","spoken":["en"]},
   "1051487": {"orig":"de","spoken":["de"]},
