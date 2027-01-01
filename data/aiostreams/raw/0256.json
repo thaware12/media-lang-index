@@ -1,3 +1,4 @@
 {
+  "tt25604928": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":8},"eps":{"1:1":[],"1:8":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt25699926": {"type":"tv","langs":["ko","ru","zh"],"fmts":{"tvdb":{"n":{"1":16},"eps":{"1:1":["ko","ru","zh"],"1:16":["ko","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
 }

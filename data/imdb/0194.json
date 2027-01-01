@@ -3,7 +3,7 @@
   "tt19400420": {"tmdb":859149,"type":"movie","orig":"fr","spoken":["fr"],"mf":[]},
   "tt19400548": {"tmdb":869131,"type":"movie","orig":"es","spoken":[],"mf":[]},
   "tt19400884": {"tmdb":958720,"type":"movie","orig":"en","spoken":[],"mf":[]},
-  "tt19401000": {"tmdb":197117,"type":"tv","orig":"ru","spoken":["ru"],"mf":[]},
+  "tt19401000": {"tmdb":197117,"type":"tv","orig":"ru","spoken":["ru"],"mf":[],"eps":{"1:1":[],"1:2":[]},"fmts":{"imdb":{"n":{"1":2}},"tmdb":{"same":"imdb"}}},
   "tt19401044": {"tmdb":964573,"type":"movie","orig":"en","spoken":["cs","en","sk"],"mf":[]},
   "tt19401064": {"tmdb":1010963,"type":"movie","orig":"en","spoken":[],"mf":[]},
   "tt19401072": {"tmdb":959313,"type":"movie","orig":"en","spoken":["en"],"mf":[]},
