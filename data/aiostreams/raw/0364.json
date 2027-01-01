@@ -1,5 +1,6 @@
 {
   "tt36408401": {"type":"movie","langs":["pt","uk"]},
+  "tt36411507": {"type":"tv","langs":["en","it"],"fmts":{"tvdb":{"n":{"1":8},"eps":{"1:1":["en","it"],"1:8":["en","it"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt36412709": {"type":"tv","langs":["pl"],"fmts":{"tvdb":{"n":{"1":26,"2":50,"3":53,"4":59},"eps":{"1:1":["pl"],"1:26":["pl"],"2:1":["pl"],"2:50":["pl"],"3:1":["pl"],"3:53":["pl"],"4:1":[],"4:59":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt36413441": {"type":"tv","langs":["nl"],"fmts":{"tvdb":{"n":{"1":6},"eps":{"1:1":["nl"],"1:6":["nl"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt36413910": {"type":"movie","langs":["cs","de","en","es","fr","hi","hu","it","pl","pt","ru","th","uk","zh"]},
@@ -22,6 +23,7 @@
   "tt36460202": {"type":"tv","langs":["en","es","pl","ru","zh"],"fmts":{"tvdb":{"n":{"1":6},"eps":{"1:1":["en","es","pl","ru","zh"],"1:6":["en","es","pl","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt36461441": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":6},"eps":{"1:1":["zh"],"1:6":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt36463894": {"type":"movie","langs":["de","en","es","fr","it","ko","lt","pl","pt","ru","tr","uk","vi","zh"]},
+  "tt36465317": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":16},"eps":{"1:1":[],"1:16":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt36469273": {"type":"tv","langs":["fr","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["fr","ja","ru","zh"],"1:12":["fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"n":{"1":13}},"imdb":{"same":"tvdb"}}},
   "tt36469298": {"type":"tv","langs":["en","fr","ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","fr","ja","ru","zh"],"1:12":["en","fr","ja","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt36469598": {"type":"tv","langs":["fi","fr","ja","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["fi","fr","ja","zh"],"1:12":["fi","fr","ja","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},

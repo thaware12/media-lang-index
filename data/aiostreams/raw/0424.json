@@ -1,12 +1,17 @@
 {
+  "tt42425021": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":24},"eps":{"1:1":["zh"],"1:24":["zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt42445481": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["zh"],"1:12":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt42446103": {"type":"tv","langs":["en","hi","ta"],"fmts":{"tvdb":{"n":{"1":8},"eps":{"1:1":["en","hi","ta"],"1:8":["ta"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt42449206": {"type":"movie","langs":["ru","zh"]},
   "tt42452789": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":153},"eps":{"1:1":[],"1:153":[]}},"imdb":{"n":{"1":30}},"tmdb":{"n":{"1":152}}}},
+  "tt42456712": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":26},"eps":{"1:1":["zh"],"1:26":["zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt42465202": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":8},"eps":{"1:1":[],"1:8":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt42480032": {"type":"movie","langs":["hi"]},
   "tt42481138": {"type":"movie","langs":["en","hi"]},
   "tt42487863": {"type":"tv","langs":["fr","ja","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["fr","ja","zh"],"1:12":["fr","ja","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt42498501": {"type":"tv","langs":["ko","ru"],"fmts":{"tvdb":{"n":{"1":10},"eps":{"1:1":["ko","ru"],"1:10":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt42498518": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":11},"eps":{"1:1":[],"1:11":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt42498523": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":9},"eps":{"1:1":[],"1:9":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
-  "tt42499115": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":11},"eps":{"1:1":[],"1:11":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
+  "tt42499115": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":11},"eps":{"1:1":[],"1:11":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt42499152": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":[],"1:12":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
 }
