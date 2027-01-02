@@ -21,6 +21,7 @@
   "tt37070354": {"type":"movie","langs":["ar","cs","da","de","en","es","fr","he","hr","hu","id","it","ja","ko","ms","nl","no","pl","pt","ru","sv","th","tr","uk","zh"]},
   "tt37076898": {"type":"movie","langs":["es"]},
   "tt37079815": {"type":"tv","langs":["ru"],"fmts":{"tvdb":{"n":{"1":6},"eps":{"1:1":["ru"],"1:6":["ru"]}},"imdb":{"n":{"1":8}},"tmdb":{"n":{"1":8}}}},
+  "tt37082105": {"type":"movie","langs":["en","pl"]},
   "tt37094954": {"type":"tv","langs":[],"eps":{"1:1":[],"1:40":[]},"fmts":{"imdb":{"n":{"1":40}},"tmdb":{"same":"imdb"}}},
   "tt37096911": {"type":"tv","langs":["ru","zh"],"fmts":{"tvdb":{"n":{"1":40},"eps":{"1:1":["zh"],"1:40":["ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
 }

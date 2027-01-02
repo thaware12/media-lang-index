@@ -13,5 +13,6 @@
   "tt39773403": {"type":"movie","langs":["en"]},
   "tt39783154": {"type":"tv","langs":[],"eps":{"1:1":[],"1:15":[]},"fmts":{"imdb":{"n":{"1":15}},"tmdb":{"same":"imdb"}}},
   "tt39792948": {"type":"movie","langs":["en","es","fr","hi","it","pl","pt","ta","te","uk"]},
+  "tt39796700": {"type":"tv","langs":[],"eps":{"1:1":[]},"fmts":{"imdb":{"n":{"1":1}}}},
   "tt39797992": {"type":"tv","langs":["en"],"fmts":{"tvdb":{"n":{"1":8},"eps":{"1:1":["en"],"1:8":["en"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
 }

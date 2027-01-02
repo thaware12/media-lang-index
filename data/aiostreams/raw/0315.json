@@ -34,5 +34,6 @@
   "tt31590995": {"type":"tv","langs":["zh"],"eps":{"1:1":["zh"],"1:51":[]},"fmts":{"imdb":{"n":{"1":51}},"tmdb":{"same":"imdb"}}},
   "tt31592660": {"type":"movie","langs":["en","id","ro","zh"]},
   "tt31596104": {"type":"tv","langs":["ar","de","en","es","fi","fr","ja","pt","ru","zh"],"fmts":{"tvdb":{"n":{"1":12},"eps":{"1:1":["en","es","fi","fr","ja","ru","zh"],"1:12":["ar","de","en","es","fi","fr","ja","pt","ru","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
-  "tt31596112": {"type":"tv","langs":["ja"],"eps":{"1:1":["ja"],"1:9":[]},"fmts":{"imdb":{"n":{"1":9}},"tmdb":{"same":"imdb"}}}
+  "tt31596112": {"type":"tv","langs":["ja"],"eps":{"1:1":["ja"],"1:9":[]},"fmts":{"imdb":{"n":{"1":9}},"tmdb":{"same":"imdb"}}},
+  "tt31598615": {"type":"tv","langs":[],"eps":{"1:1":[],"1:15":[]},"fmts":{"imdb":{"n":{"1":15}},"tmdb":{"n":{"1":1}}}}
 }
