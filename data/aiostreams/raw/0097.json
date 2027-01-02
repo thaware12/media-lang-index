@@ -40,6 +40,7 @@
   "tt9763626": {"type":"tv","langs":["ru"],"fmts":{"tvdb":{"n":{"1":11},"eps":{"1:1":[],"1:11":["ru"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt9764362": {"type":"movie","langs":["bg","cs","de","en","es","fr","hi","hu","id","it","ja","lt","pl","pt","ro","ru","sk","th","tr","uk","zh"]},
   "tt9764386": {"type":"tv","langs":["cs","en","es","fr","hu","it","pl","pt","ru","zh"],"fmts":{"tvdb":{"n":{"1":8,"2":8},"eps":{"1:1":["cs","en","es","fr","hu","it","pl","pt","ru"],"1:8":["cs","en","es","fr","hu","it","pl","ru"],"2:1":["en","es","fr","it","pl","ru","zh"],"2:8":["en","es","fr","it","pl","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt9764556": {"type":"movie","langs":["es","ja","pt","ru","zh"]},
   "tt9765144": {"type":"movie","langs":["en","ko","ru","zh"]},
   "tt9767164": {"type":"tv","langs":["de","en","es"],"fmts":{"tvdb":{"n":{"1":8,"2":14,"3":17,"4":9,"5":12,"6":8,"7":4},"eps":{"1:1":["de","en"],"1:8":["en"],"2:1":["de"],"2:14":[],"3:1":["en"],"3:17":["en","es"],"4:1":["en","es"],"4:9":["en","es"],"5:1":[],"5:12":["en","es"],"6:1":[],"6:8":[],"7:1":[],"7:4":[]}},"imdb":{"n":{"1":8,"2":14,"3":17,"4":9,"5":12,"6":10,"7":4}},"tmdb":{"n":{"1":8,"2":14,"3":17,"4":9,"5":12,"6":10,"7":4}}}},
   "tt9770150": {"type":"movie","langs":["bg","cs","de","en","es","fr","hi","it","ja","ko","pl","pt","ru","sk","sv","th","uk","zh"]},

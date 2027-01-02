@@ -36,6 +36,7 @@
   "tt12565526": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":31},"eps":{"1:1":[],"1:31":["zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt12567072": {"type":"tv","langs":["en","es","it","no","pl","ru","sv"],"fmts":{"tvdb":{"n":{"1":6,"2":6,"3":6,"4":6,"5":6},"eps":{"1:1":["es","it","no","ru"],"1:6":["it","no","ru"],"2:1":["en","es","it","no","ru"],"2:6":["en","it","no","ru"],"3:1":["en","it","no","ru"],"3:6":["en","it","no","ru"],"4:1":["en","it","no","ru","sv"],"4:6":["it","no","ru"],"5:1":["it","no","pl"],"5:6":["it","no","pl"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt12567164": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":30},"eps":{"1:1":[],"1:30":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt12567246": {"type":"movie","langs":["cs","en","es","fr","hi","it","ru","zh"]},
   "tt12571272": {"type":"tv","langs":["zh"],"fmts":{"tvdb":{"n":{"1":52,"2":52},"eps":{"1:1":["zh"],"1:52":["zh"],"2:1":[],"2:52":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt12573454": {"type":"movie","langs":["en","es","fr","it","ko","lt","pl","pt","ro","ru","sk","th","uk","zh"]},
   "tt12574336": {"type":"tv","langs":["ru","zh"],"fmts":{"tvdb":{"n":{"1":17},"eps":{"1:1":["ru"],"1:17":["zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
@@ -55,5 +56,6 @@
   "tt12596566": {"type":"tv","langs":["ja"],"fmts":{"tvdb":{"n":{"1":59},"eps":{"1:1":["ja"],"1:59":[]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
   "tt12597800": {"type":"tv","langs":["en"],"fmts":{"tvdb":{"n":{"1":10},"eps":{"1:1":["en"],"1:10":["en"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt12598008": {"type":"tv","langs":["de","en","es","fi","fr","ja","pt","ru","uk","vi","zh"],"fmts":{"tvdb":{"n":{"1":24},"eps":{"1:1":["de","en","es","fi","fr","ja","pt","ru","uk","vi","zh"],"1:24":["de","en","es","fi","fr","ja","pt","ru","uk","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
-  "tt12598606": {"type":"movie","langs":["bg","da","en","es","fi","fr","hi","hu","it","ko","no","pl","pt","ro","ru","sv","ta","te","uk","zh"]}
+  "tt12598606": {"type":"movie","langs":["bg","da","en","es","fi","fr","hi","hu","it","ko","no","pl","pt","ro","ru","sv","ta","te","uk","zh"]},
+  "tt12598848": {"type":"movie","langs":["zh"]}
 }

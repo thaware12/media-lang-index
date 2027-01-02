@@ -1,3 +1,5 @@
 {
+  "tt50630160": {"type":"tv","langs":[],"eps":{"1:1":[]},"fmts":{"imdb":{"n":{"1":1}}}},
+  "tt50645449": {"type":"tv","langs":["ko"],"fmts":{"tvdb":{"n":{"1":4},"eps":{"1:1":["ko"],"1:4":["ko"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt50666033": {"type":"tv","langs":["en"],"fmts":{"tvdb":{"n":{"1":2},"eps":{"1:1":["en"],"1:2":["en"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
 }

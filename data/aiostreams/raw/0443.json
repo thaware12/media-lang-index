@@ -1,4 +1,5 @@
 {
   "tt44302417": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":9},"eps":{"1:1":[],"1:9":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
+  "tt44305001": {"type":"tv","langs":[],"eps":{"1:1":[],"1:10":[]},"fmts":{"imdb":{"n":{"1":10}},"tmdb":{"same":"imdb"}}},
   "tt44368752": {"type":"tv","langs":["ja","zh"],"fmts":{"tvdb":{"n":{"1":26},"eps":{"1:1":["ja","zh"],"1:26":["ja","zh"]}},"imdb":{"n":{"1":34}},"tmdb":{"n":{"1":34}}}}
 }

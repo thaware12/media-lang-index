@@ -58,6 +58,7 @@
   "tt7056732": {"type":"movie","langs":["de","en","fr","hi","ko","pl","ru","th","uk","vi","zh"]},
   "tt7056766": {"type":"tv","langs":["ko","ru","zh"],"fmts":{"tvdb":{"n":{"1":40},"eps":{"1:1":["ko","ru","zh"],"1:40":["ko","ru"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt7057496": {"type":"movie","langs":["en","es","fi","fr","hi","ko","pl","pt","ru","ta","zh"]},
+  "tt7058884": {"type":"movie","langs":["en","ja"]},
   "tt7059774": {"type":"tv","langs":["en","es","ru","sv"],"fmts":{"tvdb":{"n":{"1":6,"2":6},"eps":{"1:1":["en","ru","sv"],"1:6":["en","ru","sv"],"2:1":["es","ru","sv"],"2:6":["ru","sv"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt7061200": {"type":"tv","langs":[],"eps":{"1:1":[],"1:20":[],"2:1":[],"2:8":[]},"fmts":{"imdb":{"n":{"1":20,"2":8}},"tmdb":{"same":"imdb"}}},
   "tt7062100": {"type":"tv","langs":["ja","ru","zh"],"fmts":{"tvdb":{"n":{"1":22},"eps":{"1:1":["ja","ru","zh"],"1:22":["ja","zh"]}},"tmdb":{"same":"tvdb"},"kitsu":{"same":"tvdb"},"imdb":{"same":"tvdb"}}},
@@ -94,6 +95,7 @@
   "tt7095194": {"type":"tv","langs":["de","es","fr","ru"],"fmts":{"tvdb":{"n":{"1":7},"eps":{"1:1":["de","es","fr","ru"],"1:7":["de","fr","ru"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt7095654": {"type":"movie","langs":["en","es","fr","ja","ko","pl","ru","sv","zh"]},
   "tt7097896": {"type":"movie","langs":["bg","bn","cs","da","de","en","es","fi","fr","hi","hu","it","kn","lv","ml","no","pl","pt","ru","sk","sv","ta","te","th","tr","uk","zh"]},
+  "tt7098236": {"type":"movie","langs":["fr","ja"]},
   "tt7099334": {"type":"tv","langs":["ko","ru","zh"],"fmts":{"tvdb":{"n":{"1":20},"eps":{"1:1":["ko","ru","zh"],"1:20":["ko","ru","zh"]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt7099552": {"type":"tv","langs":["ru"],"fmts":{"tvdb":{"n":{"1":8,"2":8},"eps":{"1:1":["ru"],"1:8":["ru"],"2:1":["ru"],"2:8":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}},
   "tt7099602": {"type":"tv","langs":[],"fmts":{"tvdb":{"n":{"1":30},"eps":{"1:1":[],"1:30":[]}},"imdb":{"same":"tvdb"},"tmdb":{"same":"tvdb"}}}
